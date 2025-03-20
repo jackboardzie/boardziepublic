@@ -10,8 +10,6 @@ const Terms = () => {
     <>
       <Seo pageTitle="Terms & Conditions" />
       {/* End Page Title */}
-
-      <div className="header-margin"></div>
       {/* header top margin */}
 
       <DefaultHeader />

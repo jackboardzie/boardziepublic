@@ -15,7 +15,6 @@ const Contact = () => {
   return (
     <>
       <Seo pageTitle="Boardzie | Contact" />
-      <div className="header-margin"></div>
       <DefaultHeader />
       <div className="map-outer">
         <div className="map-canvas">

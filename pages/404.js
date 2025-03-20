@@ -10,8 +10,6 @@ const index = () => {
     <>
       <Seo pageTitle="404" />
       {/* End Page Title */}
-
-      <div className="header-margin"></div>
       {/* header top margin */}
 
       <DefaultHeader />
