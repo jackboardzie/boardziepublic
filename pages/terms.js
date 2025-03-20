@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic";
 import CallToActions from "../components/common/CallToActions";
 import Seo from "../components/common/Seo";
-import DefaultHeader from "../components/header/default-header/1";
+import DefaultHeader from "../components/header/header-6";
 import DefaultFooter from "../components/footer/footer-5";
 import TermsConent from "../components/common/TermsConent";
 
