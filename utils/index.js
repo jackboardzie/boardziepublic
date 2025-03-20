@@ -1,0 +1,22 @@
+export const modifiedPara=(data, cn, ap='', bname) =>{
+    if(!data){
+        return null
+    }
+    let br = bname
+    let modifiedHtmlCode =  data?.replace(/\{\{location\}\}/ig, customizeAirport(ap))
+    modifiedHtmlCode = cn ? modifiedHtmlCode.replace(/\{\{country\}\}/ig, customizeAirport(cn)) : modifiedHtmlCode;
+    modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{brand\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
+    modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{company\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
+    modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{group\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
+  
+    return modifiedHtmlCode
+  }
+
+  export function customizeAirport(data) {
+    let val = data?.split("-")
+    val = val?.map(el => {
+      return el[0].toUpperCase() + el.slice(1, el.length).toLowerCase()
+    });
+    val = val?.join(" ")
+    return val
+  }

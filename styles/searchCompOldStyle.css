@@ -1,0 +1,126 @@
+#ct-container {
+    /* background-color: white !important; */
+    border-radius: 9px;
+    /* margin-left: 10px; */
+    /* margin-right: 100px; */
+  
+    padding: 0 20px;
+    padding-top: 20px;
+    position: relative;
+    padding-bottom :20px;
+    width: 80% !important;
+    background: transparent !important;
+    margin: auto !important;
+  }
+#ct-container::before {
+    position: absolute;
+    height: 100%;
+    left: 0;
+    opacity: 0.9;
+    top: 7px;
+    content: "";
+    background-color: white !important;
+    border-radius: 9px !important;
+    box-shadow: 4px 4px 12px gray;
+    padding-top: 20px;
+    padding-bottom :20px;
+    width: 100% !important;
+    margin: auto !important;
+  }
+  .mainFilterUpperBoxSection_{
+    position: absolute;
+    padding: 20px;
+    top: 90px !important;
+    z-index: 9999 !important;
+  }
+  .mainFilterUpperBoxSection_ main{
+    overflow: visible !important;
+  }
+  #ct-container .ct-datepicker .ct-datepicker-month .ct-datepicker-names .ct-datepicker-name, .ct-modal-container .ct-datepicker .ct-datepicker-month .ct-datepicker-names .ct-datepicker-name{
+    color: #051036 !important;
+  }
+  .container-fluid{
+    margin-bottom: 20px !important;
+  }
+  .ct-text-left{
+    display: none;
+  }
+  #ct-pickup-date span{
+    display: none;
+  }
+  #ct-return-date span{
+    display: none;
+  }
+  .ct-form-field .ct-input, .ct-form-field .ct-select{
+    border-radius: 9px !important;
+  }
+   #pickupTime{
+    border-radius: 0 !important;
+    border-top-right-radius: 10px !important;
+    border-bottom-right-radius: 10px !important;
+  }
+   #returnTime{
+    border-radius: 0 !important;
+    border-top-right-radius: 10px !important;
+    border-bottom-right-radius: 10px !important;
+  }
+   #pickupDate{
+    border-radius: 0 !important;
+    border-top-left-radius: 10px !important;
+    border-bottom-left-radius: 10px !important;
+  }
+   #returnDate{
+    border-radius: 0 !important;
+    border-top-left-radius: 10px !important;
+    border-bottom-left-radius: 10px !important;
+  }
+
+  #searchCarsFormBtn-searchcars{
+    background-color: #051036 !important;
+  }
+  .ct-datepicker-header{
+    background-color: #051036 !important;
+  }
+  .masthead-slider__nav.-prev{
+display: none;
+  }
+
+
+  .ct-grid.ct-search-form__top-block .ct-grid{
+    display: grid;
+    grid-template-columns: auto auto auto;
+  }
+  .ct-grid div#ct-pickup-date .ct-grid{
+    display: flex;
+  }
+  .ct-grid div#ct-return-date .ct-grid{
+    display: flex;
+  }
+  #ct-return-date{
+    margin-left: 5px;
+  }
+  .ct-grid.ct-search-form__top-block{
+    display: grid;
+  }
+  #ct-checkbox{
+    position: absolute;
+    width: fit-content !important;
+    right: 0;
+    top: -14px;
+  }
+  @media screen and (max-width:1090px) {
+    .mainFilterUpperBoxSection_{
+        position: static;
+        padding: 20px;
+        top: 0 !important;
+      }
+      .ct-grid.ct-search-form__top-block .ct-grid{
+        display: grid;
+        grid-template-columns: auto ;
+      }
+      #ct-checkbox{
+        position: static;
+      
+      }
+    
+  }

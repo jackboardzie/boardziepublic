@@ -1,0 +1,251 @@
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useMainContext } from "../../../Context/MainContext";
+const Header1 = () => {
+  const [navbar, setNavbar] = useState(true);
+  const {useModal} = useMainContext()
+  const [showMenu, setShowMenu] = useState(false);
+  const { t } = useTranslation();
+  const changeBackground = () => {
+    if (window.scrollY >= 10) {
+      setNavbar(true);
+    } else {
+      setNavbar(false);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", changeBackground);
+  }, []);
+
+  return (
+    <>
+      <nav className="bg-white border-gray-200 ">
+        <div className="max-w-screen-xl relative flex flex-wrap items-center justify-between mx-auto p-3">
+          <Link
+            href="/"
+            className="flex items-center space-x-3 rtl:space-x-reverse"
+          >
+            <img
+              src="/img/general/logo.png"
+              className="h-12"
+              alt="Boardzie Logo"
+            />
+          </Link>
+          <button
+            onClick={() => {
+              setShowMenu(!showMenu);
+            }}
+            data-collapse-toggle="navbar-default"
+            type="button"
+            className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200   "
+            aria-controls="navbar-default"
+            aria-expanded="false"
+          >
+            <span className="sr-only">Open main menu</span>
+            <svg
+              className="w-5 h-5"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 17 14"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M1 1h15M1 7h15M1 13h15"
+              />
+            </svg>
+          </button>
+          <div className={`${!showMenu?'hidden':'block'} top-24 z-50 w-full left-0 md:static absolute md:block md:w-auto`}>
+          <div
+            className={`mx-2 md:block md:w-auto`}
+            id="navbar-default"
+          >
+            <ul className="font-medium flex flex-col p-4 md:!p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:!border-0 md:bg-white">
+              <li>
+                <Link
+                  href="/"
+                  className="block py-2 px-3 text-white bg-blue-700 rounded-sm md:!bg-transparent md:!text-blue-700 md:p-0  md:!dark:text-blue-500"
+                  aria-current="page"
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about"
+                  className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0     "
+                >
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/pricing"
+                  className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0     "
+                >
+                  List with Boardzie
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/creative"
+                  className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0     "
+                >
+                  Creative
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/drone-service"
+                  className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0     "
+                >
+                  Drone Services
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-blue-700 md:p-0     "
+                >
+                  My Account
+                </a>
+              </li>
+              <li>
+                <button
+                onClick={()=>{useModal("signup",{})}}
+                  
+                  className="px-2 w-full md:w-auto !mt-2 md:!mt-0 bg-blue-800 text-white font-bold h-10 rounded-lg"
+                >
+                  Get Started
+                </button>
+              </li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* End Header */}
+    </>
+  );
+};
+
+export default Header1;
+// import Link from "next/link";
+// import { useEffect, useState } from "react";
+// import MainMenu from "../MainMenu";
+// import MobileMenu from "../MobileMenu";
+// import CurrenctyMegaMenu from "../CurrenctyMegaMenu";
+// import LanguageMegaMenu from "../LanguageMegaMenu";
+// import { useTranslation } from "react-i18next";
+// const Header1 = () => {
+//   const [navbar, setNavbar] = useState(true);
+//   const {t} = useTranslation()
+//   const changeBackground = () => {
+//     if (window.scrollY >= 10) {
+//       setNavbar(true);
+//     } else {
+//       setNavbar(false);
+//     }
+//   };
+
+//   useEffect(() => {
+//     window.addEventListener("scroll", changeBackground);
+//   }, []);
+
+//   return (
+//     <>
+//       <header className={`header bg-white ${navbar ? " is-sticky" : ""}`}>
+//         <div className="header__container container">
+//           <div className="row justify-between items-center">
+//             <div className="col-auto">
+//               <div className="d-flex items-center">
+//                 <Link href="/" className="header-logo mr-20">
+//                 {/* <div className="text-dark-1 font-bold text-xl" style={{fontWeight:'800',fontSize:'30px'}}>Boardzie</div> */}
+//                   <img src="/img/general/logo.png" alt="logo icon" />
+//                   {/* <img src="/img/general/logo-dark.svg" alt="logo icon" /> */}
+//                 </Link>
+//                 {/* End logo */}
+//               </div>
+//               {/* End d-flex */}
+//             </div>
+//             {/* End col */}
+
+//             <div className="col-auto">
+//               <div className="d-flex items-center">
+
+//                 {/* End header-menu */}
+
+//                 {/* Start btn-group */} <LanguageMegaMenu textclassName="text-blue-700" />
+//                 <div className="d-flex items-center ml-20 is-menu-opened-hide md:d-none">
+//                 <div className="row x-gap-20 items-center ">
+//                   <CurrenctyMegaMenu textclassName="text-blue-700" />
+//                   {/* End Megamenu for Currencty */}
+
+//                   {/* Start vertical devider*/}
+//                   <div className="col-auto">
+//                     <div className="w-1 h-20 bg-white-20" />
+//                   </div>
+//                   {/* End vertical devider*/}
+
+//                   {/* End Megamenu for Language */}
+//                 </div>
+//                   <Link
+//                   target="_blank"
+//                     href="https://customer.cartrawler.com/"
+//                     rel="nofollow"
+//                     className="button px-30 fw-400 text-14 border-2 text-white border-white bg-blue-800 py-3 ml-20"
+//                   >
+//                    {t('Register')}
+//                   </Link>
+//                 </div>
+//                 {/* End btn-group */}
+
+//                 {/* Start mobile menu icon */}
+//                 {/* <div className="hidden xl:flex x-gap-20 items-center pl-30 text-white">
+//                   <div>
+//                     <Link
+//                       href="/others-pages/login"
+//                       className="d-flex items-center icon-user text-inherit"
+//                     />
+//                   </div>
+//                   <div>
+//                     <button
+//                       className=" items-center icon-menu d-none text-inherit text-20"
+//                       data-bs-toggle="offcanvas"
+//                       aria-controls="mobile-sidebar_menu"
+//                       data-bs-target="#mobile-sidebar_menu"
+//                     />
+
+//                     <div
+//                       className="offcanvas offcanvas-start  mobile_menu-contnet"
+//                       tabIndex="-1"
+//                       id="mobile-sidebar_menu"
+//                       aria-labelledby="offcanvasMenuLabel"
+//                       data-bs-scroll="true"
+//                     >
+//                       <MobileMenu />
+//                     </div>
+//                   </div>
+//                 </div> */}
+//                       {/* End MobileMenu */}
+//                 {/* End mobile menu icon */}
+//               </div>
+//             </div>
+//             {/* End col-auto */}
+//           </div>
+//           {/* End .row */}
+//         </div>
+//         {/* End header_container */}
+//       </header>
+//       {/* End Header */}
+//     </>
+//   );
+// };
+
+// export default Header1;

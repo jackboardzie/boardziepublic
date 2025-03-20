@@ -1,0 +1,5 @@
+{
+    "locales": ["en", "fr", "es", "de", "it", "ja", "ko", "pt", "ru", "zh"],
+    "defaultLocale": "en"
+  }
+  

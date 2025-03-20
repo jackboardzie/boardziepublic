@@ -1,0 +1,84 @@
+:root {
+  --form-color: white; /* You can choose any color code you like */
+  --button-color: #051036; /* You can choose any color code you like */
+}
+
+#ct-container {
+  border-radius: 9px;
+  padding: 0 20px;
+  padding-top: 20px;
+  position: relative;
+  padding-bottom :20px;
+  background: transparent !important;
+  margin: auto !important;
+}
+#ct-container::before {
+  position: absolute;
+  height: 100%;
+  left: 0;
+  opacity: 0.9;
+  top: 0px;
+  content: "";
+  background-color: var(--form-color) !important;
+  border-radius: 9px !important;
+  box-shadow: 4px 4px 12px gray;
+  padding-top: 20px;
+  padding-bottom :20px;
+  width: 100% !important;
+  margin: auto !important;
+}
+.container-fluid{
+  margin-bottom: 20px !important;
+}
+.ct-text-left{
+  display: none;
+}
+#ct-pickup-date span{
+  display: none;
+}
+#ct-return-date span{
+  display: none;
+}
+.ct-form-field .ct-input, .ct-form-field .ct-select{
+  border-radius: 9px !important;
+}
+ #pickupTime{
+  border-radius: 0 !important;
+  border-top-right-radius: 10px !important;
+  border-bottom-right-radius: 10px !important;
+}
+ #returnTime{
+  border-radius: 0 !important;
+  border-top-right-radius: 10px !important;
+  border-bottom-right-radius: 10px !important;
+}
+ #pickupDate{
+  border-radius: 0 !important;
+  border-top-left-radius: 10px !important;
+  border-bottom-left-radius: 10px !important;
+}
+ #returnDate{
+  border-radius: 0 !important;
+  border-top-left-radius: 10px !important;
+  border-bottom-left-radius: 10px !important;
+}
+
+#searchCarsFormBtn-searchcars{
+  background-color: var(--button-color) !important;
+}
+.ct-datepicker-header{
+  background-color: var(--button-color) !important;
+}
+.ct-datepicker .ct-datepicker-header{
+  background-color: var(--button-color) !important;
+}
+.ctc-form__group--checkbox{
+  display: flex !important;
+  /* max-width: 90px !important; */
+}
+@media (min-width:769px){
+  .ctc-form__group--checkbox{
+    display: flex !important;
+    max-width: 90px !important;
+  }
+}   
