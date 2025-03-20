@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 // import SeoModal from "../../../../components/common/SeoModal"
 import SeoModal from "../../../../components/common/SeoModal"
-import userContex from '../../../../Context/userContex'
+import userContex from '../../../../components/context/userContex'
 import axios from 'axios'
 import htmlToText from 'html-to-text';
 // import Cookies from 'js-cookie'

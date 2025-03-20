@@ -1,5 +1,5 @@
 import React, { useEffect, useContext, useState } from 'react';
-import userContex from '../../Context/userContex';
+import userContex from '../context/userContex';
 function CheckAuth(props) {
     const i = useContext(userContex);
     const checkEnrollment = async () => {

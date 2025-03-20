@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useMainContext } from "../../../Context/MainContext";
+import {useMainContext} from "../../context/MainContext";
 const Header1 = () => {
   const [navbar, setNavbar] = useState(true);
   const {useModal} = useMainContext()

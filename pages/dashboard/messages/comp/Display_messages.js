@@ -5,8 +5,8 @@ import {useContext, useState} from "react"
 import ArticleModal from "../../../../components/common/ArticleModal"
 import TableModal from "../../../../components/common/TableModal"
 import { useEffect } from "react"
-import userContex from "../../../../Context/userContex"
-import {Pagination} from "antd"
+import userContex from "../../../../components/context/userContex"
+// import {Pagination} from "antd"
 const limit = 30
 const App = () => {
     const i = useContext(userContex)
@@ -92,7 +92,7 @@ fetchData()
                     </table>
                     {data?.length==0&&<div className="mx-auto text-center text-xl py-32">Nice😊 You have a Clean Inbox!</div>}
                 </div>
-                {pagesNum>0&&<div className='flex justify-end my-5'><Pagination onChange={(dt)=>{setPageNow(dt)}} showSizeChanger={false} defaultCurrent={1} total={pagesNum*10} /></div>}
+                {/* {pagesNum>0&&<div className='flex justify-end my-5'><Pagination onChange={(dt)=>{setPageNow(dt)}} showSizeChanger={false} defaultCurrent={1} total={pagesNum*10} /></div>} */}
             </div>
         </div>
     )

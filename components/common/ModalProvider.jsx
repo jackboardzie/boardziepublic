@@ -9,11 +9,10 @@ import {
   DialogFooter,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useMainContext } from "@/Context/MainContext";
+import { useMainContext } from "@/components/context/MainContext";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import Button from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { FaTrash } from "react-icons/fa";
 
@@ -22,16 +21,16 @@ export default function ModalProvider() {
   const onClose = () => useModal(null);
   let [createSpaceLoader, setCreateSpaceLoader] = useState(false);
   const [workspaceName, setWorkspaceName] = useState("");
-  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [selectedFiles, setSelectedFiles] = useState([]);
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (event) => {
     if (event.target.files) {
       console.log("File Selected");
       setSelectedFiles([...selectedFiles, ...Array.from(event.target.files)]);
     }
   };
 
-  const removeFile = (index: number) => {
+  const removeFile = (index) => {
     setSelectedFiles((prevFiles) => prevFiles.filter((_, i) => i !== index));
   };
 
@@ -39,7 +38,7 @@ export default function ModalProvider() {
     if (!modalPayload) return null;
   }, [modalPayload]);
 
-  const uploadWorkspaceFiles = async (e: React.FormEvent) => {
+  const uploadWorkspaceFiles = async (e) => {
     e.preventDefault();
   };
 
@@ -182,7 +181,7 @@ export default function ModalProvider() {
       </Dialog>
       <Dialog open={openModalName === "login"} onOpenChange={onClose}>
         <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
-          <div className={cn("flex flex-col gap-6")}>
+          <div className={("flex flex-col gap-6")}>
             <Card className="overflow-hidden">
               <CardContent className="grid p-0 lg:grid-cols-2">
                 <form className="p-6 lg:p-8">

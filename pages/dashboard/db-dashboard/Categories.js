@@ -1,8 +1,8 @@
 import React, { useContext, useEffect, useState } from 'react'
 import axios from 'axios'
-import userContex from '../../../Context/userContex'
+import userContex from '../../../components/context/userContex'
 import Link from "next/link"
-import { Pagination } from "antd"
+// import { Pagination } from "antd"
 import ShowCategories from './comp/ShowCategories'
 import ArticleModal from "../../../components/common/ArticleModal"
 export default function Categories() {
@@ -189,7 +189,7 @@ export default function Categories() {
                             </div>}
                         </div>
                     </div>
-                    {pagesNum > 0 && <div className='flex justify-end my-5'><Pagination onChange={(dt) => { setPageNow(dt) }} showSizeChanger={false} defaultCurrent={1} total={pagesNum * 10} /></div>}
+                    {/* {pagesNum > 0 && <div className='flex justify-end my-5'><Pagination onChange={(dt) => { setPageNow(dt) }} showSizeChanger={false} defaultCurrent={1} total={pagesNum * 10} /></div>} */}
                 </div>
             </div>
         </div>

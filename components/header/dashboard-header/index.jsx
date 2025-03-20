@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useContext, useEffect, useState } from "react";
 import MainMenu from "../MainMenu";
 import MobileMenu from "../MobileMenu";
-import userContex from "../../../Context/userContex";
+import userContex from "../../context/userContex";
 const HeaderDashBoard = () => {
   const i = useContext(userContex)
   const [navbar, setNavbar] = useState(false);

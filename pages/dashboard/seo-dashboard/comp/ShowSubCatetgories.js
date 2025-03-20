@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react'
-import userContex from '../../../../Context/userContex'
+import userContex from '../../../../components/context/userContex'
 import SeoModal from "../../../../components/common/SeoModal"
 import axios from 'axios'
 

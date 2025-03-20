@@ -1,6 +1,7 @@
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import { withTranslation } from "next-i18next";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { createCache, extractStyle, StyleProvider } from '@ant-design/cssinjs';
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 // import { useRouter } from "next/router";
@@ -68,25 +69,50 @@ function MyDocument({ currentLocale, elems }) {
 //     elems
 //   };
 // };
-export async function getServerSideProps(ctx) {
-  const { locales } = ctx;
-  const currentLocale = ctx.locale;
-  // Fetch translations on the server
-  const i18n = await serverSideTranslations(ctx.locale, ["common"]);
-  const query = ctx.query;
-  const airport = query?.airport;
-  const country = query?.country;
 
-  const elems = locales.map((el) => {
-    return `https://www.boardzie.com/${
-      el !== "en" ? el + "/" : ""
-    }${country}/${airport}`;
-  });
+MyDocument.getInitialProps = async (ctx) => {
+  const cache = createCache();
+  const originalRenderPage = ctx.renderPage;
+  ctx.renderPage = () =>
+    originalRenderPage({
+      enhanceApp: (App) => (props) => (
+        <StyleProvider cache={cache}>
+          <App {...props} />
+        </StyleProvider>
+      ),
+    });
 
+  const initialProps = await Document.getInitialProps(ctx);
+  const style = extractStyle(cache, true);
   return {
-    // currentLocale,
-    elems,
+    ...initialProps,
+    styles: (
+      <>
+        {initialProps.styles}
+        <style dangerouslySetInnerHTML={{ __html: style }} />
+      </>
+    ),
   };
-}
+};
+// export async function getServerSideProps(ctx) {
+//   const { locales } = ctx;
+//   const currentLocale = ctx.locale;
+//   // Fetch translations on the server
+//   const i18n = await serverSideTranslations(ctx.locale, ["common"]);
+//   const query = ctx.query;
+//   const airport = query?.airport;
+//   const country = query?.country;
+
+//   const elems = locales.map((el) => {
+//     return `https://www.boardzie.com/${
+//       el !== "en" ? el + "/" : ""
+//     }${country}/${airport}`;
+//   });
+
+//   return {
+//     // currentLocale,
+//     elems,
+//   };
+// }
 
 export default withTranslation()(MyDocument);

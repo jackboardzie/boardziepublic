@@ -3,7 +3,7 @@ import { useState } from "react";
 import React from "react";
 import { useRouter } from "next/router";
 import { useEffect, useReducer } from "react";
-import { Pagination } from "antd";
+// import { Pagination } from "antd";
 import axios from "axios";
 let usa_data = [
   { name: "Times Square, New York" },

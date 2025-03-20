@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useContext, useState } from "react";
 import axios from "axios"
-import userContex from "../../../Context/userContex";
+import userContex from "../../context/userContex";
 import { useRouter } from "next/router";
 const LoginForm = ({host}) => {
   const i = useContext(userContex)

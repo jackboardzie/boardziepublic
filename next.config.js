@@ -12,6 +12,16 @@ const nextConfig = {
     locales: ['en', 'es', 'pt', 'de', 'it', 'nl', 'tr', 'fr', 'ar', 'zh'],
     defaultLocale: 'en',
   },
+  transpilePackages: ["antd", "@ant-design/icons", "ant-design/icons-svg"],
+  webpack: (config) => {
+    config.module.rules.push({
+      test: /\.m?js$/,
+      resolve: {
+        fullySpecified: false,
+      },
+    });
+    return config;
+  },
 };
 
 

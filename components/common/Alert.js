@@ -1,6 +1,6 @@
 import react, { useContext, useRef } from "react";
 import { useEffect, useState } from "react";
-import userContex from "../../Context/userContex";
+import userContex from "../context/userContex"
 export default function Alert() {
   const [showAlert, setShowAlert] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);

@@ -1,14 +1,14 @@
-import React, { ReactNode } from "react";
+import React from "react";
 import { LuLoaderCircle } from "react-icons/lu";
-interface ButtonProps {
-  children: ReactNode;
-  type?: "button" | "submit" | "reset" | undefined;
-  className?: string;
-  loader?: boolean;
-  disabled?: boolean;
-  style?: any;
-  onClick?: () => void;
-}
+// interface ButtonProps {
+//   children: ReactNode;
+//   type?: "button" | "submit" | "reset" | undefined;
+//   className?: string;
+//   loader?: boolean;
+//   disabled?: boolean;
+//   style?: any;
+//   onClick?: () => void;
+// }
 export default function Button({
   children,
   className,
@@ -17,7 +17,7 @@ export default function Button({
   type = "button",
   style,
   disabled = false,
-}: ButtonProps) {
+}) {
   return (
     <button
       disabled={disabled}

@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from 'react'
 // import Dropdown from '../../subcomponents/Dropdown'
 import axios from 'axios'
-import userContex from '../../../Context/userContex'
+import userContex from '../../../components/context/userContex'
 import Link from "next/link"
-import {Pagination} from "antd"
+// import {Pagination} from "antd"
 import ShowCategories from './comp/ShowCategories'
 import SeoModal from "../../../components/common/SeoModal"
 // import GetQuizes from './GetQuizes'
@@ -158,7 +158,7 @@ async function fetchDefaultPara(){
                         </div>}
                         </div>
                     </div>
-                    {pagesNum>0&&<div className='flex justify-end my-5'><Pagination onChange={(dt)=>{setPageNow(dt)}} showSizeChanger={false} defaultCurrent={1} total={pagesNum*10} /></div>}
+                    {/* {pagesNum>0&&<div className='flex justify-end my-5'><Pagination onChange={(dt)=>{setPageNow(dt)}} showSizeChanger={false} defaultCurrent={1} total={pagesNum*10} /></div>} */}
                 </div>
             </div>
         </div>

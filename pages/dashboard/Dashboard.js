@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react"
-import userContex from "../../Context/userContex"
+import userContex from "../../components/context/userContex"
 import { useRouter } from "next/router"
 import CheckAuth from "../../components/common/CheckAuth"
 import Link from "next/link"
