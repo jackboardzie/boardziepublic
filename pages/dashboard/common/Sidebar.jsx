@@ -9,12 +9,12 @@ const Sidebar = () => {
   const {setAuthUser} = useAuth();
 
   const sidebarContent = [
-    // {
-    //   id: 1,
-    //   icon: "/img/dashboard/sidebar/compass.svg",
-    //   name: "Dashboard",
-    //   routePath: "/dashboard/db-dashboard",
-    // },
+    {
+      id: 1,
+      icon: "/img/dashboard/sidebar/compass.svg",
+      name: "Home",
+      routePath: "/",
+    },
     // {
     //   id: 2,
     //   icon: "/img/dashboard/sidebar/booking.svg",

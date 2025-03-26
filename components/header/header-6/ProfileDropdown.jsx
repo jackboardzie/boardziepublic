@@ -19,7 +19,7 @@ import Button from "../../ui/Button";
 import { useAuth } from "../../context/AuthContext";
 import { useLogout } from "../../../hooks/useLogout";
 export default function ProfileDropdown() {
-  const { setAuthUser } = useAuth();
+  const { user,setAuthUser } = useAuth();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -27,7 +27,7 @@ export default function ProfileDropdown() {
           <Image
             width={50}
             height={50}
-            src="/img/avatars/3.png"
+            src={user.image||"/img/avatars/5.jpg"}
             alt="image"
             className="size-50 rounded-22 object-cover"
           />
