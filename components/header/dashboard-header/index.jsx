@@ -80,7 +80,7 @@ const HeaderDashBoard = () => {
                 </div>
 
                 <div  className="row items-center x-gap-5 y-gap-20 pl-20 lg:d-none">
-                  <Link href='/dashboard/messages' className="col-auto">
+                  <Link href='/' className="col-auto">
                     <button className={`button ${isRead && 'animate-bounce'} relative -blue-1-05 size-50 rounded-22 flex-center`}>
                       <i className="icon-email-2 text-20"></i>
                       {isRead && <div className="w-2 relative right-0 -top-2 h-2 rounded-full bg-lime-500"></div>}

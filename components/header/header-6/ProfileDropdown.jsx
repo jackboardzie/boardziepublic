@@ -16,7 +16,10 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import Button from "../../ui/Button";
+import { useAuth } from "../../context/AuthContext";
+import { useLogout } from "../../../hooks/useLogout";
 export default function ProfileDropdown() {
+  const { setAuthUser } = useAuth();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -76,7 +79,14 @@ export default function ProfileDropdown() {
         <DropdownMenuItem disabled>API</DropdownMenuItem>  */}
         <DropdownMenuSeparator />
         <DropdownMenuItem className="text-red-500">
-          Log out
+          <button
+          className="w-full text-left"
+            onClick={() => {
+              useLogout(setAuthUser);
+            }}
+          >
+            Log out
+          </button>
           <DropdownMenuShortcut></DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>

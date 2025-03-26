@@ -7,8 +7,8 @@ import toast from "react-hot-toast"
 const PersonalInfo = () => {
   const { editAccount, isLoading, error, success } = useEditAccount();
   const { user } = useAuth();
-  const [image,setImage] = useState(user.image);
-  const [data,setData] = useState({name:user.name,companyName:user.companyName,address:user.address,phoneNumber:user?.phoneNumber,email:user.email})
+  const [image,setImage] = useState(user?.image);
+  const [data,setData] = useState({name:user?.name,companyName:user?.companyName,address:user?.address,phoneNumber:user?.phoneNumber,email:user?.email})
   const handleImageChange = (e) => {
     const file = e.target.files && e.target.files[0];
     const reader = new FileReader();
@@ -40,7 +40,7 @@ const PersonalInfo = () => {
 
   const handleSave = () => {
     editAccount(data, () => {
-      toast({title:"Profile Updated Successfully!"})
+      toast.success("Profile Updated Successfully!")
     });
   };
 

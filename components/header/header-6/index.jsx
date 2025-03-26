@@ -81,7 +81,7 @@ const Header1 = () => {
                   <li className="block md:hidden">
                     <button
                       onClick={() => {
-                        useModal("signup", {});
+                        useModal("login", {});
                       }}
                       className="px-2 w-full md:w-auto !mt-2 md:!mt-0 bg-blue-800 text-white font-bold h-10 rounded-lg"
                     >
@@ -147,7 +147,7 @@ const Header1 = () => {
                       </div>
 
                       <div className="row items-center x-gap-5 y-gap-20 pl-20 lg:d-none">
-                        <Link href="/dashboard/messages" className="col-auto">
+                        <Link href="/" className="col-auto">
                           <button
                             className={`button ${
                               isRead && "animate-bounce"
@@ -176,7 +176,7 @@ const Header1 = () => {
                 <li className="">
                   <button
                     onClick={() => {
-                      useModal("signup", {});
+                      useModal("login", {});
                     }}
                     className="px-2 hidden md:block w-full md:w-auto !mt-2 md:!mt-0 bg-blue-800 text-white font-bold h-10 rounded-lg"
                   >

@@ -16,6 +16,10 @@ module.exports = {
           "0%,70%,100%": { opacity: "1" },
           "20%,50%": { opacity: "0" },
         },
+        spin: {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -67,6 +71,7 @@ module.exports = {
     },
     animation: {
       "caret-blink": "caret-blink 1.25s ease-out infinite",
+      spin: "spin 1s linear infinite",
     },
   },
   plugins: [require("tailwindcss-animate")],

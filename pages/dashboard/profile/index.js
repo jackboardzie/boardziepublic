@@ -4,11 +4,12 @@ import Header from "../../../components/header/dashboard-header";
 import SettingsTabs from "./components/index";
 import Footer from "../common/Footer";
 import Dashboard from "../Dashboard";
-const index = () => {
+// import withAuth from "../Dashboard";
+import withAuth from "../../../components/auth/withAuth";
+const Index = () => {
   return (
-    <Dashboard>
+    <>
       <Seo pageTitle="Settings" />
-      {/* End Page Title */}
 
       <div className="header-margin"></div>
 
@@ -46,8 +47,8 @@ const index = () => {
         {/* End dashbaord content */}
       </div>
       {/* End dashbaord content */}
-    </Dashboard>
+    </>
   );
 };
 
-export default index;
+export default withAuth(Index);

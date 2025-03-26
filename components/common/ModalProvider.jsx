@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { useMainContext } from "@/components/context/MainContext";
 import { FaArrowRightLong } from "react-icons/fa6";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "react-hot-toast";
 import { Label } from "@/components/ui/label";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import {
@@ -29,8 +29,24 @@ import ApiService from "../../lib/Service";
 export default function ModalProvider() {
   const { openModalName, useModal, modalPayload } = useMainContext();
   const onClose = () => useModal(null);
-  const { toast } = useToast();
   const [selectedFiles, setSelectedFiles] = useState([]);
+  const [loginData, setLoginData] = useState({ email: "", password: "" });
+  const [otpDialogOpen, setOtpDialogOpen] = useState(true);
+  const [err, setErr] = useState("");
+  const [fpEmail, setFpEmail] = useState("");
+  const [fpStep, setFpStep] = useState(1);
+  const [fploader, setFploader] = useState(false);
+  const [loginLoader, setLoginLoader] = useState(false);
+  // Register User States
+  const [step, setStep] = useState(1);
+  const [otp, setOtp] = useState("");
+  const [registrationData, setRegistrationData] = useState({
+    email: "",
+    name: "",
+  });
+  const [regSubmitBtnLoader, setRegSubmitBtnLoader] = useState(false);
+  const [otpButtonLoader, setOtpButtonLoader] = useState(false);
+  const [regErr, setRegErr] = useState("");
 
   const handleFileChange = (event) => {
     if (event.target.files) {
@@ -50,21 +66,9 @@ export default function ModalProvider() {
   const uploadWorkspaceFiles = async (e) => {
     e.preventDefault();
   };
-
-  const [loginData, setLoginData] = useState({ email: "", password: "" });
-  const [err, setErr] = useState("");
-  const [loginLoader, setLoginLoader] = useState(false);
-
-  // Register User States
-  const [step, setStep] = useState(1);
-  const [otp, setOtp] = useState("");
-  const [registrationData, setRegistrationData] = useState({
-    email: "",
-    name: "",
-  });
-  const [regSubmitBtnLoader, setRegSubmitBtnLoader] = useState(false);
-  const [otpButtonLoader, setOtpButtonLoader] = useState(false);
-  const [regErr, setRegErr] = useState("");
+  const AuthFunc = async (thirdParty) => {
+    window.location.href = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/auth/${thirdParty}`;
+  };
 
   const saveToken = async (token) => {
     document.cookie = `authToken=${token}`;
@@ -79,9 +83,7 @@ export default function ModalProvider() {
     const res = await ApiService.post("/api/auth/login", loginData);
     if (res.error) {
       setErr(res.error);
-      toast({
-        title: `❌ ${res.error}`,
-      });
+      toast.error(`${res.error}`);
       setLoginLoader(false);
     }
     console.log(res);
@@ -92,8 +94,8 @@ export default function ModalProvider() {
 
   const signupRequest = async (e) => {
     e.preventDefault();
-    if(registrationData.password !== registrationData.cpassword){
-      toast({ title: `❌ Password Mismatch, Please Confirm Password Correctly!` });
+    if (registrationData.password !== registrationData.cpassword) {
+      toast.error("Password Mismatch, Please Confirm Password Correctly!");
       return null;
     }
     setRegSubmitBtnLoader(true);
@@ -102,7 +104,7 @@ export default function ModalProvider() {
       console.log("The Err is ", res);
       if (res.err || res.error) {
         setRegSubmitBtnLoader(false);
-        toast({ title: `❌ ${res.error}` });
+        toast.error(`${res.error}`);
         return setRegErr(res.err || res.error);
       }
       setRegErr("");
@@ -125,7 +127,7 @@ export default function ModalProvider() {
       console.log(res);
       if (res.error) {
         setOtp("");
-        toast({ title: `❌ ${res.err || res.error}` });
+        toast.error(`${res.err || res.error}`);
         setOtpButtonLoader(false);
         return setRegErr(res.err);
       }
@@ -137,6 +139,27 @@ export default function ModalProvider() {
       setOtpButtonLoader(false);
     } catch {
       setOtpButtonLoader(false);
+    }
+  };
+
+  const fpRequest = async (e) => {
+    e.preventDefault();
+    setFploader(true);
+    try {
+      const res = await ApiService.post("/api/auth/forget-password", {
+        email: fpEmail,
+      });
+      console.log("The Err is ", res);
+      if (res.error) {
+        setFploader(false);
+        toast.error(`${res.error}`);
+        return setErr(res.error);
+      }
+      setErr("");
+      setFpStep(2);
+      setFploader(false);
+    } catch (err) {
+      console.error("Get Error in FP Request", err);
     }
   };
 
@@ -174,12 +197,15 @@ export default function ModalProvider() {
                     <div className="grid gap-2">
                       <div className="flex items-center">
                         <Label htmlFor="password">Password</Label>
-                        <a
-                          href="#"
+                        <button
+                          onClick={() => {
+                            useModal("fp");
+                          }}
+                          type="button"
                           className="ml-auto text-sm underline-offset-2 hover:underline"
                         >
                           Forgot your password?
-                        </a>
+                        </button>
                       </div>
                       <Input
                         value={loginData.password}
@@ -227,7 +253,13 @@ export default function ModalProvider() {
                         </svg>
                         <span className="sr-only">Login with Apple</span>
                       </Button> */}
-                      <Button className="w-9">
+                      <Button
+                        onClick={() => {
+                          AuthFunc("google");
+                        }}
+                        type="button"
+                        className="w-9"
+                      >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -258,6 +290,7 @@ export default function ModalProvider() {
                         onClick={() => {
                           useModal("signup", {});
                         }}
+                        type="button"
                         className="underline underline-offset-4"
                       >
                         Sign Up
@@ -339,14 +372,14 @@ export default function ModalProvider() {
                         <Label htmlFor="mewpassword">New Password</Label>
                       </div>
                       <Input
-                      value={registrationData.password}
-                      onChange={(e) => {
-                        setRegistrationData({
-                          ...registrationData,
-                          password: e.target.value,
-                        });
-                      }}
-                      min={8}
+                        value={registrationData.password}
+                        onChange={(e) => {
+                          setRegistrationData({
+                            ...registrationData,
+                            password: e.target.value,
+                          });
+                        }}
+                        min={8}
                         id="mewpassword"
                         type="password"
                         placeholder="******"
@@ -358,14 +391,14 @@ export default function ModalProvider() {
                         <Label htmlFor="cpassword">Confirm Password</Label>
                       </div>
                       <Input
-                      value={registrationData.cpassword}
-                      onChange={(e) => {
-                        setRegistrationData({
-                          ...registrationData,
-                          cpassword: e.target.value,
-                        });
-                      }}
-                      min={8}
+                        value={registrationData.cpassword}
+                        onChange={(e) => {
+                          setRegistrationData({
+                            ...registrationData,
+                            cpassword: e.target.value,
+                          });
+                        }}
+                        min={8}
                         id="cpassword"
                         type="password"
                         placeholder="******"
@@ -404,7 +437,13 @@ export default function ModalProvider() {
                         </svg>
                         <span className="sr-only">Login with Apple</span>
                       </Button> */}
-                      <Button className="w-9">
+                      <Button
+                        onClick={() => {
+                          AuthFunc("google");
+                        }}
+                        type="button"
+                        className="w-9"
+                      >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -447,8 +486,12 @@ export default function ModalProvider() {
           </div>
         </DialogContent>
       </Dialog>
-      <Dialog open={openModalName === "otp"} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
+      <Dialog open={openModalName === "otp"} onOpenChange={otpDialogOpen}>
+        <DialogContent
+          onInteractOutside={(e) => e.preventDefault()}
+          onEscapeKeyDown={(e) => e.preventDefault()}
+          className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto"
+        >
           <div className={"flex flex-col gap-6"}>
             <div className="">
               <div className="grid p-0 lg:grid-cols-2">
@@ -506,6 +549,79 @@ export default function ModalProvider() {
                     </div>
                   </div>
                 </form>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+      <Dialog
+        open={openModalName === "fp"}
+        onOpenChange={(event) => {
+          setFpStep(1);
+          onClose(event);
+        }}
+      >
+        <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
+          <div className={"flex flex-col gap-6"}>
+            <div className="">
+              <div className="grid p-0 lg:grid-cols-2">
+                <div className="relative hidden bg-muted lg:block">
+                  <img
+                    src="/img/general/signup_img.avif"
+                    alt="Image"
+                    className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+                  />
+                </div>
+                <div className="p-6 lg:p-8 overflow-y-auto">
+                  <div className="w-full flex flex-col items-center justify-center !text-center">
+                    <div className="mb-2 text-[36px] leading-[44px] font-bold">
+                      Reset Your Password
+                    </div>
+                    <div className="text-gray-500 text-[16px] leading-[24px] max-w-[300px]">
+                      Please Enter your Account Email to get Password Reset
+                      Instructions
+                    </div>
+                  </div>
+                  {fpStep == 1 && (
+                    <form
+                      onSubmit={fpRequest}
+                      className="p-6 lg:p-8 w-full overflow-y-auto"
+                    >
+                      <div className="grid gap-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input
+                          value={fpEmail}
+                          onChange={(e) => {
+                            setFpEmail(e.target.value);
+                          }}
+                          type="email"
+                          placeholder="jack@example.com"
+                          required
+                        />
+                      </div>
+
+                      {regErr && (
+                        <div className="text-red-500 mt-2 mb-2">{regErr}</div>
+                      )}
+                      <Button
+                        loader={fploader}
+                        type="submit"
+                        className="link inline-flex justify-center items-center gap-2 py-4 px-6 bg-primary-key !rounded-[5px] font-bold text-white w-full duration-200 transition-all group"
+                      >
+                        <span>Continue</span>
+                        <span className="group-hover:animate-[toRightFromLeft_0.3s_forwards] text-white text-[16px]">
+                          <FaArrowRightLong />
+                        </span>
+                      </Button>
+                    </form>
+                  )}
+                  {fpStep == 2 && (
+                    <div className="p-6 lg:p-8 py-28 overflow-y-auto">
+                      <strong>Instructions Sent✅</strong> <br />
+                      Check your Mailbox to reset Your Password
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>

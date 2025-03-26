@@ -12,6 +12,7 @@ import Categories from "./Categories"
 import axios from "axios";
 import { useState } from "react";
 import Image from "next/image";
+
 const index = ({ host }) => {
   const [isLoading, setIsloading] = useState(false)
   async function handleFileChange(e) {
@@ -132,6 +133,7 @@ const index = ({ host }) => {
     </Dashboard>
   );
 };
+
 export async function getServerSideProps() { 
   const host = process.env.NEXT_PUBLIC_HOST
   return {
