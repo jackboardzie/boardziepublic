@@ -23,7 +23,8 @@ const Index = () => {
   const [tabIndex, setTabIndex] = useState(0);
 
   return (
-    <Tabs
+    <>
+      {/* <Tabs
       className="tabs -underline-2 js-tabs"
       selectedIndex={tabIndex}
       onSelect={(index) => setTabIndex(index)}
@@ -50,7 +51,9 @@ const Index = () => {
           </TabPanel>
         ))}
       </div>
-    </Tabs>
+    </Tabs> */}
+      <PersonalInfo />
+    </>
   );
 };
 

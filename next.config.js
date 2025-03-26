@@ -4,15 +4,23 @@
 // module.exports = {
 //   i18n,
 // };
-const dotenv = require('dotenv');
+const dotenv = require("dotenv");
 dotenv.config();
 const nextConfig = {
   reactStrictMode: false,
-  i18n:  {
-    locales: ['en', 'es', 'pt', 'de', 'it', 'nl', 'tr', 'fr', 'ar', 'zh'],
-    defaultLocale: 'en',
+  i18n: {
+    locales: ["en", "es", "pt", "de", "it", "nl", "tr", "fr", "ar", "zh"],
+    defaultLocale: "en",
   },
   transpilePackages: ["antd", "@ant-design/icons", "ant-design/icons-svg"],
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "shortful-content-bucket.s3.eu-north-1.amazonaws.com",
+      },
+    ],
+  },
   webpack: (config) => {
     config.module.rules.push({
       test: /\.m?js$/,
@@ -23,6 +31,5 @@ const nextConfig = {
     return config;
   },
 };
-
 
 module.exports = nextConfig;

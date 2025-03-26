@@ -107,7 +107,7 @@ export const dashboardItems = [
   },
   {
     name: "Settings",
-    routePath: "/dashboard/db-settings",
+    routePath: "/dashboard/profile",
   },
   {
     name: "Vendor Dashboard",

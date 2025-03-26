@@ -9,25 +9,21 @@ import "swiper/css/effect-cards";
 import "aos/dist/aos.css";
 import "../styles/index.scss";
 import "../styles/searchComp.css";
-// import { Provider } from "react-redux";
-// import { store } from "../appi/store";
+import { Toaster } from "react-hot-toast"
+import * as cookie from "cookie";
 import NoteState from "../components/context/NoteState";
-import CheckAuth from "../components/common/CheckAuth";
+import { AuthProvider } from "../components/context/AuthContext";
 import Alert from "../components/common/Alert";
 import ModalProvider from "../components/common/ModalProvider";
 import MainContextProvider from "../components/context/MainContext";
 import "../i18n";
 import { appWithTranslation, useTranslation } from "next-i18next";
-import { useRouter } from "next/router";
+import axios from "axios";
 if (typeof window !== "undefined") {
   require("bootstrap/dist/js/bootstrap");
 }
 
-function App({ Component, pageProps }) {
-  const [showOther, handleData] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const { i18n } = useTranslation();
-  const router = useRouter();
+function App({ Component, pageProps, user }) {
   useEffect(() => {
     Aos.init({
       duration: 1200,
@@ -35,29 +31,48 @@ function App({ Component, pageProps }) {
     });
   }, []);
 
-  // This effect runs when the route changes
   useEffect(() => {
-    // document.documentElement.lang = router.locale;
-
-    // Change the language based on the route
-    i18n.changeLanguage(router.locale);
-  }, [router.locale]);
+    console.log("user", user);
+  }, [user]);
   return (
     <main>
-      <NoteState>
-        {/* {!loading&&  */}
-        <MainContextProvider>
-            <CheckAuth setLoading={setLoading} handleData={handleData} />
+      <AuthProvider initialUser={user}>
+        <NoteState>
+          <MainContextProvider>
             <Alert />
             <Component {...pageProps} />
             <ModalProvider />
-            {/* <NavigationBottom/> */}
+            <Toaster position="bottom-right"/>
             <SrollTop />
-        </MainContextProvider>
-        {/* } */}
-      </NoteState>
+          </MainContextProvider>
+        </NoteState>
+      </AuthProvider>
     </main>
   );
 }
+
+App.getInitialProps = async ({ ctx }) => {
+  let user = null;
+  console.log("In The Server Get User");
+  try {
+    if (ctx.req) {
+      const url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/profile/getUser`;
+      const cookies = cookie.parse(ctx.req.headers.cookie || "");
+      const authToken = cookies.authToken || "";
+      console.log("Auth Token is ", authToken);
+      if (authToken) {
+        const res = await axios.get(url, {
+          headers: { Authorization: `Bearer ${authToken}` },
+        });
+        user = res.data.user;
+        console.log("User is ", user);
+      }
+    }
+  } catch (error) {
+    console.error("User not authenticated", error);
+  }
+
+  return { user };
+};
 
 export default appWithTranslation(App);

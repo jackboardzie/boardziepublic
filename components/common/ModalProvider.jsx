@@ -10,17 +10,26 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useMainContext } from "@/components/context/MainContext";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { useToast } from "@/hooks/use-toast";
 import { Label } from "@/components/ui/label";
+import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+
 import { Input } from "@/components/ui/input";
 import Button from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FaTrash } from "react-icons/fa";
-
+import ApiService from "../../lib/Service";
 export default function ModalProvider() {
   const { openModalName, useModal, modalPayload } = useMainContext();
   const onClose = () => useModal(null);
-  let [createSpaceLoader, setCreateSpaceLoader] = useState(false);
-  const [workspaceName, setWorkspaceName] = useState("");
+  const { toast } = useToast();
   const [selectedFiles, setSelectedFiles] = useState([]);
 
   const handleFileChange = (event) => {
@@ -42,152 +51,110 @@ export default function ModalProvider() {
     e.preventDefault();
   };
 
+  const [loginData, setLoginData] = useState({ email: "", password: "" });
+  const [err, setErr] = useState("");
+  const [loginLoader, setLoginLoader] = useState(false);
+
+  // Register User States
+  const [step, setStep] = useState(1);
+  const [otp, setOtp] = useState("");
+  const [registrationData, setRegistrationData] = useState({
+    email: "",
+    name: "",
+  });
+  const [regSubmitBtnLoader, setRegSubmitBtnLoader] = useState(false);
+  const [otpButtonLoader, setOtpButtonLoader] = useState(false);
+  const [regErr, setRegErr] = useState("");
+
+  const saveToken = async (token) => {
+    document.cookie = `authToken=${token}`;
+    localStorage.setItem("authToken", token);
+    window.location.reload();
+  };
+  // Login Functions
+  const loginRequest = async (e) => {
+    e.preventDefault();
+    setErr("");
+    setLoginLoader(true);
+    const res = await ApiService.post("/api/auth/login", loginData);
+    if (res.error) {
+      setErr(res.error);
+      toast({
+        title: `❌ ${res.error}`,
+      });
+      setLoginLoader(false);
+    }
+    console.log(res);
+    if (res.token) {
+      saveToken(res.token);
+    }
+  };
+
+  const signupRequest = async (e) => {
+    e.preventDefault();
+    if(registrationData.password !== registrationData.cpassword){
+      toast({ title: `❌ Password Mismatch, Please Confirm Password Correctly!` });
+      return null;
+    }
+    setRegSubmitBtnLoader(true);
+    try {
+      const res = await ApiService.post("/api/auth/signup", registrationData);
+      console.log("The Err is ", res);
+      if (res.err || res.error) {
+        setRegSubmitBtnLoader(false);
+        toast({ title: `❌ ${res.error}` });
+        return setRegErr(res.err || res.error);
+      }
+      setRegErr("");
+      useModal("otp");
+      setRegSubmitBtnLoader(false);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const otpRequest = async (e) => {
+    e.preventDefault();
+    setRegErr("");
+    try {
+      setOtpButtonLoader(true);
+      const res = await ApiService.post("/api/auth/checkOTP", {
+        email: registrationData.email,
+        otp,
+      });
+      console.log(res);
+      if (res.error) {
+        setOtp("");
+        toast({ title: `❌ ${res.err || res.error}` });
+        setOtpButtonLoader(false);
+        return setRegErr(res.err);
+      }
+      if (res.token) {
+        setOtp("");
+        saveToken(res.token);
+        setOtpButtonLoader(false);
+      }
+      setOtpButtonLoader(false);
+    } catch {
+      setOtpButtonLoader(false);
+    }
+  };
+
   return (
     <>
-      <Dialog open={openModalName === "createWorkspace"} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-[425px] lg:max-w-[600px]">
-          <form onSubmit={() => {}}>
-            <DialogHeader>
-              <DialogTitle>Create Workspace</DialogTitle>
-              <DialogDescription>
-                Please Enter Workspace Name to Create a Workspace
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="name" className="min-w-max">
-                  Workspace Name
-                </Label>
-                <Input
-                  id="name"
-                  required
-                  onChange={(e) => {
-                    setWorkspaceName(e.target.value);
-                  }}
-                  value={workspaceName}
-                  placeholder="My Premium Workspace"
-                  className=""
-                />
-              </div>
-            </div>
-            <DialogFooter>
-              <Button
-                type="button"
-                onClick={onClose}
-                className="text-sm border-2 !border-slate-800 !text-slate-800 bg-white hover:bg-white"
-              >
-                Cancel
-              </Button>
-              <Button
-                loader={createSpaceLoader}
-                type="submit"
-                className="text-sm min-w-[180px]"
-              >
-                Create Workspace
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
-      <Dialog
-        open={openModalName === "uploadFilesToWorkspace"}
-        onOpenChange={onClose}
-      >
-        <DialogContent className="sm:max-w-[425px] lg:max-w-[600px]">
-          <form onSubmit={uploadWorkspaceFiles}>
-            <DialogHeader>
-              <DialogTitle>Upload Files to Workspace</DialogTitle>
-              <DialogDescription>
-                Please Select Files to Upload to Workspace
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="flex items-center justify-center w-full">
-                <label
-                  htmlFor="dropzone-file"
-                  className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600"
-                >
-                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                    <svg
-                      className="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400"
-                      aria-hidden="true"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 20 16"
-                    >
-                      <path
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
-                      />
-                    </svg>
-                    <p className="mb-2 text-sm text-gray-500 dark:text-gray-400">
-                      <span className="font-semibold">Click to upload</span> or
-                      drag and drop
-                    </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      SVG, PNG, JPG or GIF (MAX. 800x400px)
-                    </p>
-                  </div>
-                  <input
-                    id="dropzone-file"
-                    required
-                    min={1}
-                    type="file"
-                    className="hidden"
-                    onChange={handleFileChange}
-                    multiple
-                  />
-                </label>
-              </div>
-            </div>
-            <div className="file-preview mb-4">
-              {selectedFiles.map((file, index) => (
-                <div
-                  key={index}
-                  className="file-item flex items-center justify-between p-2 border rounded mb-2"
-                >
-                  <span>{file.name}</span>
-                  <button
-                    type="button"
-                    onClick={() => removeFile(index)}
-                    className="text-red-500 hover:text-red-700"
-                  >
-                    <FaTrash />
-                  </button>
-                </div>
-              ))}
-            </div>
-            <DialogFooter>
-              <Button
-                type="button"
-                onClick={onClose}
-                className="text-sm border-2 !border-slate-800 !text-slate-800 bg-white hover:bg-white"
-              >
-                Cancel
-              </Button>
-              <Button
-                loader={createSpaceLoader}
-                type="submit"
-                className="text-sm min-w-[180px]"
-              >
-                Upload
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
       <Dialog open={openModalName === "login"} onOpenChange={onClose}>
         <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
-          <div className={("flex flex-col gap-6")}>
+          <div className={"flex flex-col gap-6"}>
             <Card className="overflow-hidden">
               <CardContent className="grid p-0 lg:grid-cols-2">
-                <form className="p-6 lg:p-8">
+                <form onSubmit={loginRequest} className="p-6 lg:p-8">
                   <div className="flex flex-col gap-6">
                     <div className="flex flex-col items-center text-center">
-                      <img className="h-12" src="/img/general/logo.png" alt="" />
+                      <img
+                        className="h-12"
+                        src="/img/general/logo.png"
+                        alt=""
+                      />
                       <p className="text-balance text-gray-800 text-muted-foreground">
                         Login to your Boardzie account
                       </p>
@@ -195,7 +162,10 @@ export default function ModalProvider() {
                     <div className="grid gap-2">
                       <Label htmlFor="email">Email</Label>
                       <Input
-                        id="email"
+                        value={loginData.email}
+                        onChange={(e) => {
+                          setLoginData({ ...loginData, email: e.target.value });
+                        }}
                         type="email"
                         placeholder="m@example.com"
                         required
@@ -211,7 +181,19 @@ export default function ModalProvider() {
                           Forgot your password?
                         </a>
                       </div>
-                      <Input id="password" type="password" placeholder="******" required />
+                      <Input
+                        value={loginData.password}
+                        onChange={(e) => {
+                          setLoginData({
+                            ...loginData,
+                            password: e.target.value,
+                          });
+                        }}
+                        type="password"
+                        className=""
+                        placeholder="******"
+                        required
+                      />
                     </div>
                     <div>
                       <div className="text-center text-xs">
@@ -219,7 +201,11 @@ export default function ModalProvider() {
                         <a href="/terms">Terms of Service</a> and{" "}
                         <a href="/terms">Privacy Policy</a>.
                       </div>
-                      <Button type="submit" className="w-full">
+                      <Button
+                        loader={loginLoader}
+                        type="submit"
+                        className="w-full"
+                      >
                         Login
                       </Button>
                     </div>
@@ -229,7 +215,7 @@ export default function ModalProvider() {
                       </span>
                     </div>
                     <div className="flex justify-center gap-4">
-                      <Button className="w-9">
+                      {/* <Button className="w-9">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -240,7 +226,7 @@ export default function ModalProvider() {
                           />
                         </svg>
                         <span className="sr-only">Login with Apple</span>
-                      </Button>
+                      </Button> */}
                       <Button className="w-9">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -253,7 +239,7 @@ export default function ModalProvider() {
                         </svg>
                         <span className="sr-only">Login with Google</span>
                       </Button>
-                      <Button className="w-9">
+                      {/* <Button className="w-9">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -264,11 +250,16 @@ export default function ModalProvider() {
                           />
                         </svg>
                         <span className="sr-only">Login with Meta</span>
-                      </Button>
+                      </Button> */}
                     </div>
                     <div className="text-center text-sm">
                       Don&apos;t have an account?{" "}
-                      <button onClick={()=>{useModal("signup",{})}} className="underline underline-offset-4">
+                      <button
+                        onClick={() => {
+                          useModal("signup", {});
+                        }}
+                        className="underline underline-offset-4"
+                      >
                         Sign Up
                       </button>
                     </div>
@@ -288,10 +279,9 @@ export default function ModalProvider() {
       </Dialog>
       <Dialog open={openModalName === "signup"} onOpenChange={onClose}>
         <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
-          <div className={("flex flex-col gap-6")}>
+          <div className={"flex flex-col gap-6"}>
             <div className="">
               <div className="grid p-0 lg:grid-cols-2">
-               
                 <div className="relative hidden bg-muted lg:block">
                   <img
                     src="/img/general/signup_img.avif"
@@ -299,10 +289,17 @@ export default function ModalProvider() {
                     className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
                   />
                 </div>
-                <form className="p-6 lg:p-8 overflow-y-auto">
+                <form
+                  onSubmit={signupRequest}
+                  className="p-6 lg:p-8 overflow-y-auto"
+                >
                   <div className="flex flex-col gap-6">
                     <div className="flex flex-col items-center text-center">
-                      <img className="h-12" src="/img/general/logo.png" alt="" />
+                      <img
+                        className="h-12"
+                        src="/img/general/logo.png"
+                        alt=""
+                      />
                       <p className="text-balance text-gray-800 text-muted-foreground">
                         Create Boardzie Account
                       </p>
@@ -310,8 +307,14 @@ export default function ModalProvider() {
                     <div className="grid gap-2">
                       <Label htmlFor="email">User Name</Label>
                       <Input
-                        id="email"
-                        type="email"
+                        value={registrationData.name}
+                        onChange={(e) => {
+                          setRegistrationData({
+                            ...registrationData,
+                            name: e.target.value,
+                          });
+                        }}
+                        type="text"
                         placeholder="Jack Duffy"
                         required
                       />
@@ -319,7 +322,13 @@ export default function ModalProvider() {
                     <div className="grid gap-2">
                       <Label htmlFor="email">Email</Label>
                       <Input
-                        id="email"
+                        value={registrationData.email}
+                        onChange={(e) => {
+                          setRegistrationData({
+                            ...registrationData,
+                            email: e.target.value,
+                          });
+                        }}
                         type="email"
                         placeholder="m@example.com"
                         required
@@ -327,15 +336,41 @@ export default function ModalProvider() {
                     </div>
                     <div className="grid gap-2">
                       <div className="flex items-center">
-                        <Label htmlFor="password">New Password</Label>
+                        <Label htmlFor="mewpassword">New Password</Label>
                       </div>
-                      <Input id="password" type="password" placeholder="******" required />
+                      <Input
+                      value={registrationData.password}
+                      onChange={(e) => {
+                        setRegistrationData({
+                          ...registrationData,
+                          password: e.target.value,
+                        });
+                      }}
+                      min={8}
+                        id="mewpassword"
+                        type="password"
+                        placeholder="******"
+                        required
+                      />
                     </div>
                     <div className="grid gap-2">
                       <div className="flex items-center">
-                        <Label htmlFor="password">Confirm Password</Label>
+                        <Label htmlFor="cpassword">Confirm Password</Label>
                       </div>
-                      <Input id="password" type="password" placeholder="******" required />
+                      <Input
+                      value={registrationData.cpassword}
+                      onChange={(e) => {
+                        setRegistrationData({
+                          ...registrationData,
+                          cpassword: e.target.value,
+                        });
+                      }}
+                      min={8}
+                        id="cpassword"
+                        type="password"
+                        placeholder="******"
+                        required
+                      />
                     </div>
                     <div>
                       <div className="text-center text-xs">
@@ -343,7 +378,11 @@ export default function ModalProvider() {
                         <a href="/terms">Terms of Service</a> and{" "}
                         <a href="/terms">Privacy Policy</a>.
                       </div>
-                      <Button type="submit" className="w-full">
+                      <Button
+                        type="submit"
+                        loader={regSubmitBtnLoader}
+                        className="w-full"
+                      >
                         Create Account
                       </Button>
                     </div>
@@ -353,7 +392,7 @@ export default function ModalProvider() {
                       </span>
                     </div>
                     <div className="flex justify-center gap-4">
-                      <Button className="w-9">
+                      {/* <Button className="w-9">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -364,7 +403,7 @@ export default function ModalProvider() {
                           />
                         </svg>
                         <span className="sr-only">Login with Apple</span>
-                      </Button>
+                      </Button> */}
                       <Button className="w-9">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -377,7 +416,7 @@ export default function ModalProvider() {
                         </svg>
                         <span className="sr-only">Login with Google</span>
                       </Button>
-                      <Button className="w-9">
+                      {/* <Button className="w-9">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           viewBox="0 0 24 24"
@@ -388,13 +427,82 @@ export default function ModalProvider() {
                           />
                         </svg>
                         <span className="sr-only">Login with Meta</span>
-                      </Button>
+                      </Button> */}
                     </div>
                     <div className="text-center text-sm">
                       Already have an account?{" "}
-                      <button onClick={()=>{useModal("login",{})}} className="underline underline-offset-4">
+                      <button
+                        onClick={() => {
+                          useModal("login", {});
+                        }}
+                        className="underline underline-offset-4"
+                      >
                         Login
                       </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={openModalName === "otp"} onOpenChange={onClose}>
+        <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
+          <div className={"flex flex-col gap-6"}>
+            <div className="">
+              <div className="grid p-0 lg:grid-cols-2">
+                <div className="relative hidden bg-muted lg:block">
+                  <img
+                    src="/img/general/signup_img.avif"
+                    alt="Image"
+                    className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
+                  />
+                </div>
+                <form
+                  onSubmit={signupRequest}
+                  className="p-6 lg:p-8 overflow-y-auto"
+                >
+                  <div className="w-full h-full  flex flex-col items-center justify-center !text-center">
+                    <div className="mb-2 text-[36px] leading-[44px] font-bold">
+                      Verifty the OTP{" "}
+                    </div>
+                    <div className="text-gray-500 text-[16px] leading-[24px] max-w-[300px]">
+                      Check your Email to verify the OTP sent to your given
+                      Email Account
+                    </div>
+                    <div className="max-w-fit margin-auto">
+                      <div className="mt-4 mb-8">
+                        <InputOTP
+                          maxLength={6}
+                          pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
+                          value={otp}
+                          onChange={(value) => setOtp(value)}
+                        >
+                          <InputOTPGroup>
+                            <InputOTPSlot index={0} />
+                            <InputOTPSlot index={1} />
+                            <InputOTPSlot index={2} />
+                            <InputOTPSlot index={3} />
+                            <InputOTPSlot index={4} />
+                          </InputOTPGroup>
+                        </InputOTP>
+                        {/* <OTPInput otp={otp} setOtp={setOtp} /> */}
+                      </div>
+                      {regErr && (
+                        <div className="text-red-500 mt-2 mb-2">{regErr}</div>
+                      )}
+                      <Button
+                        disabled={otp.length !== 5}
+                        loader={otpButtonLoader}
+                        onClick={otpRequest}
+                        className="link inline-flex justify-center items-center gap-2 py-4 px-6 bg-primary-key !rounded-[5px] font-bold text-white w-full duration-200 transition-all group"
+                      >
+                        <span>Submit</span>
+                        <span className="group-hover:animate-[toRightFromLeft_0.3s_forwards] text-white text-[16px]">
+                          <FaArrowRightLong />
+                        </span>
+                      </Button>
                     </div>
                   </div>
                 </form>

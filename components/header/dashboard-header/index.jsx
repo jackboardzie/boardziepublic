@@ -4,6 +4,7 @@ import { useContext, useEffect, useState } from "react";
 import MainMenu from "../MainMenu";
 import MobileMenu from "../MobileMenu";
 import userContex from "../../context/userContex";
+import ProfileDropdown from "../header-6/ProfileDropdown";
 const HeaderDashBoard = () => {
   const i = useContext(userContex)
   const [navbar, setNavbar] = useState(false);
@@ -92,16 +93,10 @@ const HeaderDashBoard = () => {
                   </div>
                 </div>
                 <div className="pl-15">
-                  <Image
-                    width={50}
-                    height={50}
-                    src="/img/avatars/3.png"
-                    alt="image"
-                    className="size-50 rounded-22 object-cover"
-                  />
+                <ProfileDropdown/>
                 </div>
 
-                <div className="d-none xl:d-flex x-gap-20 items-center pl-20">
+                {/* <div className="d-none xl:d-flex x-gap-20 items-center pl-20">
                   <div>
                     <button
                       className="d-flex items-center icon-menu text-20"
@@ -120,7 +115,7 @@ const HeaderDashBoard = () => {
                   >
                     <MobileMenu />
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

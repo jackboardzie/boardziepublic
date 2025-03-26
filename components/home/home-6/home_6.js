@@ -1,18 +1,18 @@
 import dynamic from "next/dynamic";
 import Seo from "../../common/Seo";
-import PopularDestinations from "./PopularDestinations";
-import Footer5 from "../../footer/footer-5";
 import Header6 from "../../header/header-6";
 import Hero6 from "../../hero/hero-6";
+import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
+import Head from "next/head";
+import PopularDestinations from "./PopularDestinations";
+import Footer5 from "../../footer/footer-5";
 import BlockGuide from "./BlockGuide";
 import Faq from "./Faq";
 import Destinations from "./Destinations";
 import Testimonials from "./Testimonial";
 import Surroundings from "./Surroundings_Homepage";
-import { useTranslation } from "react-i18next";
-import { useRouter } from "next/router";
 import { useEffect } from "react";
-import Head from "next/head";
 
 const Home_6 = ({ result }) => {
   const { t, i18n } = useTranslation()
@@ -25,7 +25,7 @@ const Home_6 = ({ result }) => {
       <Header6 />
       <Hero6 />
 
-      <section className="layout-pb-md layout-pt-md" data-aos="fade-up">
+      {/* <section className="layout-pb-md layout-pt-md" data-aos="fade-up">
         <div className="container">
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
@@ -117,7 +117,7 @@ const Home_6 = ({ result }) => {
           </div>
         </div>
       </section>
-      <Footer5 />
+      <Footer5 /> */}
     </>
   );
 };
