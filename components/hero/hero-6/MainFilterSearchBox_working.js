@@ -1,40 +1,91 @@
-import { useState } from "react"
-import Search_form from "./Search_form"
-import { useEffect } from "react"
+import React, { useEffect, useState } from "react";
+import useBillboards from "../../../hooks/useBillboards"; // ✅ Import hook
 
-export default function App({ locale }) {
-  const [show_form, setShowForm] = useState(false)
-  const [rph, removePlaceholder] = useState(true)
+const BillboardMap = () => {
+  const [map, setMap] = useState(null);
+  const [selectedBillboard, setSelectedBillboard] = useState(null);
+
+  // ✅ Use React Query hook to fetch billboards
+  const { billboards, isLoading } = useBillboards();
 
   useEffect(() => {
-    setTimeout(() => {
-      showComp()
-    }, [100])
-  }, [])
+    // Load Google Maps
+    window.initMap = () => {
+      const mapInstance = new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 40.7128, lng: -74.006 }, // Default to NYC
+        zoom: 12,
+      });
 
-  function showComp(e) {
+      setMap(mapInstance);
+    };
 
-    setShowForm(true)
-    setTimeout(() => {
-      removePlaceholder(false)
-    }, 8500)
-  }
+    // Load script dynamically
+    const script = document.createElement("script");
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}&callback=initMap`;
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  // 🔥 Effect to update markers when billboards are fetched
+  useEffect(() => {
+    if (!map || isLoading || !billboards.length) return;
+
+    billboards.forEach((board) => {
+      const marker = new google.maps.Marker({
+        position: { lat: board.location.lat, lng: board.location.lng },
+        map,
+        title: board.name,
+      });
+
+      marker.addListener("click", () => {
+        setSelectedBillboard(board);
+        map.setCenter({ lat: board.location.lat, lng: board.location.lng });
+      });
+    });
+  }, [map, billboards, isLoading]);
+
+  // Handle clicking sidebar billboard
+  const handleBillboardClick = (billboard) => {
+    if (map) {
+      setSelectedBillboard(billboard);
+      map.setCenter({ lat: billboard.location.lat, lng: billboard.location.lng });
+      map.setZoom(15);
+    }
+  };
+
   return (
-    <div className="relative mb-32 h-[80vh]">
-    
-          <div className=" w-full  mx-auto gap-2 md:w-[38rem] lg:w-[57rem] flex flex-col md:flex-row bg-white -300 p-4 rounded-lg ">
-            <div className="bg-white gap-2 md:w-[80%]">
-              <input style={{border:"2px solid gray"}} placeholder="Search for Billboard Location (City, Country or State)" className="p-2 bg-gray-200 border-2 border-gray-400 h-10 rounded-lg "/>
-              {/* <div className="flex my-2"><input style={{border:"2px solid gray"}} placeholder="Minimum Price" className="p-2 bg-gray-200 border-2 border-solid border-gray-400 h-10 w-[49%] rounded-lg"/><input style={{border:"2px solid gray"}} placeholder="Maximum Price" className="p-2 bg-gray-200 !border-2 !border-gray-400 ml-2 h-10 w-[50%] rounded-lg "/></div> */}
-            </div>
-            <button className="px-2 md:w-[20%] bg-blue-800 text-white font-bold h-10 rounded-lg">Search Billboard</button>
-          </div>
-      {/* <div className="absolute w-full "> */}
-        {/* <div className="w-[19rem] mx-auto h-[19rem] md:w-[38rem] lg:w-[57rem] md:h-[10rem]">
-          {show_form && <Search_form locale={locale} />
-          }
-        </div> */}
-      {/* </div> */}
+    <div className="flex">
+      {/* Sidebar */}
+      <div className="w-1/4 bg-gray-100 p-4 overflow-auto  h-screen">
+        <h2 className="text-xl font-bold text-blue-500 mb-4">Billboards & OOH Advertising Locations</h2>
+
+        {isLoading ? (
+          <p>Loading billboards...</p>
+        ) : (
+          <ul>
+            {billboards.map((board) => (
+              <li
+                key={board._id}
+                className={`p-2 mb-2 cursor-pointer rounded-md ${
+                  selectedBillboard?._id === board._id ? "bg-blue-500 text-white" : "bg-white"
+                }`}
+                onClick={() => handleBillboardClick(board)}
+              >
+                {board.title} - {board.location.city}, {board.location.country}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Map */}
+      <div id="map" className="w-3/4 h-screen"></div>
     </div>
-  )
-}
+  );
+};
+
+export default BillboardMap;

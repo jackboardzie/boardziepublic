@@ -19,6 +19,6 @@
     "incremental": true,
     "module": "esnext"
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "components/hero/hero-6/MainFilterSearchBox_working.js"],
   "exclude": ["node_modules"]
 }

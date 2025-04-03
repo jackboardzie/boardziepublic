@@ -20,3 +20,7 @@ export const modifiedPara=(data, cn, ap='', bname) =>{
     val = val?.join(" ")
     return val
   }
+
+ export function getRadiusFromZoom(zoomLevel) {
+    return 40075 / Math.pow(2, zoomLevel);
+}

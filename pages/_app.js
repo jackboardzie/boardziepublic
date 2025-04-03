@@ -1,5 +1,6 @@
 import Aos from "aos";
 import { useEffect, useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import SrollTop from "../components/common/ScrollTop";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -9,7 +10,7 @@ import "swiper/css/effect-cards";
 import "aos/dist/aos.css";
 import "../styles/index.scss";
 import "../styles/searchComp.css";
-import { Toaster } from "react-hot-toast"
+import { Toaster } from "react-hot-toast";
 import * as cookie from "cookie";
 import NoteState from "../components/context/NoteState";
 import { AuthProvider } from "../components/context/AuthContext";
@@ -24,6 +25,7 @@ if (typeof window !== "undefined") {
 }
 
 function App({ Component, pageProps, user }) {
+  const [queryClient] = useState(() => new QueryClient());
   useEffect(() => {
     Aos.init({
       duration: 1200,
@@ -36,17 +38,19 @@ function App({ Component, pageProps, user }) {
   }, [user]);
   return (
     <main>
-      <AuthProvider initialUser={user}>
-        <NoteState>
-          <MainContextProvider>
-            <Alert />
-            <Component {...pageProps} />
-            <ModalProvider />
-            <Toaster position="bottom-right"/>
-            <SrollTop />
-          </MainContextProvider>
-        </NoteState>
-      </AuthProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider initialUser={user}>
+          <NoteState>
+            <MainContextProvider>
+              <Alert />
+              <Component {...pageProps} />
+              <ModalProvider />
+              <Toaster position="bottom-right" />
+              <SrollTop />
+            </MainContextProvider>
+          </NoteState>
+        </AuthProvider>
+      </QueryClientProvider>
     </main>
   );
 }
@@ -60,7 +64,7 @@ App.getInitialProps = async ({ ctx }) => {
       console.log("Token from query:", token);
       const url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/profile/getUser`;
       const cookies = cookie.parse(ctx.req.headers.cookie || "");
-      const authToken = cookies.authToken || token ||"";
+      const authToken = cookies.authToken || token || "";
       console.log("Auth Token is ", authToken);
       if (authToken) {
         const res = await axios.get(url, {
