@@ -266,7 +266,6 @@ export async function getServerSideProps(context) {
       // res = res.data
 
       let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getCountry?name=${query.country}&lang=${locale}`
-      console.log(url)
       let result = await axios.get(url)
       result = result.data
 

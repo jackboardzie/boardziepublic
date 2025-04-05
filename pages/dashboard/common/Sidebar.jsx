@@ -21,17 +21,17 @@ const Sidebar = () => {
     //   name: " SEO Dashboard",
     //   routePath: "/dashboard/seo-dashboard",
     // },
-    // {
-    //   id: 3,
-    //   icon: "/img/dashboard/sidebar/bookmark.svg",
-    //   name: "Wishlist",
-    //   routePath: "/dashboard/db-wishlist",
-    // },
     {
       id: 4,
       icon: "/img/dashboard/sidebar/gear.svg",
       name: " Settings",
       routePath: "/dashboard/profile",
+    },
+    {
+      id: 3,
+      icon: "/img/dashboard/sidebar/bookmark.svg",
+      name: "Billboards",
+      routePath: "/dashboard/db-wishlist",
     },
     {
       id: 5,

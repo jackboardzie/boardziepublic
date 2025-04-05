@@ -5,10 +5,11 @@ import {
   InfoWindow,
   useJsApiLoader,
 } from "@react-google-maps/api";
+import { useSearchParams } from "next/navigation";
 import useBillboards from "../../../hooks/useBillboards";
 import SingleBox from "./SingleBox";
 import StreetViewDialogue from "./StreetViewDialogue";
-
+import LocationSelector from "../../common/LocationSelector";
 const mapContainerStyle = {
   width: "100%",
   height: "100vh",
@@ -28,6 +29,7 @@ const BillboardMap = () => {
   const {
     billboards: billboardData,
     isLoading,
+    getBillboardById,
     updateBounds, // ✅ Updated hook function
   } = useBillboards();
   const searchInputRef = useRef(null);
@@ -35,6 +37,7 @@ const BillboardMap = () => {
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY,
     libraries: ["places"],
   });
+  const searchParams = useSearchParams();
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedBillboard, setSelectedBillboard] = useState(null);
@@ -113,7 +116,45 @@ const BillboardMap = () => {
   //     });
   // }, []);
 
+  const fetchBillboardById = async (id) => {
+    try {
+      let billboard = await getBillboardById(id);
+      billboard = billboard.data;
+      console.log("The Billboard is ", billboard);
+      if (billboard) {
+        setSelectedBillboard(billboard);
+        setIsDialogOpen(true);
+        mapRef.current.panTo({
+          lat: billboard.location.coordinates[1],
+          lng: billboard.location.coordinates[0],
+        });
+      }
+    } catch (err) {
+      // console.error(err);
+    }
+  };
+
   useEffect(() => {
+    if (!mapRef.current) return;
+    const billboardId = searchParams.get("billboardId");
+    if (billboardId) {
+      fetchBillboardById(billboardId);
+      return;
+    }
+    const map = mapRef.current;
+    const locationParam = searchParams.get("location");
+    const zoomParam = searchParams.get("zoom");
+
+    if (locationParam && zoomParam) {
+      const [lat, lng] = locationParam.split(",").map(Number);
+      const zoom = parseInt(zoomParam);
+
+      if (!isNaN(lat) && !isNaN(lng) && !isNaN(zoom)) {
+        map.setCenter({ lat, lng });
+        map.setZoom(zoom);
+        return;
+      }
+    }
     if (
       !isLoaded ||
       !searchInputRef.current ||
@@ -145,14 +186,19 @@ const BillboardMap = () => {
     });
 
     return () => google.maps.event.clearInstanceListeners(autocomplete);
-  }, [isLoaded, mapRef.current]);
+  }, [isLoaded, mapRef.current, searchParams]);
 
   if (!isLoaded) return <div>Loading Map...</div>;
 
   return (
     <>
       <div className="w-full flex bg-gray-200 justify-center px-6 items-center">
-        <input
+        <LocationSelector
+          className={
+            "!border-2 !border-gray-400 text-sm !w-full bg-white rounded-lg max-w-[900px]"
+          }
+        />
+        {/* <input
           ref={searchInputRef}
           type="text"
           placeholder="Search Billboard locations..."
@@ -163,7 +209,7 @@ const BillboardMap = () => {
             margin: "6px",
             border: "2px solid gray",
           }}
-        />
+        /> */}
       </div>
       <div className="flex h-[85vh]">
         <div
@@ -230,7 +276,10 @@ const BillboardMap = () => {
                 }}
                 onCloseClick={() => setSelectedBillboard(null)}
               >
-                <div onClick={handleInfoWindowClick} className="flex gap-2 cursor-pointer">
+                <div
+                  onClick={handleInfoWindowClick}
+                  className="flex gap-2 cursor-pointer"
+                >
                   <img
                     src={`https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${selectedBillboard.location.coordinates[1]},${selectedBillboard.location.coordinates[0]}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`}
                     alt="Billboard Location"
@@ -300,253 +349,13 @@ const BillboardMap = () => {
           </button>
         </div>
       </div>
-      <StreetViewDialogue isDialogOpen={isDialogOpen} setIsDialogOpen={setIsDialogOpen} selectedBillboard={selectedBillboard}/>
+      <StreetViewDialogue
+        isDialogOpen={isDialogOpen}
+        setIsDialogOpen={setIsDialogOpen}
+        selectedBillboard={selectedBillboard}
+      />
     </>
   );
 };
 
 export default BillboardMap;
-
-// import React, { useState, useRef, useCallback } from "react";
-// import {
-//   GoogleMap,
-//   Marker,
-//   InfoWindow,
-//   useJsApiLoader,
-// } from "@react-google-maps/api";
-// import useBillboards from "../../../hooks/useBillboards";
-// import SingleBox from "./SingleBox";
-// import { getRadiusFromZoom } from "../../../utils";
-// const mapContainerStyle = {
-//   width: "100%",
-//   height: "100vh",
-// };
-
-// const defaultCenter = {
-//   lat: 33.4484, // Default center (Phoenix, Arizona)
-//   lng: -112.074,
-// };
-
-// const BillboardMap = () => {
-//   const {
-//     billboards: billboardData,
-//     isLoading,
-//     fetchData,
-//     setLat,
-//     setLng,
-//     setRadius,
-//   } = useBillboards();
-
-//   const { isLoaded } = useJsApiLoader({
-//     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY,
-//   });
-
-//   const [selectedBillboard, setSelectedBillboard] = useState(null);
-//   const [mapCenter, setMapCenter] = useState(defaultCenter);
-//   const [zoomLevel, setZoomLevel] = useState(12);
-//   const mapRef = useRef(null);
-
-//   const handleMarkerClick = (billboard) => {
-//     setSelectedBillboard(billboard);
-//     // setMapCenter({
-//     //   lat: billboard.location.coordinates[1],
-//     //   lng: billboard.location.coordinates[0],
-//     // });
-//   };
-
-//   const handleSidebarClick = useCallback((billboard) => {
-//     setSelectedBillboard(billboard);
-//     if (mapRef.current) {
-//       mapRef.current.panTo({
-//         lat: billboard.location.coordinates[1], // ✅ Fixed lat/lng order
-//         lng: billboard.location.coordinates[0],
-//       });
-//     }
-//   }, []);
-
-//   const handleZoomChanged = useCallback(() => {
-//     if (mapRef.current) {
-//       const newZoom = mapRef.current.getZoom();
-//       setZoomLevel(newZoom);
-//       setRadius(getRadiusFromZoom(newZoom));
-//       fetchData(); // Fetch new locations
-//     }
-//   }, [fetchData]);
-
-//   const handleBoundsChanged = useCallback(() => {
-//     if (mapRef.current) {
-//       const center = mapRef.current.getCenter();
-//       setLat(center.lat());
-//       setLng(center.lng());
-//       fetchData(); // Fetch locations on map move
-//     }
-//   }, [fetchData]);
-
-//   if (!isLoaded) return <div>Loading Map...</div>;
-
-//   return (
-//     <div className="flex h-[90vh]">
-//       <div className="w-1/3 bg-gray-100 p-4 overflow-y-auto">
-//         <h2 className="text-xl font-bold text-blue-800 mb-4">
-//           Billboards & OOH Advertising Locations
-//         </h2>
-//         <p>{billboardData.length} Locations</p>
-
-//         {selectedBillboard?._id && (
-//           <SingleBox
-//             key={selectedBillboard._id}
-//             billboard={selectedBillboard}
-//             isSelected={true}
-//           />
-//         )}
-//         {billboardData.map((billboard, ind) => (<SingleBox billboard={billboard} handleSidebarClick={handleSidebarClick} index={ind} isSelected={false} />
-//         ))}
-//       </div>
-
-//       <GoogleMap
-//         mapContainerStyle={mapContainerStyle}
-//         zoom={zoomLevel}
-//         center={mapCenter}
-//         onLoad={(map) => (mapRef.current = map)}
-//         onZoomChanged={handleZoomChanged}
-//         onDragEnd={handleBoundsChanged} // Fetch data when the user moves the map
-//       >
-//         {billboardData.map((billboard) => (
-//           <Marker
-//             key={billboard.id}
-//             position={{
-//               lat: billboard.location.coordinates[1],
-//               lng: billboard.location.coordinates[0],
-//             }}
-//             onClick={() => handleMarkerClick(billboard)}
-//             icon={{
-//               url:
-//                 selectedBillboard?._id === billboard._id
-//                   ? "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
-//                   : "http://maps.google.com/mapfiles/ms/icons/red-dot.png",
-//             }}
-//           />
-//         ))}
-
-//         {selectedBillboard && (
-//           <InfoWindow
-//             position={{
-//               lat: selectedBillboard.location.coordinates[1],
-//               lng: selectedBillboard.location.coordinates[0],
-//             }}
-//             onCloseClick={() => setSelectedBillboard(null)}
-//           >
-//             <div>
-//               <h3 className="text-lg font-bold">{selectedBillboard.title}</h3>
-//               <p>{selectedBillboard.description}</p>
-//             </div>
-//           </InfoWindow>
-//         )}
-//       </GoogleMap>
-//     </div>
-//   );
-// };
-
-// export default BillboardMap;
-
-// import React, { useState } from "react";
-// import { GoogleMap, Marker, useJsApiLoader } from "@react-google-maps/api";
-// import useBillboards from "../../../hooks/useBillboards";
-// import SingleBox from "./SingleBox";
-
-// const mapContainerStyle = {
-//   width: "100%",
-//   height: "100vh",
-// };
-
-// const center = {
-//   lat: 33.4484, // Default center (Phoenix, Arizona)
-//   lng: -112.074,
-// };
-
-// // Billboard Data
-// // const billboardData = [
-// //   { id: 1, lat: 37.7749, lng: -122.4194, title: "Billboard 1" },
-// //   { id: 2, lat: 37.7799, lng: -122.4294, title: "Billboard 2" },
-// //   { id: 3, lat: 37.7699, lng: -122.4094, title: "Billboard 3" },
-// // ];
-
-// const BillboardMap = () => {
-//   const {
-//     billboards: billboardData,
-//     isLoading,
-//     setSearchName,
-//   } = useBillboards();
-//   const { isLoaded } = useJsApiLoader({
-//     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY,
-//   });
-
-//   const [selectedBillboard, setSelectedBillboard] = useState(null);
-
-//   const handleMarkerClick = (billboard) => {
-//     setSelectedBillboard(billboard);
-//   };
-
-//   const handleSidebarClick = (billboard) => {
-//     setSelectedBillboard(billboard);
-//   };
-
-//   if (!isLoaded) return <div>Loading Map...</div>;
-
-//   return (
-//     <div className="flex h-[90vh]">
-//       {/* Sidebar */}
-//       <div className="w-1/3 bg-gray-100 p-4 overflow-y-auto">
-//       <div>
-
-//         <h2 className="text-xl font-bold text-blue-800 mb-4">
-//           Billboards & OOH Advertising Locations
-//         </h2>
-//         <p>{billboardData.length} Locations</p>
-//       </div>
-
-//         {selectedBillboard?._id && (
-//           <SingleBox
-//             key={selectedBillboard._id}
-//             billboard={selectedBillboard}
-//             isSelected={true}
-//           />
-//         )}
-//         {billboardData.map((billboard, ind) => (
-//           <SingleBox
-//             key={billboard._id}
-//             billboard={billboard}
-//             index={ind}
-//             isSelected={false}
-//           />
-//         ))}
-//       </div>
-
-//       {/* Google Map */}
-//       <GoogleMap
-//         mapContainerStyle={mapContainerStyle}
-//         zoom={12}
-//         center={center}
-//       >
-//         {billboardData.map((billboard) => (
-//           <Marker
-//             key={billboard.id}
-//             position={{
-//               lat: billboard.location.latitude,
-//               lng: billboard.location.longitude,
-//             }}
-//             onClick={() => handleMarkerClick(billboard)}
-//             icon={{
-//               url:
-//                 selectedBillboard?._id === billboard._id
-//                   ? "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
-//                   : "http://maps.google.com/mapfiles/ms/icons/red-dot.png",
-//             }}
-//           />
-//         ))}
-//       </GoogleMap>
-//     </div>
-//   );
-// };
-
-// export default BillboardMap;

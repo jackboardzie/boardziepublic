@@ -3,9 +3,11 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useMainContext } from "../../context/MainContext";
 import ProfileDropdown from "./ProfileDropdown";
+import { useRouter } from "next/router";
 import { useAuth } from "../../context/AuthContext";
 import MobileMenu from "../MobileMenu";
 const Header1 = () => {
+  const router = useRouter();
   const [navbar, setNavbar] = useState(true);
   const [isRead, setIsRead] = useState(false);
   const { user } = useAuth();
@@ -126,7 +128,7 @@ const Header1 = () => {
               </ul>
             </div>
           </div>
-          <Link
+          {router.pathname !== '/'&&<Link
             href="/"
             className="flex items-center justify-center space-x-3 md:w-[20%] rtl:space-x-reverse"
           >
@@ -135,7 +137,7 @@ const Header1 = () => {
               className="h-12"
               alt="Boardzie Logo"
             />
-          </Link>
+          </Link>}
           <div className="md:w-[40%]">
             <div className="flex gap-2 justify-end min-w-max">
               {user && (

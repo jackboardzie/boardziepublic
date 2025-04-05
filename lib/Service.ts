@@ -33,7 +33,7 @@ class ApiService {
     }
   }
 
-  public static async post<T>(endpoint: string, data: Record<string, unknown>| FormData,headers={}): Promise<any> {
+  public static async post<T>(endpoint: string, data?: Record<string, unknown>| FormData,headers={}): Promise<any> {
     try {
       console.log("the headers are ",{...headers,...this.getHeaders()})
       const response: AxiosResponse<T> = await axios.post(`${BASE_URL}${endpoint}`, data, {

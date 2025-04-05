@@ -25,7 +25,7 @@ const Home_6 = ({ result }) => {
       <Header6 />
       <Hero6 />
 
-      {/* <section className="layout-pb-md layout-pt-md" data-aos="fade-up">
+      <section className="layout-pb-md layout-pt-md" data-aos="fade-up">
         <div className="container">
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
@@ -117,7 +117,7 @@ const Home_6 = ({ result }) => {
           </div>
         </div>
       </section>
-      <Footer5 /> */}
+      <Footer5 />
     </>
   );
 };
