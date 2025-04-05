@@ -29,7 +29,7 @@ const Sidebar = () => {
     },
     {
       id: 3,
-      icon: "/img/dashboard/sidebar/bookmark.svg",
+      icon: "/img/dashboard/sidebar/booking.svg",
       name: "Billboards",
       routePath: "/dashboard/db-wishlist",
     },

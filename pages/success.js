@@ -14,6 +14,7 @@ const App = () => {
   const [currentStep, setCurrentStep] = useState(3);
 
   useEffect(() => {
+    console.log("User is ", user);
     if (user) {
       if (params.get("token")) {
         document.cookie = `authToken=` + params.get("token");
@@ -35,10 +36,10 @@ const App = () => {
   }
   return (
     <>
-          <Seo pageTitle="Success" />
-          {/* header top margin */}
-    
-          <DefaultHeader />
+      <Seo pageTitle="Success" />
+      {/* header top margin */}
+
+      <DefaultHeader />
 
       {currentStep == 1 && (
         <div className="flex flex-col items-center bg-white justify-center h-[90vh] text-center">

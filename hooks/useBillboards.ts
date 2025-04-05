@@ -87,7 +87,7 @@ const useBillboards = () => {
   const getBillboardById = async (id: string) => {
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_SERVER_URL}/api/billboards/${id}`
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/api/billboards/getOne/${id}`
       );
       return response.data;
     } catch (error) {
@@ -98,6 +98,15 @@ const useBillboards = () => {
   const likeBillboard = async (id: string) => {
     try {
       const response = await ApiService.post(`/api/billboards/${id}/like`);
+      return response.data;
+    } catch (error) {
+    //   console.error("Error fetching billboard by ID:", error);
+    }
+  };
+
+  const getlikedBillboards = async (id: string) => {
+    try {
+      const response = await ApiService.get(`/api/billboards/liked`);
       return response.data;
     } catch (error) {
     //   console.error("Error fetching billboard by ID:", error);
@@ -115,6 +124,7 @@ const useBillboards = () => {
     setLimit,
     updateBounds, // Use this in frontend when map moves
     getBillboardById,
+    getlikedBillboards,
     likeBillboard,
   };
 };

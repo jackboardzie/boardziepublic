@@ -57,21 +57,17 @@ function App({ Component, pageProps, user }) {
 
 App.getInitialProps = async ({ ctx }) => {
   let user = null;
-  console.log("In The Server Get User");
   try {
     if (ctx.req) {
       const { token } = ctx.query;
-      console.log("Token from query:", token);
       const url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/profile/getUser`;
       const cookies = cookie.parse(ctx.req.headers.cookie || "");
       const authToken = cookies.authToken || token || "";
-      console.log("Auth Token is ", authToken);
       if (authToken) {
         const res = await axios.get(url, {
           headers: { Authorization: `Bearer ${authToken}` },
         });
         user = res.data.user;
-        console.log("User is ", user);
       }
     }
   } catch (error) {
