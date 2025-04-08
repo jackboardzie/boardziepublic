@@ -20,7 +20,7 @@ const Blog = () => {
               <Image
                 width={250}
                 height={250}
-                className="size-250 rounded-4"
+                className="size-[250px] rounded-4"
                 src={item.img}
                 alt="image"
               />

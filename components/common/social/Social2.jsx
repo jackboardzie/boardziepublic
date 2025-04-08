@@ -12,7 +12,7 @@ const Social2 = () => {
           href={item.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-center size-40 rounded-full"
+          className="flex-center size-[40px] rounded-full"
           key={item.id}
         >
           <i className={`${item.icon} text-14`} />

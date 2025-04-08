@@ -6,6 +6,15 @@ import ProfileDropdown from "./ProfileDropdown";
 import { useRouter } from "next/router";
 import { useAuth } from "../../context/AuthContext";
 import MobileMenu from "../MobileMenu";
+import { LuMapPinPlus } from "react-icons/lu";
+import AddListing from "../../Buttons/AddListing"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../../../components/ui/tooltip"
+
 const Header1 = () => {
   const router = useRouter();
   const [navbar, setNavbar] = useState(true);
@@ -31,9 +40,8 @@ const Header1 = () => {
       <nav className="bg-white border-gray-200 ">
         <div className=" relative flex flex-wrap items-center justify-between mx-auto p-3">
           <div
-            className={`${
-              !showMenu ? "hidden" : "block"
-            } top-24 z-50 w-full left-0 md:static absolute md:block md:w-[40%]`}
+            className={`${!showMenu ? "hidden" : "block"
+              } top-24 z-50 w-full left-0 md:static absolute md:block md:w-[40%]`}
           >
             <div className={`mx-2 md:block md:w-auto`} id="navbar-default">
               <ul className="font-medium flex flex-col p-4 md:!p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:!border-0 md:bg-white">
@@ -85,7 +93,7 @@ const Header1 = () => {
                       onClick={() => {
                         useModal("login", {});
                       }}
-                      className="px-2 w-full md:w-auto !mt-2 md:!mt-0 bg-blue-800 text-white font-bold h-10 rounded-lg"
+                      className="px-2 hidden md:block w-full md:w-auto !mt-2 md:!mt-0 bg-blue-800 text-white font-bold h-10 rounded-lg"
                     >
                       Get Started
                     </button>
@@ -104,7 +112,7 @@ const Header1 = () => {
                             <button
                               className={`button ${
                                 isRead && "animate-bounce"
-                              } relative -blue-1-05 size-50 rounded-22 flex-center`}
+                              } relative -blue-1-05 size-[50px] rounded-22 flex-center`}
                             >
                               <i className="icon-email-2 text-20"></i>
                               {isRead && (
@@ -113,7 +121,7 @@ const Header1 = () => {
                             </button>
                           </Link>
                           <div className="col-auto">
-                            <button className="button -blue-1-05 size-50 rounded-22 flex-center">
+                            <button className="button -blue-1-05 size-[50px] rounded-22 flex-center">
                               <i className="icon-notification text-20"></i>
                             </button>
                           </div>
@@ -128,7 +136,7 @@ const Header1 = () => {
               </ul>
             </div>
           </div>
-          {router.pathname !== '/'&&<Link
+          {router.pathname !== '/' && <Link
             href="/"
             className="flex items-center justify-center space-x-3 md:w-[20%] rtl:space-x-reverse"
           >
@@ -149,11 +157,28 @@ const Header1 = () => {
                       </div>
 
                       <div className="row items-center x-gap-5 y-gap-20 pl-20 lg:d-none">
+                        <div className="col-auto">
+                          <AddListing renderTrigger={({ onClick }) => (
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger>
+                                  <div
+                                    onClick={onClick}
+                                    className="button -blue-1-05 size-[50px] rounded-22 flex-center">
+                                    <LuMapPinPlus className="text-[18px]" />
+                                  </div>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <div>Add Listing</div>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+                          )} />
+                        </div>
                         <Link href="/" className="col-auto">
                           <button
-                            className={`button ${
-                              isRead && "animate-bounce"
-                            } relative -blue-1-05 size-50 rounded-22 flex-center`}
+                            className={`button ${isRead && "animate-bounce"
+                              } relative -blue-1-05 size-[50px] rounded-22 flex-center`}
                           >
                             <i className="icon-email-2 text-20"></i>
                             {isRead && (
@@ -162,7 +187,7 @@ const Header1 = () => {
                           </button>
                         </Link>
                         <div className="col-auto">
-                          <button className="button -blue-1-05 size-50 rounded-22 flex-center">
+                          <button className="button -blue-1-05 size-[50px] rounded-22 flex-center">
                             <i className="icon-notification text-20"></i>
                           </button>
                         </div>
@@ -175,16 +200,27 @@ const Header1 = () => {
                 </div>
               )}
               {!user && (
-                <li className="">
-                  <button
-                    onClick={() => {
-                      useModal("login", {});
-                    }}
-                    className="px-2 hidden md:block w-full md:w-auto !mt-2 md:!mt-0 bg-blue-800 text-white font-bold h-10 rounded-lg"
-                  >
-                    Get Started
-                  </button>
-                </li>
+                <>
+                  <li className="">
+                    <AddListing renderTrigger={({ onClick }) => (<div
+                      onClick={onClick}
+                      className="px-2 flex gap-[4px] w-full md:w-auto !mt-2 md:!mt-0 text-blue-800 font-bold h-10 rounded-lg items-center justify-center cursor-pointer"
+                    >
+                      <div className=""><LuMapPinPlus className="text-[18px]" /></div>
+                      <div>Add Listing</div>
+                    </div>)} />
+                  </li>
+                  <li className="">
+                    <button
+                      onClick={() => {
+                        useModal("login", {});
+                      }}
+                      className="px-2 hidden md:block w-full md:w-auto !mt-2 md:!mt-0 bg-blue-800 text-white font-bold h-10 rounded-lg"
+                    >
+                      Get Started
+                    </button>
+                  </li>
+                </>
               )}
 
               <button

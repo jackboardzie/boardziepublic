@@ -38,7 +38,7 @@ const Properties = () => {
                   />
                 </div>
                 <div className="cardImage__wishlist">
-                  <button className="button -blue-1 bg-white size-30 rounded-full shadow-2">
+                  <button className="button -blue-1 bg-white size-[30px] rounded-full shadow-2">
                     <i className="icon-heart text-12" />
                   </button>
                 </div>
@@ -68,7 +68,7 @@ const Properties = () => {
                   </p>
                 </div>
                 <div className="col-auto">
-                  <div className="size-3 rounded-full bg-light-1" />
+                  <div className="size-[3px] rounded-full bg-light-1" />
                 </div>
                 <div className="col-auto">
                   <p className="text-14">2 km to city center</p>
@@ -109,7 +109,7 @@ const Properties = () => {
                     </div>
                   </div>
                   <div className="col-auto">
-                    <div className="flex-center text-white fw-600 text-14 size-40 rounded-4 bg-blue-1">
+                    <div className="flex-center text-white fw-600 text-14 size-[40px] rounded-4 bg-blue-1">
                       {item?.ratings}
                     </div>
                   </div>

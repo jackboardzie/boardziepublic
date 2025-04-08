@@ -37,7 +37,7 @@ const BlockGuide = () => {
         >
           <div className="d-flex pr-30">
             <div className="d-flex justify-center">
-              <img src={item.icon} alt="image" className="size-50" />
+              <img src={item.icon} alt="image" className="size-[50px]" />
             </div>
             <div className="ml-15">
               <h4 className="text-18 fw-500">{t(item.title)}</h4>

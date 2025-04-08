@@ -31,18 +31,18 @@ const Counter = ({ name, defaultValue, onCounterChange }) => {
         <div className="col-auto">
           <div className="d-flex items-center js-counter">
             <button
-              className="button -outline-blue-1 text-blue-1 size-38 rounded-4 js-down"
+              className="button -outline-blue-1 text-blue-1 size-[38px] rounded-4 js-down"
               onClick={decrementCount}
             >
               <i className="icon-minus text-12" />
             </button>
             {/* decrement button */}
-            <div className="flex-center size-20 ml-15 mr-15">
+            <div className="flex-center size-[20px] ml-15 mr-15">
               <div className="text-15 js-count">{count}</div>
             </div>
             {/* counter text  */}
             <button
-              className="button -outline-blue-1 text-blue-1 size-38 rounded-4 js-up"
+              className="button -outline-blue-1 text-blue-1 size-[38px] rounded-4 js-up"
               onClick={incrementCount}
             >
               <i className="icon-plus text-12" />

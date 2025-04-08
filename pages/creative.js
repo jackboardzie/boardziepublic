@@ -34,33 +34,33 @@ const About = () => {
         </div>
       </section>
 
-            <section className="section-bg layout-pt-lg layout-pb-lg">
-              <div className="section-bg__item col-12">
-                <Image
-                  width={1920}
-                  height={400}
-                  src="/img/general/about_bg_img.jpg"
-                  alt="image"
-                  priority
-                />
-                <div className="absolute inset-0 bg-black opacity-50"></div>
+      <section className="section-bg layout-pt-lg layout-pb-lg">
+        <div className="section-bg__item col-12">
+          <Image
+            width={1920}
+            height={400}
+            src="/img/general/about_bg_img.jpg"
+            alt="image"
+            priority
+          />
+          <div className="absolute inset-0 bg-black opacity-50"></div>
+        </div>
+        {/* End section-bg__item */}
+
+        <div className="container">
+          <div className="row justify-center text-center">
+            <div className="col-xl-6 col-lg-8 col-md-10">
+              <h1 className="text-40 md:text-25 fw-600 text-white">
+                Looking to make an impact?
+              </h1>
+              <div className="text-white mt-15">
+                Your trusted billboard advertising partner.
               </div>
-              {/* End section-bg__item */}
-      
-              <div className="container">
-                <div className="row justify-center text-center">
-                  <div className="col-xl-6 col-lg-8 col-md-10">
-                    <h1 className="text-40 md:text-25 fw-600 text-white">
-                    Looking to make an impact?
-                    </h1>
-                    <div className="text-white mt-15">
-                    Your trusted billboard advertising partner.
-                    </div>
-                  </div>
-                </div>
-              </div>
-              {/* End .container */}
-            </section>
+            </div>
+          </div>
+        </div>
+        {/* End .container */}
+      </section>
 
       <DefaultFooter />
     </>

@@ -46,8 +46,8 @@ const Activity2 = () => {
   function Arrow(props) {
     let className =
       props.type === "next"
-        ? "slick_arrow-between slick_arrow -next arrow-md flex-center button -blue-1 bg-white shadow-1 size-30 rounded-full sm:d-none js-next"
-        : "slick_arrow-between slick_arrow -prev arrow-md flex-center button -blue-1 bg-white shadow-1 size-30 rounded-full sm:d-none js-prev";
+        ? "slick_arrow-between slick_arrow -next arrow-md flex-center button -blue-1 bg-white shadow-1 size-[30px] rounded-full sm:d-none js-next"
+        : "slick_arrow-between slick_arrow -prev arrow-md flex-center button -blue-1 bg-white shadow-1 size-[30px] rounded-full sm:d-none js-prev";
     className += " arrow";
     const char =
       props.type === "next" ? (
@@ -103,7 +103,7 @@ const Activity2 = () => {
                   </Slider>
 
                   <div className="cardImage__wishlist">
-                    <button className="button -blue-1 bg-white size-30 rounded-full shadow-2">
+                    <button className="button -blue-1 bg-white size-[30px] rounded-full shadow-2">
                       <i className="icon-heart text-12" />
                     </button>
                   </div>

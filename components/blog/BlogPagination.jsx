@@ -8,7 +8,7 @@ const BlogPagination = () => {
   };
 
   const renderPage = (pageNumber, isActive = false) => {
-    const className = `size-40 flex-center rounded-full cursor-pointer ${
+    const className = `size-[40px] flex-center rounded-full cursor-pointer ${
       isActive ? "bg-dark-1 text-white" : ""
     }`;
     return (
@@ -36,7 +36,7 @@ const BlogPagination = () => {
     <div className="border-top-light mt-30 pt-30">
       <div className="row x-gap-10 y-gap-20 justify-between md:justify-center">
         <div className="col-auto md:order-1">
-          <button className="button -blue-1 size-40 rounded-full border-light">
+          <button className="button -blue-1 size-[40px] rounded-full border-light">
             <i className="icon-chevron-left text-12" />
           </button>
         </div>
@@ -45,10 +45,10 @@ const BlogPagination = () => {
           <div className="row x-gap-20 y-gap-20 items-center md:d-none">
             {renderPages()}
             <div className="col-auto">
-              <div className="size-40 flex-center rounded-full">...</div>
+              <div className="size-[40px] flex-center rounded-full">...</div>
             </div>
             <div className="col-auto">
-              <div className="size-40 flex-center rounded-full">20</div>
+              <div className="size-[40px] flex-center rounded-full">20</div>
             </div>
           </div>
 
@@ -64,7 +64,7 @@ const BlogPagination = () => {
         </div>
 
         <div className="col-auto md:order-2">
-          <button className="button -blue-1 size-40 rounded-full border-light">
+          <button className="button -blue-1 size-[40px] rounded-full border-light">
             <i className="icon-chevron-right text-12" />
           </button>
         </div>

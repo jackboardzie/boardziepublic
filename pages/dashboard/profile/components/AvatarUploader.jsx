@@ -23,14 +23,14 @@ const AvatarUploader = ({ image,imageUpload,delImage}) => {
             />
             <div className="d-flex justify-end gap-2 px-10 py-10 h-100 w-1/1 absolute">
               <div
-                className="size-40 bg-white rounded-4 flex-center cursor-pointer"
+                className="size-[40px] bg-white rounded-4 flex-center cursor-pointer"
               >
                 <label htmlFor="avatar-upload" role="button" className="">
                   <RotateCcw className="text-16" />
                 </label>
               </div>
               {/* <div
-                className="size-40 bg-white rounded-4 flex-center cursor-pointer"
+                className="size-[40px] bg-white rounded-4 flex-center cursor-pointer"
                 onClick={delImage}
               >
                 <i className="icon-trash text-16" />

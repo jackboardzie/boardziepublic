@@ -44,7 +44,7 @@ const Faq = () => {
               data-bs-toggle="collapse"
               data-bs-target={`#${item.collapseTarget}`}
             >
-              <div className="accordion__icon size-40 flex-center bg-light-2 rounded-full mr-20">
+              <div className="accordion__icon size-[40px] flex-center bg-light-2 rounded-full mr-20">
                 <i className="icon-plus" />
                 <i className="icon-minus" />
               </div>

@@ -11,7 +11,7 @@ const RecentPost = () => {
             <Image
               width={65}
               height={65}
-              className="size-65 rounded-8"
+              className="size-[65px] rounded-8"
               src={item.img}
               alt="image"
             />

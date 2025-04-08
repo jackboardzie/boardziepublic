@@ -5,7 +5,7 @@ const TopComment = () => {
         <img
           src="/img/avatars/4.png"
           alt="image"
-          className="size-70 rounded-full"
+          className="size-[70px] rounded-full"
         />
       </div>
       <div className="col-md">
