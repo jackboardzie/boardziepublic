@@ -1,0 +1,17 @@
+import { cn } from '@/lib/utils'
+import React from 'react'
+
+const PrimaryButton = ({ title, className, onClick, type = "button" }: {
+    title: string;
+    className?: string;
+    onClick?: () => void;
+    type?: "button" | "submit" | "reset"
+}) => {
+    return (
+        <button type={type} onClick={onClick} className={cn(`w-[140px] h-[45px] bg-blue-800 hover:!bg-blue-600 transition-all duration-200 rounded-[5px] flex items-center justify-center !text-white !no-underline font-bold text-[18px] leading-[26px]`, className)}>
+            {title}
+        </button>
+    )
+}
+
+export default PrimaryButton

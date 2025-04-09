@@ -8,12 +8,7 @@ import { useAuth } from "../../context/AuthContext";
 import MobileMenu from "../MobileMenu";
 import { LuMapPinPlus } from "react-icons/lu";
 import AddListing from "../../Buttons/AddListing"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "../../../components/ui/tooltip"
+import CustomTooltip from "../../ui/Tooltip/CustomTooltip"
 
 const Header1 = () => {
   const router = useRouter();
@@ -159,20 +154,12 @@ const Header1 = () => {
                       <div className="row items-center x-gap-5 y-gap-20 pl-20 lg:d-none">
                         <div className="col-auto">
                           <AddListing renderTrigger={({ onClick }) => (
-                            <TooltipProvider>
-                              <Tooltip>
-                                <TooltipTrigger>
-                                  <div
-                                    onClick={onClick}
-                                    className="button -blue-1-05 size-[50px] rounded-22 flex-center">
-                                    <LuMapPinPlus className="text-[18px]" />
-                                  </div>
-                                </TooltipTrigger>
-                                <TooltipContent>
-                                  <div>Add Listing</div>
-                                </TooltipContent>
-                              </Tooltip>
-                            </TooltipProvider>
+                            <CustomTooltip
+                              triggerComponent={<div
+                                onClick={onClick}
+                                className="button -blue-1-05 size-[50px] rounded-22 flex-center">
+                                <LuMapPinPlus className="text-[18px]" />
+                              </div>} tooltipNote={"Add Listing"} />
                           )} />
                         </div>
                         <Link href="/" className="col-auto">

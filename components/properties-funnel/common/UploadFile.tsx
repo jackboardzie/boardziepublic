@@ -1,0 +1,204 @@
+'use client'
+import React, { useEffect, useRef, useState } from 'react'
+import LineSeparator from '../../common/LineSeparator'
+import Input from './../common/Input'
+import MediaType from './MediaType'
+import SizeInput from './../common/SizeInput'
+import CustomRadio from './../common/CustomRadio'
+import PrimaryButton from '../../Buttons/PrimaryButton'
+import Image from 'next/image'
+import { LuLoaderCircle } from 'react-icons/lu'
+import { MdDelete } from "react-icons/md";
+import { UseFormRegister } from 'react-hook-form'
+import { FormDataTypes } from '../types'
+
+const UploadFile = ({
+    heading,
+    description,
+    allowedFileExtensions,
+    fileType,
+    MAX_FILE_SIZE_MB = 1,
+    MAX_FILE_COUNT = 10,
+    registerProps
+}: {
+    heading: string;
+    allowedFileExtensions: string;
+    description: string;
+    fileType: "image" | "video" | "others";
+    MAX_FILE_SIZE_MB: number;
+    MAX_FILE_COUNT: number;
+    registerProps: ReturnType<UseFormRegister<FormDataTypes>>;
+}) => {
+    const fileInputRef = useRef<HTMLInputElement | null>(null);
+    const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+    const [filePreviews, setfilePreviews] = useState<string[]>([]);
+    const [error, setError] = useState<string | null>(null);
+    const [loadedFiles, setLoadedFiles] = useState<{ [key: string]: boolean }>(
+        {}
+    );
+
+    const handleFileLoad = (url: string) => {
+        setLoadedFiles((prev) => ({ ...prev, [url]: true }));
+    };
+    const handleButtonClick = () => {
+        setError(null)
+        fileInputRef.current?.click();
+    };
+    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setError(null)
+        const files = Array.from(e.target.files || []);
+        let errorMessage = "";
+        const validFiles: File[] = [];
+        const newPreviews: string[] = [];
+
+        // Calculate how many files can still be added.
+        const allowedCount = MAX_FILE_COUNT - selectedFiles.length;
+        // If there are more files selected than allowed, set an error message.
+        if (files.length > allowedCount) {
+            errorMessage =
+                selectedFiles.length === 0
+                    ? `Only the first ${MAX_FILE_COUNT} files were selected.`
+                    : `Files limit reached!`;
+        }
+
+        // Build a set of keys for already selected files: file.name + "_" + file.size
+        const existingFilesSet = new Set(
+            selectedFiles.map(file => `${file.name}_${file.size}`)
+        );
+
+        // Process new files until we reach allowedCount.
+        let count = 0;
+        for (const file of files) {
+            if (count >= allowedCount) {
+                break;
+            }
+
+            const fileKey = `${file.name}_${file.size}`;
+            // Skip duplicate files and note error if found.
+            if (existingFilesSet.has(fileKey)) {
+                errorMessage = `File "${file.name}" is already selected.`;
+                continue;
+            }
+
+            // Check file size.
+            if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+                errorMessage = `File "${file.name}" must be under ${MAX_FILE_SIZE_MB}MB.`;
+                continue;
+            }
+
+            validFiles.push(file);
+            newPreviews.push(URL.createObjectURL(file));
+            count++;
+        }
+
+        // Update error message (if any) and add new files/previews.
+        setError(errorMessage || null);
+
+        // Update the state with new files and previews (limit to MAX_FILE_COUNT)
+        setSelectedFiles(prev => [...prev, ...validFiles].slice(0, MAX_FILE_COUNT));
+        setfilePreviews(prev => [...prev, ...newPreviews].slice(0, MAX_FILE_COUNT));
+
+        // Clear input field so the same file can be reselected if needed
+        e.target.value = '';
+    };
+
+
+
+    const handleDeleteFile = (index: number) => {
+        setError(null)
+        URL.revokeObjectURL(filePreviews[index]);
+        setSelectedFiles(prev => prev.filter((_, i) => i !== index));
+        setfilePreviews(prev => prev.filter((_, i) => i !== index));
+    };
+
+    useEffect(() => {
+        // Cleanup blob URLs on unmount
+        return () => {
+            filePreviews.forEach(url => URL.revokeObjectURL(url));
+        };
+    }, [filePreviews]);
+
+
+    return (
+        <div>
+            <div>
+                <div className='text-[20px] leading-[25px] text-black font-medium'>{heading}</div>
+                <LineSeparator />
+            </div>
+            <div className='text-[16px] leading-[22px] max-w-[400px]'>
+                {description}
+            </div>
+            {fileType == "image" && selectedFiles.length > 0 && (<div className='flex items-center gap-[10px] flex-wrap'>
+                {selectedFiles.map((_, index) => {
+                    const url = filePreviews[index];
+                    return (
+                        <div key={url} className="w-[100px] h-[100px] rounded-[3px] overflow-hidden shrink-0 relative z-0 bg-[#341dcb1c]">
+                            {!loadedFiles[url] && (
+                                <div
+                                    className={`relative z-[3] bg-[#341dcb1c] left-0 top-0 w-[100px] h-[100px] flex items-center justify-center `}
+                                >
+                                    <div>
+                                        <LuLoaderCircle className="animate-spin text-[35px] text-white" />
+                                    </div>
+                                </div>
+                            )}
+                            <Image
+                                src={url}
+                                onLoad={() => handleFileLoad(url)}
+                                alt={'Uploaded File - ' + index + 1}
+                                width={100}
+                                height={100}
+                                className='relative z-[1] object-cover w-[100px] h-[100px]'
+                            />
+                            <button
+                                className='absolute z-[2] top-1.5 right-1.5 p-[5px] bg-[#f8f9fa] rounded-full'
+                                type="button"
+                                onClick={() => handleDeleteFile(index)}
+                            >
+                                <MdDelete className='text-[12px] text-red-500' />
+                            </button>
+                        </div>
+                    )
+                })}
+            </div>)}
+            {fileType == "others" && selectedFiles.length > 0 && (
+                <div className='flex flex-col gap-[10px] mt-2'>
+                    {selectedFiles.map((file, index) => {
+                        return (
+                            <div key={file.name} className="w-full rounded-[3px] border border-gray-900/10 px-[10px] py-[4px] flex items-center justify-between">
+                                <div className='flex items-center text-[14px] leading-[20px] text-black'>
+                                    {file.name}
+                                </div>
+                                <button
+                                    className='p-[5px] bg-[#f8f9fa] rounded-full'
+                                    type="button"
+                                    onClick={() => handleDeleteFile(index)}
+                                >
+                                    <MdDelete className='text-[12px] text-red-500' />
+                                </button>
+                            </div>
+                        )
+                    })}
+                </div>
+            )}
+            <div className='mt-[20px]'>
+                {error && (
+                    <div className="text-sm font-medium text-red-600 mb-2">{error}</div>
+                )}
+                <PrimaryButton title='Select Files' onClick={handleButtonClick} />
+                <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept={allowedFileExtensions}
+                    multiple
+                    className="hidden"
+                    onChange={handleFileChange}
+                    name={fileType == "image" ? "images" : fileType == "others" && "attachments"}
+                    {...registerProps}
+                />
+            </div>
+        </div>
+    )
+}
+
+export default UploadFile
