@@ -9,7 +9,7 @@ import PrimaryButton from '../../Buttons/PrimaryButton'
 import Image from 'next/image'
 import { LuLoaderCircle } from 'react-icons/lu'
 import { MdDelete } from "react-icons/md";
-import { UseFormRegister } from 'react-hook-form'
+import { useFormContext, UseFormRegister } from 'react-hook-form'
 import { FormDataTypes } from '../types'
 
 const UploadFile = ({
@@ -19,7 +19,6 @@ const UploadFile = ({
     fileType,
     MAX_FILE_SIZE_MB = 1,
     MAX_FILE_COUNT = 10,
-    registerProps
 }: {
     heading: string;
     allowedFileExtensions: string;
@@ -27,8 +26,11 @@ const UploadFile = ({
     fileType: "image" | "video" | "others";
     MAX_FILE_SIZE_MB: number;
     MAX_FILE_COUNT: number;
-    registerProps: ReturnType<UseFormRegister<FormDataTypes>>;
 }) => {
+    const {
+        setValue,
+        formState: { errors }
+    } = useFormContext<FormDataTypes>()
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
     const [filePreviews, setfilePreviews] = useState<string[]>([]);
@@ -40,7 +42,7 @@ const UploadFile = ({
     const handleFileLoad = (url: string) => {
         setLoadedFiles((prev) => ({ ...prev, [url]: true }));
     };
-    const handleButtonClick = () => {
+    const handleButtonClick = async () => {
         setError(null)
         fileInputRef.current?.click();
     };
@@ -118,11 +120,26 @@ const UploadFile = ({
         };
     }, [filePreviews]);
 
+    useEffect(() => {
+        if (!selectedFiles) return;
+        let key: "details.images" | "details.attachments";
+        if (fileType === "image") key = "details.images";
+        else if (fileType === "others") key = "details.attachments";
+        else return;
+        setValue(key, selectedFiles)
+
+    }, [selectedFiles, fileType])
+
 
     return (
         <div>
             <div>
-                <div className='text-[20px] leading-[25px] text-black font-medium'>{heading}</div>
+                <div className='text-[20px] leading-[25px] text-black font-medium flex items-center gap-[4px]'>
+                    {heading}
+                    {(errors?.details?.images?.message || errors?.details?.attachments?.message )&& (
+                        <span className='text-red-500 text-[14px] leading-[20px]'>({(errors?.details?.images?.message || errors?.details?.attachments?.message )})</span>
+                    )}
+                </div>
                 <LineSeparator />
             </div>
             <div className='text-[16px] leading-[22px] max-w-[400px]'>
@@ -194,7 +211,6 @@ const UploadFile = ({
                     className="hidden"
                     onChange={handleFileChange}
                     name={fileType == "image" ? "images" : fileType == "others" && "attachments"}
-                    {...registerProps}
                 />
             </div>
         </div>

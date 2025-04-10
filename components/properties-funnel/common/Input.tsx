@@ -16,7 +16,8 @@ const Input = ({
   note,
   isPasswordField = false,
   tooltipNote,
-  registerProps
+  registerProps,
+  error
 }: {
   label: string;
   keyName: string;
@@ -27,6 +28,7 @@ const Input = ({
   isPasswordField?: boolean;
   tooltipNote?: string;
   registerProps: ReturnType<UseFormRegister<FormDataTypes>>;
+  error: string
 
 }) => {
   return (
@@ -39,8 +41,11 @@ const Input = ({
       >
         {label}
         {required && (<span className='text-red-500'>*</span>)}
-        {!tooltipNote && note && (
+        {!error && !tooltipNote && note && (
           <span className='text-gray-500 text-[14px] leading-[20px]'>({note})</span>
+        )}
+        {error && (
+          <span className='text-red-500 text-[14px] leading-[20px]'>({error})</span>
         )}
         {tooltipNote && (
           <span className='inline-block ml-[5px] text-black/80 text-[14px] leading-[20px]'>
@@ -53,12 +58,7 @@ const Input = ({
         id={keyName}
         name={keyName}
         className='border border-gray-900/10 px-[12px] py-[8px] rounded-[4px] text-[16px] leading-[22px] focus:!border-blue-800 transition-all duration-200'
-        {...(required && { required })}
-        {...(isPasswordField && {
-          minLength: 5,
-          pattern: "^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$",
-          title: "Password must be at least 5 characters and include 1 lowercase, 1 uppercase letter, and 1 number.",
-        })}
+        // {...(required && { required })}
         {...registerProps}
         style={{
           MozAppearance: 'textfield', // For Firefox

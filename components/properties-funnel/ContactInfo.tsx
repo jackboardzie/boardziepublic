@@ -10,7 +10,7 @@ const data = {
 }
 
 const ContactInfo = () => {
-  const { register } = useFormContext<FormDataTypes>();
+  const { register, formState: { errors } } = useFormContext<FormDataTypes>();
   return (
     <div className=''>
       <div>
@@ -18,13 +18,37 @@ const ContactInfo = () => {
         <LineSeparator />
       </div>
       <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px]'>
-        <Input registerProps={register("contact_info.user_first_name")} keyName='user_first_name' label='First Name' required />
-        <Input registerProps={register("contact_info.user_last_name")} keyName='user_last_name' label='Last Name' required />
-        <Input registerProps={register("contact_info.user_email")} keyName='user_email' label='Email' required inputType='email' />
-        <Input registerProps={register("contact_info.user_password")} keyName='user_password' label='Password' required inputType='password' note='Min. 5 characters with at least 1 lowercase, 1 CAP and 1 number' isPasswordField />
-        <Input registerProps={register("contact_info.user_phone")} keyName='user_phone' label='Phone' required inputType='tel' />
-        <Input registerProps={register("contact_info.user_company")} keyName='user_company' label='Company' />
-        <Input registerProps={register("contact_info.user_website_url")} keyName='user_website_url' label='Website URL' inputType='url' />
+        <Input
+          registerProps={register("contact_info.user_first_name")}
+          error={errors?.contact_info?.user_first_name?.message}
+          keyName='user_first_name'
+          label='First Name'
+          required
+        />
+        <Input
+          registerProps={register("contact_info.user_last_name")}
+          error={errors?.contact_info?.user_last_name?.message}
+          keyName='user_last_name' label='Last Name' required />
+        <Input
+          registerProps={register("contact_info.user_email")}
+          error={errors?.contact_info?.user_email?.message}
+          keyName='user_email' label='Email' required inputType='email' />
+        <Input
+          registerProps={register("contact_info.user_password")}
+          error={errors?.contact_info?.user_password?.message}
+          keyName='user_password' label='Password' required inputType='password' note='Min. 5 characters with at least 1 lowercase, 1 CAP and 1 number' isPasswordField />
+        <Input
+          registerProps={register("contact_info.user_phone")}
+          error={errors?.contact_info?.user_phone?.message}
+          keyName='user_phone' label='Phone' required inputType='tel' />
+        <Input
+          registerProps={register("contact_info.user_company")}
+          error={errors?.contact_info?.user_company?.message}
+          keyName='user_company' label='Company' />
+        <Input
+          registerProps={register("contact_info.user_website_url")}
+          error={errors?.contact_info?.user_website_url?.message}
+          keyName='user_website_url' label='Website URL' inputType='url' />
       </div>
     </div>
   )

@@ -6,24 +6,27 @@ import PriceInput from './common/PriceInput'
 import CustomRadio from './common/CustomRadio'
 import TextArea from './common/TextArea'
 import MultipleOptionsCheckbox from './common/MultipleOptionsCheckbox'
-import { FormDataTypes } from './types'
+import { FinanceOptionEnum, FormDataTypes } from './types'
 import { useFormContext } from 'react-hook-form'
 
 const data = {
     title: 'Overview'
 }
 
-let options = [
-    { label: "Cash", value: "Cash" },
-    { label: "New Loan", value: "New Loan" },
-    { label: "Seller Financing", value: "Seller Financing" },
-    { label: "Assumable Loan", value: "Assumable Loan" },
-]
+let options: {
+    label: string;
+    value: FinanceOptionEnum
+}[] = [
+        { label: "Cash", value: FinanceOptionEnum.CASH },
+        { label: "New Loan", value: FinanceOptionEnum.NEW_LOAN },
+        { label: "Seller Financing", value: FinanceOptionEnum.SELLER_FINANCING },
+        { label: "Assumable Loan", value: FinanceOptionEnum.ASSUMABLE_LOAN },
+    ]
 
 const Overview = ({ sale_type }: {
     sale_type: 'rent' | 'sale'
 }) => {
-    const { register } = useFormContext<FormDataTypes>();
+    const { register, formState: { errors } } = useFormContext<FormDataTypes>();
     return (
         <div className=''>
             <div>
@@ -31,10 +34,19 @@ const Overview = ({ sale_type }: {
                 <LineSeparator />
             </div>
             <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px]'>
-                <PriceInput registerProps={register("property.price")} keyName={'price'} label={sale_type == "rent" ? 'Monthly Rent' : 'Price'} required note={`Enter 0 to display "Call for Price"`} />
-                <Input registerProps={register("property.title")} keyName='title' label='Name or Title' required />
+                <PriceInput
+                    registerProps={register("property.price")}
+                    error={errors?.property?.price?.message}
+                    keyName={'price'} label={sale_type == "rent" ? 'Monthly Rent' : 'Price'} required note={`Enter 0 to display "Call for Price"`} />
+                <Input
+                    registerProps={register("property.title")}
+                    error={errors?.property?.title?.message}
+                    keyName='title' label='Name or Title' required />
                 <div className='col-span-2'>
-                    <TextArea registerProps={register("property.description")} keyName='description' label='Description' required />
+                    <TextArea
+                        registerProps={register("property.description")}
+                        error={errors?.property?.description?.message}
+                        keyName='description' label='Description' required />
                 </div>
 
                 {sale_type == "sale" && <>
@@ -42,9 +54,11 @@ const Overview = ({ sale_type }: {
                         label="Finance Options"
                         keyName="finance_options"
                         options={options}
-                        registerProps={register("property.finance_options")}
                     />
-                    <CustomRadio registerProps={register("property.distressed")} label='Distressed' keyName='distressed' tooltipNote={`This property is in default, REO or is in a foreclosure`} />
+                    <CustomRadio
+                        registerProps={register("property.distressed")}
+                        error={errors?.property?.distressed?.message}
+                        label='Distressed' keyName='distressed' tooltipNote={`This property is in default, REO or is in a foreclosure`} />
                 </>}
             </div>
         </div>

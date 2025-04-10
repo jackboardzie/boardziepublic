@@ -7,94 +7,98 @@ import SizeInput from './common/SizeInput'
 import CustomRadio from './common/CustomRadio'
 import UploadFile from './common/UploadFile'
 import { useFormContext } from 'react-hook-form'
-import { FormDataTypes } from './types'
+import { FormDataTypes, MediaTypeEnum } from './types'
 
 
-let options = [
-    {
-        label: "Billboard",
-        value: "Billboard",
-        description: "Billboard structure including 8 Sheet posters, 30 sheet posters, bulletins (14' x 48'), tri faced signs, spectaculars, and other sizes"
-    },
-    {
-        label: "Street Furniture",
-        value: "Street Furniture",
-        description: "Advertising displays nearby foot traffic and usually provides a public service such as bus transit shelters, kiosks, benches, etc"
-    },
-    {
-        label: "Mobile Billboard",
-        value: "Mobile Billboard",
-        description: "Advertising displays on the sides of trucks or other vehicles."
-    },
-    {
-        label: "Wallscape",
-        value: "Wallscape",
-        description: "Murals, paintings, or vinyls on the exterior of a building."
-    },
-    {
-        label: "Transit Display",
-        value: "Transit Display",
-        description: "Advertising displays nearby foot traffic and usually provides a public service such as bus transit shelters, kiosks, benches, etc"
-    },
-    {
-        label: "Mall Display",
-        value: "Mall Display",
-        description: "Advertising displays located in high traffic areas of shopping centers."
-    },
-    {
-        label: "Digital Billboard",
-        value: "Digital Billboard",
-        description: "Digital billboard signs, LED signs, and other digital media"
-    },
-    {
-        label: "Vinyl Billboard",
-        value: "Vinyl Billboard",
-        description: "Traditional billboard made of vinyl material, commonly used for long-term advertising."
-    },
-    {
-        label: "Bus Shelter",
-        value: "Bus Shelter",
-        description: "Advertising displays located in bus stops, often providing shelter and a place for passengers to wait."
-    },
-    {
-        label: "Digital Poster",
-        value: "Digital Poster",
-        description: "Digital media posters displayed in high-traffic areas, often featuring dynamic content."
-    },
-    {
-        label: "Digital Bulletin",
-        value: "Digital Bulletin",
-        description: "Large-format digital displays, typically used for more permanent advertising solutions."
-    },
-    {
-        label: "Vinyl Bulletin",
-        value: "Vinyl Bulletin",
-        description: "Large, high-quality vinyl billboard, commonly used for long-term outdoor advertising."
-    },
-    {
-        label: "Static",
-        value: "Static",
-        description: "Traditional non-digital advertising displays that remain in place for a fixed duration."
-    },
-    {
-        label: "Static Poster",
-        value: "Static Poster",
-        description: "Printed posters displayed in high-traffic areas, often seen on bus stops or walls."
-    },
-    {
-        label: "Street Poster",
-        value: "Street Poster",
-        description: "Posters displayed in urban street environments, often targeting pedestrians."
-    },
-    {
-        label: "Other",
-        value: "Other",
-        description: "Other forms of outdoor advertising media"
-    },
-]
+let options: {
+    label: string;
+    value: MediaTypeEnum;
+    description: string
+}[] = [
+        {
+            label: "Billboard",
+            value: MediaTypeEnum.BILLBOARD,
+            description: "Billboard structure including 8 Sheet posters, 30 sheet posters, bulletins (14' x 48'), tri faced signs, spectaculars, and other sizes"
+        },
+        {
+            label: "Street Furniture",
+            value: MediaTypeEnum.STREET_FURNITURE,
+            description: "Advertising displays nearby foot traffic and usually provides a public service such as bus transit shelters, kiosks, benches, etc"
+        },
+        {
+            label: "Mobile Billboard",
+            value: MediaTypeEnum.MOBILE_BILLBOARD,
+            description: "Advertising displays on the sides of trucks or other vehicles."
+        },
+        {
+            label: "Wallscape",
+            value: MediaTypeEnum.WALLSCAPE,
+            description: "Murals, paintings, or vinyls on the exterior of a building."
+        },
+        {
+            label: "Transit Display",
+            value: MediaTypeEnum.TRANSIT_DISPLAY,
+            description: "Advertising displays nearby foot traffic and usually provides a public service such as bus transit shelters, kiosks, benches, etc"
+        },
+        {
+            label: "Mall Display",
+            value: MediaTypeEnum.MALL_DISPLAY,
+            description: "Advertising displays located in high traffic areas of shopping centers."
+        },
+        {
+            label: "Digital Billboard",
+            value: MediaTypeEnum.DIGITAL_BILLBOARD,
+            description: "Digital billboard signs, LED signs, and other digital media"
+        },
+        {
+            label: "Vinyl Billboard",
+            value: MediaTypeEnum.VINYL_BILLBOARD,
+            description: "Traditional billboard made of vinyl material, commonly used for long-term advertising."
+        },
+        {
+            label: "Bus Shelter",
+            value: MediaTypeEnum.BUS_SHELTER,
+            description: "Advertising displays located in bus stops, often providing shelter and a place for passengers to wait."
+        },
+        {
+            label: "Digital Poster",
+            value: MediaTypeEnum.DIGITAL_POSTER,
+            description: "Digital media posters displayed in high-traffic areas, often featuring dynamic content."
+        },
+        {
+            label: "Digital Bulletin",
+            value: MediaTypeEnum.DIGITAL_BULLETIN,
+            description: "Large-format digital displays, typically used for more permanent advertising solutions."
+        },
+        {
+            label: "Vinyl Bulletin",
+            value: MediaTypeEnum.VINYL_BULLETIN,
+            description: "Large, high-quality vinyl billboard, commonly used for long-term outdoor advertising."
+        },
+        {
+            label: "Static",
+            value: MediaTypeEnum.STATIC,
+            description: "Traditional non-digital advertising displays that remain in place for a fixed duration."
+        },
+        {
+            label: "Static Poster",
+            value: MediaTypeEnum.STATIC_POSTER,
+            description: "Printed posters displayed in high-traffic areas, often seen on bus stops or walls."
+        },
+        {
+            label: "Street Poster",
+            value: MediaTypeEnum.STREET_POSTER,
+            description: "Posters displayed in urban street environments, often targeting pedestrians."
+        },
+        {
+            label: "Other",
+            value: MediaTypeEnum.OTHER,
+            description: "Other forms of outdoor advertising media"
+        },
+    ]
 
 const BillboardInfo = () => {
-    const { register } = useFormContext<FormDataTypes>();
+    const { register, formState: { errors } } = useFormContext<FormDataTypes>();
     return (
         <div className='flex flex-col gap-[50px] mb-[50px]'>
             <div className=''>
@@ -103,13 +107,29 @@ const BillboardInfo = () => {
                     <LineSeparator />
                 </div>
                 <div className='flex flex-col gap-[20px]'>
-                    <MediaType registerProps={register("details.media_type")} keyName='media_type' label='Media Type:' options={options} />
+                    <MediaType keyName='media_type' label='Media Type:' options={options} />
                     <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px]'>
-                        <Input registerProps={register("details.visibility_direction")} keyName='visibility_direction' label='Visibility Direction' tooltipNote='Direction of traffic that can view the billboard ie. North' />
-                        <Input registerProps={register("details.view")} keyName='view' label='View' tooltipNote='Describe from where viewers will be able to see your billboard, ie. Left-Hand.' />
-                        <SizeInput keyName='size' label='Size of Ad Width x Length (ft):' />
-                        <Input registerProps={register("details.daily_circulation")} inputType='number' keyName='daily_circulation' label='Daily Effective Circulation' tooltipNote='Average number of people who can see the message in a day.' />
-                        <CustomRadio registerProps={register("details.illuminated")} label='Illuminated' keyName='illuminated' />
+                        <Input
+                            registerProps={register("details.visibility_direction")}
+                            error={errors?.details?.visibility_direction?.message}
+                            keyName='visibility_direction' label='Visibility Direction' tooltipNote='Direction of traffic that can view the billboard ie. North' />
+                        <Input
+                            registerProps={register("details.view")}
+                            error={errors?.details?.view?.message}
+                            keyName='view' label='View' tooltipNote='Describe from where viewers will be able to see your billboard, ie. Left-Hand.' />
+                        <SizeInput
+                            keyName='size'
+                            required
+                            label='Size of Ad Width x Length (ft):' />
+                        <Input
+                            registerProps={register("details.daily_circulation")}
+                            error={errors?.details?.daily_circulation?.message}
+                            required
+                            inputType='number' keyName='daily_circulation' label='Daily Effective Circulation' tooltipNote='Average number of people who can see the message in a day.' />
+                        <CustomRadio
+                            registerProps={register("details.illuminated")}
+                            error={errors?.details?.illuminated?.message}
+                            label='Illuminated' keyName='illuminated' />
                     </div>
                 </div>
             </div>
@@ -121,7 +141,6 @@ const BillboardInfo = () => {
                     fileType="image"
                     MAX_FILE_COUNT={10}
                     MAX_FILE_SIZE_MB={1}
-                    registerProps={register("details.images")}
                 />
                 <UploadFile
                     heading='Upload Attachments'
@@ -130,7 +149,6 @@ const BillboardInfo = () => {
                     fileType="others"
                     MAX_FILE_COUNT={20}
                     MAX_FILE_SIZE_MB={1}
-                    registerProps={register("details.attachments")}
                 />
             </div>
             <div>
@@ -138,7 +156,10 @@ const BillboardInfo = () => {
                     <div className='text-[20px] leading-[25px] text-black font-medium'>Video</div>
                     <LineSeparator />
                 </div>
-                <Input registerProps={register("details.video_url")} keyName='video_url' label='Enter URL for a YouTube or Vimeo Video' labelClassName='font-normal' />
+                <Input
+                    registerProps={register("details.video_url")}
+                    error={errors?.details?.video_url?.message}
+                    keyName='video_url' label='Enter URL for a YouTube or Vimeo Video' labelClassName='font-normal' />
             </div>
         </div>
     )

@@ -17,6 +17,7 @@ import { AuthProvider } from "../components/context/AuthContext";
 import Alert from "../components/common/Alert";
 import ModalProvider from "../components/common/ModalProvider";
 import MainContextProvider from "../components/context/MainContext";
+import { HookContextProvider } from "../components/context/HookContext";
 import "../i18n";
 import { appWithTranslation, useTranslation } from "next-i18next";
 import axios from "axios";
@@ -40,6 +41,7 @@ function App({ Component, pageProps, user }) {
     <main>
       <QueryClientProvider client={queryClient}>
         <AuthProvider initialUser={user}>
+          <HookContextProvider>
           <NoteState>
             <MainContextProvider>
               <Alert />
@@ -49,6 +51,7 @@ function App({ Component, pageProps, user }) {
               <SrollTop />
             </MainContextProvider>
           </NoteState>
+          </HookContextProvider>
         </AuthProvider>
       </QueryClientProvider>
     </main>

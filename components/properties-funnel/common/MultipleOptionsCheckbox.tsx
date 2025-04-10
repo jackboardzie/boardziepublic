@@ -1,29 +1,27 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Checkbox } from "@/components/ui/checkbox"
-import { UseFormRegister } from 'react-hook-form';
-import { FormDataTypes } from '../types';
+import { useFormContext, UseFormRegister } from 'react-hook-form';
+import { FormDataTypes, FinanceOptionEnum } from '../types';
 
 
 interface MultipleOptionsCheckboxProps {
   label: string;
-  options: { label: string; value: string }[]; // Array of options
+  options: { label: string; value: FinanceOptionEnum }[]; // Array of options
   keyName: string; // Unique keyName for this group
-  registerProps: ReturnType<UseFormRegister<FormDataTypes>>;
 }
 
 const MultipleOptionsCheckbox: React.FC<MultipleOptionsCheckboxProps> = ({
   label,
   options,
-  keyName,
-  registerProps
+  keyName
 }) => {
   // State to track selected options (as an array of selected values)
-  const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
-
+  const [selectedOptions, setSelectedOptions] = useState<FinanceOptionEnum[]>([]);
+  const { setValue, formState: { errors } } = useFormContext<FormDataTypes>();
   // Handle change event for each checkbox
-  const handleCheckboxChange = (value: string) => {
+  const handleCheckboxChange = (value: FinanceOptionEnum) => {
     setSelectedOptions((prevSelected) => {
       // If the option is already selected, remove it; otherwise, add it
       if (prevSelected.includes(value)) {
@@ -34,10 +32,16 @@ const MultipleOptionsCheckbox: React.FC<MultipleOptionsCheckboxProps> = ({
     });
   };
 
+  useEffect(() => {
+    setValue('property.finance_options', selectedOptions)
+  }, [selectedOptions.length])
+
   return (
     <div className="flex flex-col gap-[10px]">
       <label htmlFor={keyName} className="text-[16px] leading-[22px] font-medium">
-        {label}
+        {label} {errors?.property?.finance_options?.message && (
+          <span className='text-red-500 text-[14px] leading-[20px]'>({errors?.property?.finance_options?.message})</span>
+        )}
       </label>
       <div className="flex items-center gap-[15px]">
         {options.map((option) => (
@@ -55,8 +59,7 @@ const MultipleOptionsCheckbox: React.FC<MultipleOptionsCheckboxProps> = ({
       </div>
       <input
         type="hidden"
-        value={selectedOptions.join(",")}
-        {...registerProps}
+        value={selectedOptions}
       />
     </div>
   );

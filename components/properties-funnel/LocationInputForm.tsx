@@ -3,26 +3,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
     GoogleMap,
+    Libraries,
     Marker,
     useJsApiLoader,
 } from '@react-google-maps/api';
 import { Switch } from '@/components/ui/switch';
+import { FormDataTypes, LocationTypes } from './types';
 
-export interface Location {
-    type: "Point";
-    coordinates: [number, number]; // [longitude, latitude]
-    country: string;
-    state?: string;
-    city?: string;
-    address?: string;
-    latitude: number;
-    longitude: number;
-}
+// Move libraries array outside component to avoid LoadScript warning
+const GOOGLE_MAPS_LIBRARIES: Libraries = ['places'];
 
 interface LocationInputFormProps {
     className?: string;
-    onLocationSelected?: (location: Location) => void;
-    initialLocation?: Location;
+    onLocationSelected?: (location: LocationTypes) => void;
+    initialLocation?: LocationTypes;
+    error: string
 }
 
 const defaultCenter = { lat: 39.8283, lng: -98.5795 }; // roughly center of the US
@@ -31,15 +26,16 @@ export default function LocationInputForm({
     className,
     onLocationSelected,
     initialLocation,
+    error
 }: LocationInputFormProps) {
     const searchInputRef = useRef<HTMLInputElement>(null);
     const { isLoaded } = useJsApiLoader({
         googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || '',
-        libraries: ['places'],
+        libraries: GOOGLE_MAPS_LIBRARIES,
     });
 
     // If an initial location is provided, use it; otherwise, start with null.
-    const [selectedLocation, setSelectedLocation] = useState<Location | null>(initialLocation || null);
+    const [selectedLocation, setSelectedLocation] = useState<LocationTypes | null>(initialLocation || null);
     // Use initialLocation for center if available; if not, defaultCenter.
     const [mapCenter, setMapCenter] = useState(initialLocation ?
         { lat: initialLocation.latitude, lng: initialLocation.longitude } : defaultCenter);
@@ -95,7 +91,7 @@ export default function LocationInputForm({
                 });
             }
 
-            const newLocation: Location = {
+            const newLocation: LocationTypes = {
                 type: 'Point',
                 coordinates: [lng, lat],
                 country,
@@ -125,7 +121,7 @@ export default function LocationInputForm({
             const newLat = e.latLng.lat();
             const newLng = e.latLng.lng();
 
-            let updatedLocation: Location = selectedLocation
+            let updatedLocation: LocationTypes = selectedLocation
                 ? { ...selectedLocation }
                 : {
                     type: 'Point',
@@ -188,8 +184,12 @@ export default function LocationInputForm({
     return (
         <div className={`flex flex-col gap-[5px] ${className}`}>
             <div className='flex items-center justify-between gap-[30px]'>
-                <label htmlFor="location" className="text-[16px] leading-[22px] font-medium">
-                    Listing Location <span className="text-red-500">*</span>
+                <label htmlFor="location" className="text-[16px] leading-[22px] flex items-center gap-[4px] font-medium">
+                    Listing Location
+                    <span className="text-red-500">*</span>
+                    {error && (
+                        <span className='text-red-500 text-[14px] leading-[20px]'>({error})</span>
+                    )}
                 </label>
                 {/* ShadCN UI Switch for Map Toggle */}
                 <div className="flex items-center gap-2">
@@ -201,6 +201,7 @@ export default function LocationInputForm({
             <input
                 ref={searchInputRef}
                 type="text"
+                required
                 placeholder="Enter location..."
                 className="border border-gray-900/10 px-[12px] py-[8px] rounded-[4px] text-[16px] leading-[22px] focus:!border-blue-800 transition-all duration-200"
             />

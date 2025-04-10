@@ -8,7 +8,7 @@ const BillboardListForRent = () => {
     return (
         <section>
             <WhyList data={data?.whyListData} />
-            <Plans data={data?.plansData} />
+            <Plans buttonPath='rent' />
             <Testimonials />
         </section>
     )

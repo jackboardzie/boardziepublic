@@ -13,14 +13,22 @@ import Overview from './Overview';
 import BillboardInfo from './BillboardInfo';
 import { useForm, FormProvider } from "react-hook-form";
 import { FormDataTypes } from './types';
-
+import { yupResolver } from '@hookform/resolvers/yup';
+import { validationSchema } from './ValidationSchema/ValidationSchema';
+import ApiService from '@/lib/Service';
+import { toast } from "react-hot-toast";
+import axios from 'axios';
+import { useHooks } from '../context/HookContext';
 
 const PropertiesFunnel = () => {
     const { user } = useAuth();
     const [step, setStep] = useState(1)
     const router = useRouter();
-    const methods = useForm<FormDataTypes>();
-    const { sale_type } = router.query;
+    const { plans } = useHooks();
+    const { sale_type, plan_id } = router.query;
+    let planId = Array.isArray(plan_id) ? plan_id[0] : plan_id
+    const [isLoading, setIsLoading] = useState(false)
+    const [priceId, setPriceId] = useState("")
 
     // Type guard to check if sale_type is 'rent' or 'sale'
     let saleType: 'rent' | 'sale' | undefined;
@@ -44,21 +52,102 @@ const PropertiesFunnel = () => {
     // Check if saleType is a valid 'rent' or 'sale'
     const isValidSaleType = saleType === 'rent' || saleType === 'sale';
 
-    const onSubmit = methods.handleSubmit((data) => {
+    const methods = useForm<FormDataTypes>({
+        resolver: yupResolver(validationSchema) as any,
+        defaultValues: {
+            listingType: saleType,
+        },
+    });
+
+    const onSubmit = methods.handleSubmit(async (data) => {
+        try {
+            setIsLoading(true)
+            const formData = await convertIntoFormData(data)
+            let url = '/api/billboards/listing-billboard'
+            let res = await ApiService.post(url,
+                formData,
+                { 'Content-Type': 'multipart/form-data' }
+            );
+            if (res.success == false) {
+                setIsLoading(false)
+                toast.error("❌" + res?.message)
+            } else {
+                console.log("Data: ", res?.data)
+                let name = user?.name
+                let email = user?.email
+                let userId = user?._id
+                let customerId = user?.stripeCustomerId
+                let type = "quarterly"
+                let assetId = res?.data?._id
+                // alert(assetId)
+                const response = await axios.post(`/api/stripe/checkout`, {
+                    priceId, userId, planId, type, email, customerId, name, assetId
+                });
+                console.log("Response: ", response)
+                const { url } = await response.data;
+                if (url) {
+                    setIsLoading(false)
+                    window.location.href = url;
+                } else {
+                    setIsLoading(false)
+                    alert('Error creating checkout session');
+                }
+            }
+
+        } catch (error) {
+            setIsLoading(false)
+            toast.error("❌" + error?.message)
+        }
+    });
+
+    const convertIntoFormData = async (data: FormDataTypes) => {
         const updatedData = {
             ...data,
             details: {
                 ...data?.details,
                 illuminated: data?.details?.illuminated === 'yes',  // Converts 'yes' to true and 'no' to false
             },
+            listingType: saleType,
             property: {
                 ...data?.property,
                 distressed: data?.property?.distressed === 'yes',
-                finance_options: data?.property?.finance_options
+                // finance_options: data?.property?.finance_options
             },
         };
-        console.log('Form data:', updatedData);
-    });
+        const formData = new FormData();
+        formData.append("listingType", updatedData?.listingType)
+        // Ensure you are appending actual files, not empty objects:
+        if (updatedData?.details?.images) {
+            updatedData?.details?.images?.forEach((file) => {
+                formData.append("images", file);  // Append actual files
+            });
+        }
+
+        if (data.details.attachments) {
+            data.details.attachments.forEach((file) => {
+                formData.append("attachments", file);  // Append actual files
+            });
+        }
+
+        // Serialize the details, property, and location objects as JSON strings
+        formData.append("details", JSON.stringify(updatedData?.details));
+        formData.append("property", JSON.stringify(updatedData?.property));
+        formData.append("listing_location", JSON.stringify(updatedData?.listing_location));
+
+        // Optional: Append the contact_info if needed
+        if (updatedData?.contact_info) {
+            formData.append("contact_info", JSON.stringify(updatedData?.contact_info));
+        }
+        return formData
+    }
+
+
+    useEffect(() => {
+        if (plans?.length > 0) {
+            let getPlanPrice = plans?.find((id) => id._id == planId)?.priceId
+            setPriceId(getPlanPrice)
+        }
+    }, [plans])
 
     return (
         <>
@@ -67,7 +156,7 @@ const PropertiesFunnel = () => {
                 <form onSubmit={onSubmit}>
                     <Header />
                     <section className='w-[90vw] max-w-[1500px] mx-auto my-[20px] mb-[130px]'>
-                        {isValidSaleType ? (
+                        {isValidSaleType && (
                             <>
                                 <div className='flex flex-col gap-[3px] mb-[10px]'>
                                     <h1 className='m-0 p-0 text-[30px] leading-[38px] text-black font-medium'>Step {step} of 2: Listing Information</h1>
@@ -80,15 +169,10 @@ const PropertiesFunnel = () => {
                                     <Overview sale_type={saleType} />
                                     <BillboardInfo />
                                 </div>
-                            </>) : (
-                            <div className="text-center text-red-500 font-medium">
-                                Please select one of these
-                            </div>
-                        )
+                            </>)
                         }
-
                     </section>
-                    <Footer />
+                    <Footer isLoading={isLoading} />
                 </form>
             </FormProvider>
         </>

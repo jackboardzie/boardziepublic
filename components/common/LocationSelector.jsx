@@ -42,11 +42,11 @@ export default function LocationSelector({ className }) {
       }
       router.push(
         "/search?location=" +
-          place.geometry.location.lat() +
-          "," +
-          place.geometry.location.lng() +
-          "&zoom=" +
-          "12"
+        place.geometry.location.lat() +
+        "," +
+        place.geometry.location.lng() +
+        "&zoom=" +
+        "12"
       );
       // Move map to selected location
       //   mapRef.current.setCenter(place.geometry.location);

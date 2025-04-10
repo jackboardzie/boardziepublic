@@ -17,6 +17,7 @@ interface YesNoRadioProps {
   note?: string;
   tooltipNote?: string;
   registerProps: ReturnType<UseFormRegister<FormDataTypes>>;
+  error: string
 }
 
 const CustomRadio: React.FC<YesNoRadioProps> = ({
@@ -26,7 +27,8 @@ const CustomRadio: React.FC<YesNoRadioProps> = ({
   required = false,
   note,
   tooltipNote,
-  registerProps
+  registerProps,
+  error
 }) => {
 
   return (
@@ -39,23 +41,26 @@ const CustomRadio: React.FC<YesNoRadioProps> = ({
       >
         {label}
         {required && (<span className='text-red-500'>*</span>)}
-        {!tooltipNote && note && (
+        {!error && !tooltipNote && note && (
           <span className='text-gray-500 text-[14px] leading-[20px]'>({note})</span>
+        )}
+        {error && (
+          <span className='text-red-500 text-[14px] leading-[20px]'>({error})</span>
         )}
         {tooltipNote && (
           <span className='inline-block ml-[5px] text-black/80 text-[14px] leading-[20px]'>
             <CustomTooltip triggerComponent={<IoIosHelpCircleOutline className='!text-[16px]' />} tooltipNote={tooltipNote} className='max-w-[200px] py-[6px]' />
-            </span>
+          </span>
         )}
       </label>
       <RadioGroup {...registerProps}>
         <div className="flex gap-[20px]">
           <div className="flex items-center space-x-2">
-            <RadioGroupItem value="yes" id="yes" />
+            <RadioGroupItem value="yes" id={keyName + "yes"} />
             <Label htmlFor="yes">Yes</Label>
           </div>
           <div className="flex items-center space-x-2">
-            <RadioGroupItem value="no" id="no" />
+            <RadioGroupItem value="no" id={keyName + "no"} />
             <Label htmlFor="no">No</Label>
           </div>
         </div>

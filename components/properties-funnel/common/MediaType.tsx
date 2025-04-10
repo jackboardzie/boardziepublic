@@ -1,32 +1,31 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Switch } from "@/components/ui/switch";
-import { UseFormRegister } from 'react-hook-form';
-import { FormDataTypes } from '../types';
+import { useFormContext } from 'react-hook-form';
+import { FormDataTypes, MediaTypeEnum } from '../types';
 
 interface MediaTypeProps {
     label: string;
     options: {
         label: string;
-        value: string;
+        value: MediaTypeEnum;
         description: string;
     }[]; // Array of options
     keyName: string; // Unique keyName for this group
-    registerProps: ReturnType<UseFormRegister<FormDataTypes>>;
 }
 
 const MediaType: React.FC<MediaTypeProps> = ({
     label,
     options,
-    keyName,
-    registerProps
+    keyName
 }) => {
     // State to track selected options (as an array of selected values)
-    const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
+    const [selectedOptions, setSelectedOptions] = useState<MediaTypeEnum[]>([]);
+    const { setValue, watch, formState: { errors } } = useFormContext<FormDataTypes>();
 
     // Handle change event for each switch
-    const handleSwitchChange = (value: string, checked: boolean) => {
+    const handleSwitchChange = (value: MediaTypeEnum, checked: boolean) => {
         setSelectedOptions((prevSelected) => {
             if (checked) {
                 // Add the value to the selected options
@@ -38,10 +37,16 @@ const MediaType: React.FC<MediaTypeProps> = ({
         });
     };
 
+    useEffect(() => {
+        setValue('details.media_type', selectedOptions)
+    }, [selectedOptions.length])
+
     return (
         <div className="flex flex-col gap-[10px]">
             <label htmlFor={keyName} className="text-[16px] leading-[22px] font-medium">
-                {label}
+                {label} {errors?.details?.media_type?.message && (
+                    <span className='text-red-500 text-[14px] leading-[20px]'>({errors?.details?.media_type?.message})</span>
+                )}
             </label>
             <div className="grid grid-cols-3 gap-[20px]">
                 {options.map((option) => (
@@ -62,8 +67,7 @@ const MediaType: React.FC<MediaTypeProps> = ({
             </div>
             <input
                 type="hidden"
-                value={selectedOptions.join(",")}
-                {...registerProps}
+                value={selectedOptions}
             />
             {/* Test selector */}
             {/* {selectedOptions.length > 0 && (

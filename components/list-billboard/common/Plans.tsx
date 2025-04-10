@@ -1,17 +1,23 @@
+'use client'
 import React from 'react'
 import { Check } from "lucide-react";
 import bullet_icon from "../../../public/img/pages/list-billboard/right-arrow.png"
 import Image from 'next/image';
 import Link from 'next/link';
-import { PlansTypes } from './types';
+import { useHooks } from '@/components/context/HookContext';
+import { LuLoaderCircle } from 'react-icons/lu';
+import { PlanTypes } from '@/types/Plans';
 
 
-const Plans = ({ data }: { data: PlansTypes[] }) => {
+
+const Plans = ({ buttonPath }: { buttonPath: 'rent' | 'sale' }) => {
+    const { plans, planLoading } = useHooks();
+
     return (
         <div className='layout-pt-md layout-pb-lg bg-[#f5f5f5]'>
-            <div className='container grid grid-cols-2 gap-[20px] max-w-[1500px]'>
-                {data?.map((plan) => (
-                    <div key={plan?.id} className='flex flex-col gap-[30px] bg-white/60 rounded-3xl p-8 ring-1 ring-gray-900/10 hover:shadow-2xl transition-all duration-200'>
+            {!planLoading && plans?.length > 0 && <div className='container grid grid-cols-2 gap-[20px] max-w-[1500px]'>
+                {plans?.map((plan: PlanTypes) => (
+                    <div key={plan?._id} className='flex flex-col gap-[30px] bg-white/60 rounded-3xl p-8 ring-1 ring-gray-900/10 hover:shadow-2xl transition-all duration-200'>
                         <div className='flex flex-col gap-[5px]'>
                             <div className='text-indigo-600 text-[16px] leading-[20px] font-semibold uppercase text-center'>{plan?.name}</div>
                             <div className='flex justify-center items-baseline gap-x-2 text-center'>
@@ -29,13 +35,18 @@ const Plans = ({ data }: { data: PlansTypes[] }) => {
                             ))}
                         </div>
                         <div className='flex justify-center items-center'>
-                            <Link href={plan?.buttonPath} className='w-[140px] h-[45px] bg-blue-600 hover:!bg-blue-800 transition-all duration-200 rounded-[5px] flex items-center justify-center !text-white !no-underline font-bold text-[18px] leading-[26px]'>
+                            <Link href={`/properties-funnel?plan_id=${plan?._id}&sale_type=${buttonPath}`} className='w-[140px] h-[45px] bg-blue-600 hover:!bg-blue-800 transition-all duration-200 rounded-[5px] flex items-center justify-center !text-white !no-underline font-bold text-[18px] leading-[26px]'>
                                 Select
                             </Link>
                         </div>
                     </div>
                 ))}
-            </div>
+            </div>}
+            {planLoading && <div className='w-full h-[50vh] flex items-center justify-center'>
+                <div className='text-[20px] text-blue-600 animate-spin'>
+                    <LuLoaderCircle />
+                </div>
+            </div>}
         </div>
     )
 }

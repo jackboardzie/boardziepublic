@@ -23,8 +23,8 @@ const SizeInput = ({
     isPasswordField?: boolean;
     tooltipNote?: string;
 }) => {
-    
-    const { register } = useFormContext<FormDataTypes>();
+
+    const { register, formState: { errors } } = useFormContext<FormDataTypes>();
     return (
         <div className='flex flex-col gap-[5px]'>
             <label
@@ -33,8 +33,11 @@ const SizeInput = ({
             >
                 {label}
                 {required && (<span className='text-red-500'>*</span>)}
-                {!tooltipNote && note && (
+                {(!errors?.details?.size?.width?.message || !errors?.details?.size?.height?.message) && !tooltipNote && note && (
                     <span className='text-gray-500 text-[14px] leading-[20px]'>({note})</span>
+                )}
+                {(errors?.details?.size?.width?.message || errors?.details?.size?.height?.message) && (
+                    <span className='text-red-500 text-[14px] leading-[20px]'>({(errors?.details?.size?.width?.message || errors?.details?.size?.height?.message)})</span>
                 )}
                 {tooltipNote && (
                     <span className='inline-block ml-[5px] text-black/80 text-[14px] leading-[20px]'>
@@ -50,7 +53,7 @@ const SizeInput = ({
                     id={`width`}
                     name={`width`}
                     className='border border-gray-900/10 px-[12px] py-[8px] rounded-[4px_0px_0px_4px] text-[16px] leading-[22px] focus:!border-blue-800 transition-all duration-200'
-                    {...(required && { required })}
+                    // {...(required && { required })}
                     {...register("details.size.width")}
                     placeholder="Width"
                     style={{
@@ -65,7 +68,7 @@ const SizeInput = ({
                     id={`height`}
                     name={`height`}
                     className='border border-gray-900/10 px-[12px] py-[8px] rounded-[0px_4px_4px_0px] text-[16px] leading-[22px] focus:!border-blue-800 transition-all duration-200'
-                    {...(required && { required })}
+                    // {...(required && { required })}
                     {...register("details.size.height")}
                     placeholder="Height"
                     style={{

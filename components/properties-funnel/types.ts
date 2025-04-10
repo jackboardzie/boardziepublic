@@ -1,6 +1,6 @@
 
 export interface FormDataTypes {
-    contact_info: {
+    contact_info?: {
         user_first_name: string;
         user_last_name: string;
         user_email: string;
@@ -9,25 +9,16 @@ export interface FormDataTypes {
         user_company?: string;
         user_website_url?: string;
     },
-    listing_location: {
-        type: 'Point';
-        coordinates: [number];
-        country: string;
-        state: string;
-        city: string;
-        address: string;
-        latitude: number;
-        longitude: number;
-    },
+    listing_location: LocationTypes,
     property: {
         price: number;
         distressed: string
         title: string;
         description: string;
-        finance_options: FinanceOption[];
+        finance_options: FinanceOptionEnum[];
     },
     details: {
-        media_type: [MediaType];
+        media_type: MediaTypeEnum[];
         visibility_direction?: string;
         view?: string;
         size?: {
@@ -35,25 +26,35 @@ export interface FormDataTypes {
             height?: number;
         };
         daily_circulation?: number;
-        images?: [File];
-        attachments?: [File];
+        images?: File[];
+        attachments?: File[];
         illuminated: string
         video_url?: string
     };
-    listingType: "Rent" | "Sell"
+    listingType: "rent" | "sale"
 
 }
 
-export enum FinanceOption {
+export enum FinanceOptionEnum {
     CASH = "Cash",
     NEW_LOAN = "New Loan",
     SELLER_FINANCING = "Seller Financing",
     ASSUMABLE_LOAN = "Assumable Loan"
 }
 
+export interface LocationTypes {
+    type: 'Point';
+    coordinates: number[];
+    country: string;
+    state: string;
+    city: string;
+    address: string;
+    latitude: number;
+    longitude: number;
+}
 
 
-export enum MediaType {
+export enum MediaTypeEnum {
     BILLBOARD = "Billboard",
     STREET_FURNITURE = "Street Furniture",
     MOBILE_BILLBOARD = "Mobile Billboard",
