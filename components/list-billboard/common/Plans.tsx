@@ -7,11 +7,16 @@ import Link from 'next/link';
 import { useHooks } from '@/components/context/HookContext';
 import { LuLoaderCircle } from 'react-icons/lu';
 import { PlanTypes } from '@/types/Plans';
+import { useAuth } from '@/components/context/AuthContext';
+import { useMainContext } from '@/components/context/MainContext';
+import toast from 'react-hot-toast';
 
 
 
 const Plans = ({ buttonPath }: { buttonPath: 'rent' | 'sale' }) => {
     const { plans, planLoading } = useHooks();
+    const { user } = useAuth();
+    const { useModal } = useMainContext();
 
     return (
         <div className='layout-pt-md layout-pb-lg bg-[#f5f5f5]'>
@@ -35,9 +40,21 @@ const Plans = ({ buttonPath }: { buttonPath: 'rent' | 'sale' }) => {
                             ))}
                         </div>
                         <div className='flex justify-center items-center'>
-                            <Link href={`/properties-funnel?plan_id=${plan?._id}&sale_type=${buttonPath}`} className='w-[140px] h-[45px] bg-blue-600 hover:!bg-blue-800 transition-all duration-200 rounded-[5px] flex items-center justify-center !text-white !no-underline font-bold text-[18px] leading-[26px]'>
+                            {user && user?.userType == "signOwner" && <Link href={`/properties-funnel?plan_id=${plan?._id}&sale_type=${buttonPath}`} className='w-[140px] h-[45px] bg-blue-600 hover:!bg-blue-800 transition-all duration-200 rounded-[5px] flex items-center justify-center !text-white !no-underline font-bold text-[18px] leading-[26px]'>
                                 Select
-                            </Link>
+                            </Link>}
+                            {!user && <button onClick={() => {
+                                toast.error("Please Login to continue!")
+                                useModal("login", {})
+                            }} className='w-[140px] h-[45px] bg-blue-600 hover:!bg-blue-800 transition-all duration-200 rounded-[5px] flex items-center justify-center !text-white !no-underline font-bold text-[18px] leading-[26px]'>
+                                Select
+                            </button>}
+                            {user && user?.userType == "advertiser" && <button onClick={() => {
+                                toast.error("Please Login with Billboard Owner Account!")
+                                useModal("login", {})
+                            }} className='w-[140px] h-[45px] bg-blue-600 hover:!bg-blue-800 transition-all duration-200 rounded-[5px] flex items-center justify-center !text-white !no-underline font-bold text-[18px] leading-[26px]'>
+                                Select
+                            </button>}
                         </div>
                     </div>
                 ))}

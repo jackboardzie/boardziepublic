@@ -58,7 +58,6 @@ const PropertiesFunnel = () => {
             listingType: saleType,
         },
     });
-
     const onSubmit = methods.handleSubmit(async (data) => {
         try {
             setIsLoading(true)
@@ -83,11 +82,16 @@ const PropertiesFunnel = () => {
                 const response = await axios.post(`/api/stripe/checkout`, {
                     priceId, userId, planId, type, email, customerId, name, assetId
                 });
-                console.log("Response: ", response)
+                // console.log("Response: ", response)
                 const { url } = await response.data;
                 if (url) {
                     setIsLoading(false)
                     window.location.href = url;
+
+                    // Reset the form fields to default values after success
+                    methods.reset({
+                        listingType: saleType, // Reset to your default values if needed
+                    });
                 } else {
                     setIsLoading(false)
                     alert('Error creating checkout session');

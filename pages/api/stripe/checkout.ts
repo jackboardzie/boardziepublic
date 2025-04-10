@@ -12,7 +12,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const { priceId, userId, planId, type, customerId, email, name, assetId } = req.body;
-    console.log("assetId: ", assetId)
+    // console.log("assetId: ", assetId)
 
     if (!userId || !planId || !email) {
         return res.status(400).json({ message: 'Invalid Credentials' });
