@@ -17,7 +17,7 @@ const Header = () => {
                 <div className='w-full h-full flex items-center'>
                     {router.pathname !== '/' && <Link
                         href="/"
-                        className="flex items-center justify-center max-w-[200px] relative shrink-0"
+                        className="flex items-center justify-center max-w-[200px] relative shrink-0 max-sm:max-w-[150px]"
                     >
                         <Image
                             src="/img/general/logo.png"
@@ -35,7 +35,7 @@ const Header = () => {
                                 onClick={() => {
                                     useModal("login", {});
                                 }}
-                                className="px-2 hidden md:block w-full md:w-auto !mt-2 md:!mt-0 bg-blue-800 hover:!bg-blue-600 transition-all duration-200 text-white font-bold h-10 rounded-lg"
+                                className="px-2 w-auto bg-blue-800 hover:!bg-blue-600 transition-all duration-200 text-white font-bold h-10 rounded-lg"
                             >
                                 Log In
                             </button>
@@ -44,8 +44,8 @@ const Header = () => {
                         <div className="block">
                             <div className="col-auto">
                                 <div className="d-flex items-center">
-                                    <div className='text-[18px] font-medium uppercase'> Hi, {(user?.name)?.split(' ')[0]}</div>
-                                    <div className="pl-15">
+                                    <div className='text-[18px] font-medium uppercase max-miniMobile:hidden'> Hi, {(user?.name)?.split(' ')[0]}</div>
+                                    <div className="pl-15 max-sm:!pl-[8px]">
                                         <ProfileDropdown />
                                     </div>
                                 </div>

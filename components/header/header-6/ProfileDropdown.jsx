@@ -29,7 +29,7 @@ export default function ProfileDropdown() {
             height={50}
             src={user?.image||"/img/avatars/5.jpg"}
             alt="image"
-            className="size-[50px] rounded-22 object-cover"
+            className="size-[50px] rounded-22 object-cover max-lg:size-[40px]"
           />
         </button>
       </DropdownMenuTrigger>

@@ -42,7 +42,12 @@ const Input = ({
         {label}
         {required && (<span className='text-red-500'>*</span>)}
         {!error && !tooltipNote && note && (
-          <span className='text-gray-500 text-[14px] leading-[20px]'>({note})</span>
+          <>
+            <span className='text-gray-500 text-[14px] leading-[20px] max-md:hidden'>({note})</span>
+            <span className='hidden max-md:inline-block ml-[5px] text-black/80 text-[14px] leading-[20px]'>
+            <CustomTooltip triggerComponent={<IoIosHelpCircleOutline className='!text-[16px]' />} tooltipNote={note} className='max-w-[200px] py-[6px]' />
+          </span>
+          </>
         )}
         {error && (
           <span className='text-red-500 text-[14px] leading-[20px]'>({error})</span>

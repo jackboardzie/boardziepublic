@@ -24,3 +24,14 @@ export const modifiedPara=(data, cn, ap='', bname) =>{
  export function getRadiusFromZoom(zoomLevel) {
     return 40075 / Math.pow(2, zoomLevel);
 }
+
+export function formatDate(isoDate) {
+  const date = new Date(isoDate);
+  const options = {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  };
+
+  return date.toLocaleDateString('en-US', options);
+}

@@ -33,7 +33,7 @@ const Overview = ({ sale_type }: {
                 <div className='text-[20px] leading-[25px] text-black font-medium'>{data?.title}</div>
                 <LineSeparator />
             </div>
-            <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px]'>
+            <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px] max-sm:grid-cols-1'>
                 <PriceInput
                     registerProps={register("property.price")}
                     error={errors?.property?.price?.message}
@@ -42,7 +42,7 @@ const Overview = ({ sale_type }: {
                     registerProps={register("property.title")}
                     error={errors?.property?.title?.message}
                     keyName='title' label='Name or Title' required />
-                <div className='col-span-2'>
+                <div className='col-span-2 max-sm:col-span-1'>
                     <TextArea
                         registerProps={register("property.description")}
                         error={errors?.property?.description?.message}

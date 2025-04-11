@@ -58,7 +58,7 @@ const index = ({ host }) => {
 
         <div className="dashboard__main">
           <div className="dashboard__content bg-light-2">
-            <div className="row y-gap-20 justify-between items-end pb-60 lg:pb-40 md:pb-32">
+            <div className="row y-gap-20 justify-between items-end pb-[60px] lg:pb-[40px] md:pb-[32px]">
               <div className="w-full d-flex justify-between">
                 <div>
                   <h1 className="text-30 lh-14 fw-600">Dashboard</h1>

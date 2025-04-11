@@ -68,6 +68,19 @@ module.exports = {
           5: "hsl(var(--chart-5))",
         },
       },
+      fontFamily: {
+        cooper: ['CooperBlack', 'sans-serif'],
+      },
+    },
+    screens: {
+      miniMobile: '400px',
+      mobile: '500px',
+      sm: '640px',  
+      md: '768px',  
+      lg: '1024px',  
+      xl: '1280px',  
+      '1400':'1400px',
+      '2xl': '1536px'
     },
     animation: {
       "caret-blink": "caret-blink 1.25s ease-out infinite",

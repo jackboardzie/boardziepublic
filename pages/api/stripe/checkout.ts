@@ -41,8 +41,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
             ],
             mode: 'subscription',
-            cancel_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/profile`,
-            success_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/profile?assetId=${assetId}`,
+            cancel_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${assetId}`,
+            success_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${assetId}`,
             metadata: {
                 userId,
                 planId,

@@ -163,7 +163,7 @@ const PropertiesFunnel = () => {
                         {isValidSaleType && (
                             <>
                                 <div className='flex flex-col gap-[3px] mb-[10px]'>
-                                    <h1 className='m-0 p-0 text-[30px] leading-[38px] text-black font-medium'>Step {step} of 2: Listing Information</h1>
+                                    <h1 className='m-0 p-0 text-[30px] leading-[38px] text-black font-medium max-sm:text-[24px] max-sm:leading-[30px]'>Step {step} of 2: Listing Information</h1>
                                     <div className='text-[16px] leading-[22px] text-gray-600'>* Everything but the <span className='text-red-500 font-medium'>Required Fields *</span> can be completed later.</div>
                                 </div>
                                 <LineSeparator />

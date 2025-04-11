@@ -17,7 +17,7 @@ const ContactInfo = () => {
         <div className='text-[20px] leading-[25px] text-black font-medium'>{data?.title}</div>
         <LineSeparator />
       </div>
-      <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px]'>
+      <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px] max-sm:grid-cols-1'>
         <Input
           registerProps={register("contact_info.user_first_name")}
           error={errors?.contact_info?.user_first_name?.message}

@@ -108,7 +108,7 @@ const BillboardInfo = () => {
                 </div>
                 <div className='flex flex-col gap-[20px]'>
                     <MediaType keyName='media_type' label='Media Type:' options={options} />
-                    <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px]'>
+                    <div className='grid grid-cols-2 gap-x-[30px] gap-y-[15px] max-sm:grid-cols-1'>
                         <Input
                             registerProps={register("details.visibility_direction")}
                             error={errors?.details?.visibility_direction?.message}
@@ -133,7 +133,7 @@ const BillboardInfo = () => {
                     </div>
                 </div>
             </div>
-            <div className='grid grid-cols-2 gap-[30px]'>
+            <div className='grid grid-cols-2 gap-[30px] max-sm:grid-cols-1'>
                 <UploadFile
                     heading='Upload Photos'
                     description='Upload up to 10 photos. gif, jpeg, png files are supported. 1MB or smaller files are recommended.'

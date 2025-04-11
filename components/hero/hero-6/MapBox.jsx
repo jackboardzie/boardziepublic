@@ -10,6 +10,7 @@ import useBillboards from "../../../hooks/useBillboards";
 import SingleBox from "./SingleBox";
 import StreetViewDialogue from "./StreetViewDialogue";
 import LocationSelector from "../../common/LocationSelector";
+import { useMediaQuery } from 'react-responsive'
 const mapContainerStyle = {
   width: "100%",
   height: "100vh",
@@ -24,6 +25,8 @@ const defaultNeLat = 33.748;
 const defaultNeLng = -111.836;
 const defaultSwLat = 33.148;
 const defaultSwLng = -112.574;
+// Move libraries array outside component to avoid LoadScript warning
+const GOOGLE_MAPS_LIBRARIES = ['places'];
 
 const BillboardMap = () => {
   const {
@@ -35,7 +38,7 @@ const BillboardMap = () => {
   const searchInputRef = useRef(null);
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY,
-    libraries: ["places"],
+    libraries: GOOGLE_MAPS_LIBRARIES,
   });
   const searchParams = useSearchParams();
 
@@ -43,6 +46,7 @@ const BillboardMap = () => {
   const [selectedBillboard, setSelectedBillboard] = useState(null);
   const [selectedMode, setSelectedMode] = useState("map");
   const mapRef = useRef(null);
+  const isMax768 = useMediaQuery({ maxWidth: 768 })
 
   const handleMarkerClick = (billboard) => {
     setSelectedBillboard(billboard);
@@ -213,9 +217,8 @@ const BillboardMap = () => {
       </div>
       <div className="flex h-[85vh]">
         <div
-          className={`${
-            selectedMode == "list" ? "block " : "hidden"
-          } md:block !w-full md:!w-1/3 bg-gray-100 overflow-y-auto`}
+          className={`${selectedMode == "list" ? "block " : "hidden"
+            } md:block !w-full md:!w-1/3 bg-gray-100 overflow-y-auto`}
         >
           <div className="bg-white px-[1rem] mb-2">
             <h2 className="text-md font-bold text-blue-800 mb-4">
@@ -248,6 +251,10 @@ const BillboardMap = () => {
             mapContainerStyle={mapContainerStyle}
             defaultCenter={defaultCenter}
             zoom={12}
+            options={{
+              gestureHandling: isMax768 ? 'greedy' : 'auto',
+              zoomControl: true
+            }}
             onLoad={handleMapLoad}
             onIdle={handleMapIdle} // ✅ Fetch data when map stops moving
           >
@@ -331,9 +338,8 @@ const BillboardMap = () => {
             onClick={() => {
               setSelectedMode("map");
             }}
-            className={`${
-              selectedMode == "map" ? "bg-blue-900" : "bg-blue-700"
-            } px-4 w-1/2 hover:bg-blue-900 rounded-lg`}
+            className={`${selectedMode == "map" ? "bg-blue-900" : "bg-blue-700"
+              } px-4 w-1/2 hover:bg-blue-900 rounded-lg !font-cooper `}
           >
             Map
           </button>
@@ -341,9 +347,8 @@ const BillboardMap = () => {
             onClick={() => {
               setSelectedMode("list");
             }}
-            className={`${
-              selectedMode == "list" ? "bg-blue-900 " : "bg-blue-700"
-            } px-4 w-1/2 hover:bg-blue-900 rounded-lg `}
+            className={`${selectedMode == "list" ? "bg-blue-900 " : "bg-blue-700"
+              } px-4 w-1/2 hover:bg-blue-900 rounded-lg !font-cooper`}
           >
             List
           </button>

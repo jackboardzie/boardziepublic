@@ -145,7 +145,7 @@ const UploadFile = ({
             <div className='text-[16px] leading-[22px] max-w-[400px]'>
                 {description}
             </div>
-            {fileType == "image" && selectedFiles.length > 0 && (<div className='flex items-center gap-[10px] flex-wrap'>
+            {fileType == "image" && selectedFiles.length > 0 && (<div className='flex items-center gap-[10px] flex-wrap mt-2'>
                 {selectedFiles.map((_, index) => {
                     const url = filePreviews[index];
                     return (

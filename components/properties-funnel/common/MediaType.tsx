@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { Switch } from "@/components/ui/switch";
 import { useFormContext } from 'react-hook-form';
 import { FormDataTypes, MediaTypeEnum } from '../types';
+import CustomTooltip from '@/components/ui/Tooltip/CustomTooltip';
+import { IoIosHelpCircleOutline } from 'react-icons/io';
 
 interface MediaTypeProps {
     label: string;
@@ -48,7 +50,7 @@ const MediaType: React.FC<MediaTypeProps> = ({
                     <span className='text-red-500 text-[14px] leading-[20px]'>({errors?.details?.media_type?.message})</span>
                 )}
             </label>
-            <div className="grid grid-cols-3 gap-[20px]">
+            <div className="grid grid-cols-3 gap-[20px] max-lg:grid-cols-2 max-sm:grid-cols-1">
                 {options.map((option) => (
                     <div key={option.value} className="flex gap-[10px] border border-gray-900/10 p-[20px] rounded-[6px]">
                         <Switch
@@ -56,11 +58,14 @@ const MediaType: React.FC<MediaTypeProps> = ({
                             checked={selectedOptions.includes(option.value)}
                             onCheckedChange={(checked) => handleSwitchChange(option.value, checked)}
                         />
-                        <div className='flex flex-col gap-[5px]'>
+                        <div className='flex flex-col gap-[5px] max-md:flex-row max-md:items-center'>
                             <label htmlFor={`${keyName}-${option.value}`} className="text-[16px] leading-[22px] font-medium">
                                 {option.label}
                             </label>
-                            <div className='text-[14px] leading-[20px]'>{option.description}</div>
+                            <span className='hidden max-md:inline-block ml-[5px] text-black/80 text-[14px] leading-[20px]'>
+                                <CustomTooltip triggerComponent={<IoIosHelpCircleOutline className='!text-[16px]' />} tooltipNote={option?.description} className='max-w-[200px] py-[6px]' />
+                            </span>
+                            <div className='text-[14px] leading-[20px] max-md:hidden'>{option.description}</div>
                         </div>
                     </div>
                 ))}

@@ -9,7 +9,7 @@ import {
 } from '@react-google-maps/api';
 import { Switch } from '@/components/ui/switch';
 import { FormDataTypes, LocationTypes } from './types';
-
+import { useMediaQuery } from 'react-responsive'
 // Move libraries array outside component to avoid LoadScript warning
 const GOOGLE_MAPS_LIBRARIES: Libraries = ['places'];
 
@@ -29,6 +29,7 @@ export default function LocationInputForm({
     error
 }: LocationInputFormProps) {
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const isMax768 = useMediaQuery({ maxWidth: 768 })
     const { isLoaded } = useJsApiLoader({
         googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || '',
         libraries: GOOGLE_MAPS_LIBRARIES,
@@ -212,6 +213,10 @@ export default function LocationInputForm({
                     <GoogleMap
                         center={mapCenter}
                         zoom={selectedLocation ? 14 : 4}
+                        options={{
+                            gestureHandling: isMax768 ? 'greedy' : 'auto',
+                            zoomControl: true
+                        }}
                         mapContainerStyle={{ width: '100%', height: '350px' }}
                     >
                         <Marker
