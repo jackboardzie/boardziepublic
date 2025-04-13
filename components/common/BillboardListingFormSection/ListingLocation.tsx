@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import LineSeparator from '../common/LineSeparator'
+import LineSeparator from '../../common/LineSeparator'
 import LocationInputForm from './LocationInputForm'
 import { useFormContext } from 'react-hook-form'
 import { FormDataTypes } from './types'
@@ -10,6 +10,7 @@ const data = {
 }
 const ListingLocation = () => {
   const { setValue, watch, formState: { errors } } = useFormContext<FormDataTypes>();
+
   return (
     <div className=''>
       <div>

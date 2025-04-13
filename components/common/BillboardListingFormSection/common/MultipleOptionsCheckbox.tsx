@@ -18,8 +18,11 @@ const MultipleOptionsCheckbox: React.FC<MultipleOptionsCheckboxProps> = ({
   keyName
 }) => {
   // State to track selected options (as an array of selected values)
-  const [selectedOptions, setSelectedOptions] = useState<FinanceOptionEnum[]>([]);
-  const { setValue, formState: { errors } } = useFormContext<FormDataTypes>();
+  const { setValue, getValues, formState: { errors } } = useFormContext<FormDataTypes>();
+  const [selectedOptions, setSelectedOptions] = useState<FinanceOptionEnum[]>(() => {
+    const initialOptions = getValues('property.finance_options');
+    return Array.isArray(initialOptions) ? initialOptions : [];
+  });
   // Handle change event for each checkbox
   const handleCheckboxChange = (value: FinanceOptionEnum) => {
     setSelectedOptions((prevSelected) => {

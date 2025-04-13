@@ -1,11 +1,11 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react'
-import LineSeparator from '../../common/LineSeparator'
+import LineSeparator from '../../../common/LineSeparator'
 import Input from './../common/Input'
 import MediaType from './MediaType'
 import SizeInput from './../common/SizeInput'
 import CustomRadio from './../common/CustomRadio'
-import PrimaryButton from '../../Buttons/PrimaryButton'
+import PrimaryButton from '@/components/Buttons/PrimaryButton'
 import Image from 'next/image'
 import { LuLoaderCircle } from 'react-icons/lu'
 import { MdDelete } from "react-icons/md";
@@ -19,6 +19,7 @@ const UploadFile = ({
     fileType,
     MAX_FILE_SIZE_MB = 1,
     MAX_FILE_COUNT = 10,
+    defaultFiles = []
 }: {
     heading: string;
     allowedFileExtensions: string;
@@ -26,14 +27,27 @@ const UploadFile = ({
     fileType: "image" | "video" | "others";
     MAX_FILE_SIZE_MB: number;
     MAX_FILE_COUNT: number;
+    defaultFiles?: {
+        name: string;
+        url: string
+    }[];
 }) => {
     const {
         setValue,
         formState: { errors }
     } = useFormContext<FormDataTypes>()
     const fileInputRef = useRef<HTMLInputElement | null>(null);
-    const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-    const [filePreviews, setfilePreviews] = useState<string[]>([]);
+    const [selectedFiles, setSelectedFiles] = useState<{
+        name: string;
+        url: (string | File)[];
+        size?: number | string
+    }[]>(defaultFiles.map(file => ({
+        name: file.name,
+        url: [file.url]
+    })));
+    const [filePreviews, setFilePreviews] = useState<string[]>(
+        defaultFiles.map(file => file.url)
+    );
     const [error, setError] = useState<string | null>(null);
     const [loadedFiles, setLoadedFiles] = useState<{ [key: string]: boolean }>(
         {}
@@ -50,7 +64,10 @@ const UploadFile = ({
         setError(null)
         const files = Array.from(e.target.files || []);
         let errorMessage = "";
-        const validFiles: File[] = [];
+        const newFiles: {
+            name: string;
+            url: (string | File)[];
+        }[] = [];
         const newPreviews: string[] = [];
 
         // Calculate how many files can still be added.
@@ -65,7 +82,7 @@ const UploadFile = ({
 
         // Build a set of keys for already selected files: file.name + "_" + file.size
         const existingFilesSet = new Set(
-            selectedFiles.map(file => `${file.name}_${file.size}`)
+            selectedFiles.map(file => `${file.name}_${file?.size}`)
         );
 
         // Process new files until we reach allowedCount.
@@ -88,7 +105,7 @@ const UploadFile = ({
                 continue;
             }
 
-            validFiles.push(file);
+            newFiles.push({ name: file.name, url: [file] })
             newPreviews.push(URL.createObjectURL(file));
             count++;
         }
@@ -97,8 +114,11 @@ const UploadFile = ({
         setError(errorMessage || null);
 
         // Update the state with new files and previews (limit to MAX_FILE_COUNT)
-        setSelectedFiles(prev => [...prev, ...validFiles].slice(0, MAX_FILE_COUNT));
-        setfilePreviews(prev => [...prev, ...newPreviews].slice(0, MAX_FILE_COUNT));
+        const updatedFiles = [...selectedFiles, ...newFiles].slice(0, MAX_FILE_COUNT);
+        const updatedPreviews = [...filePreviews, ...newPreviews].slice(0, MAX_FILE_COUNT);
+
+        setSelectedFiles(updatedFiles);
+        setFilePreviews(updatedPreviews);
 
         // Clear input field so the same file can be reselected if needed
         e.target.value = '';
@@ -107,16 +127,24 @@ const UploadFile = ({
 
 
     const handleDeleteFile = (index: number) => {
-        setError(null)
-        URL.revokeObjectURL(filePreviews[index]);
-        setSelectedFiles(prev => prev.filter((_, i) => i !== index));
-        setfilePreviews(prev => prev.filter((_, i) => i !== index));
+        setError(null);
+
+        const fileToDelete = selectedFiles[index];
+        if (typeof fileToDelete !== 'string') {
+            URL.revokeObjectURL(filePreviews[index]);
+        }
+
+        const updatedFiles = selectedFiles.filter((_, i) => i !== index);
+        const updatedPreviews = filePreviews.filter((_, i) => i !== index);
+
+        setSelectedFiles(updatedFiles);
+        setFilePreviews(updatedPreviews);
     };
 
+
     useEffect(() => {
-        // Cleanup blob URLs on unmount
         return () => {
-            filePreviews.forEach(url => URL.revokeObjectURL(url));
+            filePreviews.forEach((url) => typeof url === 'string' && URL.revokeObjectURL(url));
         };
     }, [filePreviews]);
 
@@ -136,8 +164,8 @@ const UploadFile = ({
             <div>
                 <div className='text-[20px] leading-[25px] text-black font-medium flex items-center gap-[4px]'>
                     {heading}
-                    {(errors?.details?.images?.message || errors?.details?.attachments?.message )&& (
-                        <span className='text-red-500 text-[14px] leading-[20px]'>({(errors?.details?.images?.message || errors?.details?.attachments?.message )})</span>
+                    {(errors?.details?.images?.message || errors?.details?.attachments?.message) && (
+                        <span className='text-red-500 text-[14px] leading-[20px]'>({(errors?.details?.images?.message || errors?.details?.attachments?.message)})</span>
                     )}
                 </div>
                 <LineSeparator />
@@ -145,38 +173,36 @@ const UploadFile = ({
             <div className='text-[16px] leading-[22px] max-w-[400px]'>
                 {description}
             </div>
-            {fileType == "image" && selectedFiles.length > 0 && (<div className='flex items-center gap-[10px] flex-wrap mt-2'>
-                {selectedFiles.map((_, index) => {
-                    const url = filePreviews[index];
-                    return (
-                        <div key={url} className="w-[100px] h-[100px] rounded-[3px] overflow-hidden shrink-0 relative z-0 bg-[#341dcb1c]">
-                            {!loadedFiles[url] && (
-                                <div
-                                    className={`relative z-[3] bg-[#341dcb1c] left-0 top-0 w-[100px] h-[100px] flex items-center justify-center `}
-                                >
-                                    <div>
-                                        <LuLoaderCircle className="animate-spin text-[35px] text-white" />
-                                    </div>
-                                </div>
-                            )}
-                            <Image
-                                src={url}
-                                onLoad={() => handleFileLoad(url)}
-                                alt={'Uploaded File - ' + index + 1}
-                                width={100}
-                                height={100}
-                                className='relative z-[1] object-cover w-[100px] h-[100px]'
-                            />
-                            <button
-                                className='absolute z-[2] top-1.5 right-1.5 p-[5px] bg-[#f8f9fa] rounded-full'
-                                type="button"
-                                onClick={() => handleDeleteFile(index)}
+            {fileType == "image" && selectedFiles?.length > 0 && (<div className='flex items-center gap-[10px] flex-wrap mt-2'>
+                {filePreviews.map((url, index) => (
+                    <div key={url} className="w-[100px] h-[100px] rounded-[3px] overflow-hidden shrink-0 relative z-0 bg-[#341dcb1c]">
+                        {!loadedFiles[url] && (
+                            <div
+                                className={`relative z-[3] bg-[#341dcb1c] left-0 top-0 w-[100px] h-[100px] flex items-center justify-center `}
                             >
-                                <MdDelete className='text-[12px] text-red-500' />
-                            </button>
-                        </div>
-                    )
-                })}
+                                <div>
+                                    <LuLoaderCircle className="animate-spin text-[35px] text-white" />
+                                </div>
+                            </div>
+                        )}
+                        <Image
+                            src={url}
+                            onLoad={() => handleFileLoad(url)}
+                            alt={'Uploaded File - ' + index + 1}
+                            width={100}
+                            height={100}
+                            className='relative z-[1] object-cover w-[100px] h-[100px]'
+                        />
+                        <button
+                            className='absolute z-[2] top-1.5 right-1.5 p-[5px] bg-[#f8f9fa] rounded-full'
+                            type="button"
+                            onClick={() => handleDeleteFile(index)}
+                        >
+                            <MdDelete className='text-[12px] text-red-500' />
+                        </button>
+                    </div>
+
+                ))}
             </div>)}
             {fileType == "others" && selectedFiles.length > 0 && (
                 <div className='flex flex-col gap-[10px] mt-2'>

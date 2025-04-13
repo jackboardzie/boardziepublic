@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import LineSeparator from '../common/LineSeparator'
+import LineSeparator from '../../common/LineSeparator'
 import Input from './common/Input'
 import { useFormContext } from 'react-hook-form';
 import { FormDataTypes } from './types';

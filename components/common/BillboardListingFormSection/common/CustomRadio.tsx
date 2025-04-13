@@ -17,7 +17,8 @@ interface YesNoRadioProps {
   note?: string;
   tooltipNote?: string;
   registerProps: ReturnType<UseFormRegister<FormDataTypes>>;
-  error: string
+  error: string;
+  defaultValue?:string;
 }
 
 const CustomRadio: React.FC<YesNoRadioProps> = ({
@@ -28,7 +29,8 @@ const CustomRadio: React.FC<YesNoRadioProps> = ({
   note,
   tooltipNote,
   registerProps,
-  error
+  error,
+  defaultValue
 }) => {
 
   return (
@@ -53,7 +55,7 @@ const CustomRadio: React.FC<YesNoRadioProps> = ({
           </span>
         )}
       </label>
-      <RadioGroup {...registerProps}>
+      <RadioGroup {...registerProps} defaultValue={defaultValue} >
         <div className="flex gap-[20px]">
           <div className="flex items-center space-x-2">
             <RadioGroupItem value="yes" id={keyName + "yes"} />

@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import LineSeparator from '../common/LineSeparator'
+import LineSeparator from '../../common/LineSeparator'
 import Input from './common/Input'
 import PriceInput from './common/PriceInput'
 import CustomRadio from './common/CustomRadio'
@@ -26,7 +26,7 @@ let options: {
 const Overview = ({ sale_type }: {
     sale_type: 'rent' | 'sale'
 }) => {
-    const { register, formState: { errors } } = useFormContext<FormDataTypes>();
+    const { register,getValues, formState: { errors } } = useFormContext<FormDataTypes>();
     return (
         <div className=''>
             <div>
@@ -57,6 +57,7 @@ const Overview = ({ sale_type }: {
                     />
                     <CustomRadio
                         registerProps={register("property.distressed")}
+                        defaultValue={getValues("property.distressed")}
                         error={errors?.property?.distressed?.message}
                         label='Distressed' keyName='distressed' tooltipNote={`This property is in default, REO or is in a foreclosure`} />
                 </>}

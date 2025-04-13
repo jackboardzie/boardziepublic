@@ -5,6 +5,7 @@
 //   i18n,
 // };
 const dotenv = require("dotenv");
+const path = require('path');
 dotenv.config();
 const nextConfig = {
   reactStrictMode: false,
@@ -28,6 +29,10 @@ const nextConfig = {
         fullySpecified: false,
       },
     });
+    config.resolve.alias["react-hook-form"] = path.resolve(
+      __dirname,
+      "node_modules/react-hook-form"
+    );
     return config;
   },
 };

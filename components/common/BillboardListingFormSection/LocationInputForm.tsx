@@ -17,7 +17,7 @@ interface LocationInputFormProps {
     className?: string;
     onLocationSelected?: (location: LocationTypes) => void;
     initialLocation?: LocationTypes;
-    error: string
+    error?: string
 }
 
 const defaultCenter = { lat: 39.8283, lng: -98.5795 }; // roughly center of the US

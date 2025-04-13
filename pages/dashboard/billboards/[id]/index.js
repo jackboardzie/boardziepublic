@@ -8,6 +8,7 @@ import { useRouter } from 'next/router'
 import useBillboards from "@/hooks/useBillboards";
 import { useEffect, useState } from "react";
 import { FaLocationDot } from "react-icons/fa6";
+import dynamic from "next/dynamic";
 
 const Index = () => {
     const router = useRouter()
@@ -18,7 +19,7 @@ const Index = () => {
         try {
             let billboard = await getBillboardById(router?.query?.id);
             billboard = billboard.data;
-            console.log("The Billboard is ", billboard);
+            // console.log("The Billboard is ", billboard);
             if (billboard) {
                 setData(billboard);
             }
@@ -63,7 +64,7 @@ const Index = () => {
     );
 };
 
-export default Index;
+export default dynamic(() => Promise.resolve(Index), { ssr: false });
 
 
 const defBillingStats={

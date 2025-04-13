@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import LineSeparator from '../common/LineSeparator'
+import LineSeparator from '../../common/LineSeparator'
 import Input from './common/Input'
 import MediaType from './common/MediaType'
 import SizeInput from './common/SizeInput'
@@ -98,7 +98,7 @@ let options: {
     ]
 
 const BillboardInfo = () => {
-    const { register, formState: { errors } } = useFormContext<FormDataTypes>();
+    const { register, getValues, formState: { errors } } = useFormContext<FormDataTypes>();
     return (
         <div className='flex flex-col gap-[50px] mb-[50px]'>
             <div className=''>
@@ -128,8 +128,11 @@ const BillboardInfo = () => {
                             inputType='number' keyName='daily_circulation' label='Daily Effective Circulation' tooltipNote='Average number of people who can see the message in a day.' />
                         <CustomRadio
                             registerProps={register("details.illuminated")}
+                            defaultValue={getValues("details.illuminated")}
                             error={errors?.details?.illuminated?.message}
-                            label='Illuminated' keyName='illuminated' />
+                            label='Illuminated' 
+                            keyName='illuminated' 
+                            />
                     </div>
                 </div>
             </div>

@@ -1,24 +1,20 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/router';
-
-import ContactInfo from './ContactInfo'
 import Seo from "../../components/common/Seo";
 import Header from './Layout/Header';
 import Footer from './Layout/Footer';
 import LineSeparator from '../common/LineSeparator';
 import { useAuth } from '../context/AuthContext';
-import ListingLocation from './ListingLocation';
-import Overview from './Overview';
-import BillboardInfo from './BillboardInfo';
 import { useForm, FormProvider } from "react-hook-form";
-import { FormDataTypes } from './types';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { validationSchema } from './ValidationSchema/ValidationSchema';
 import ApiService from '@/lib/Service';
 import { toast } from "react-hot-toast";
 import axios from 'axios';
 import { useHooks } from '../context/HookContext';
+import { FormDataTypes } from '@/components/common/BillboardListingFormSection/types';
+import { validationSchema } from '@/components/common/BillboardListingFormSection/ValidationSchema/ValidationSchema';
+import BillboardListingFormSection from '@/components/common/BillboardListingFormSection/BillboardListingFormSection';
 
 const PropertiesFunnel = () => {
     const { user } = useAuth();
@@ -52,51 +48,54 @@ const PropertiesFunnel = () => {
     // Check if saleType is a valid 'rent' or 'sale'
     const isValidSaleType = saleType === 'rent' || saleType === 'sale';
 
-    const methods = useForm<FormDataTypes>({
+    const methodsA = useForm<FormDataTypes>({
         resolver: yupResolver(validationSchema) as any,
         defaultValues: {
             listingType: saleType,
         },
     });
-    const onSubmit = methods.handleSubmit(async (data) => {
+    const onSubmit = methodsA.handleSubmit(async (data) => {
         try {
             setIsLoading(true)
             const formData = await convertIntoFormData(data)
             let url = '/api/billboards/listing-billboard'
+            console.log(formData)
             let res = await ApiService.post(url,
                 formData,
                 { 'Content-Type': 'multipart/form-data' }
             );
             if (res.success == false) {
                 setIsLoading(false)
-                toast.error("❌" + res?.message)
-            } else {
-                console.log("Data: ", res?.data)
-                let name = user?.name
-                let email = user?.email
-                let userId = user?._id
-                let customerId = user?.stripeCustomerId
-                let type = "quarterly"
-                let assetId = res?.data?._id
-                // alert(assetId)
-                const response = await axios.post(`/api/stripe/checkout`, {
-                    priceId, userId, planId, type, email, customerId, name, assetId
-                });
-                // console.log("Response: ", response)
-                const { url } = await response.data;
-                if (url) {
-                    setIsLoading(false)
-                    window.location.href = url;
+                return toast.error("❌" + res?.message)
+            } 
+            setIsLoading(false)
+            // else {
+            //     console.log("Data: ", res?.data)
+            //     let name = user?.name
+            //     let email = user?.email
+            //     let userId = user?._id
+            //     let customerId = user?.stripeCustomerId
+            //     let type = "quarterly"
+            //     let assetId = res?.data?._id
+            //     // alert(assetId)
+            //     const response = await axios.post(`/api/stripe/checkout`, {
+            //         priceId, userId, planId, type, email, customerId, name, assetId
+            //     });
+            //     // console.log("Response: ", response)
+            //     const { url } = await response.data;
+            //     if (url) {
+            //         setIsLoading(false)
+            //         window.location.href = url;
 
-                    // Reset the form fields to default values after success
-                    methods.reset({
-                        listingType: saleType, // Reset to your default values if needed
-                    });
-                } else {
-                    setIsLoading(false)
-                    alert('Error creating checkout session');
-                }
-            }
+            //         // Reset the form fields to default values after success
+            //         methodsA.reset({
+            //             listingType: saleType, // Reset to your default values if needed
+            //         });
+            //     } else {
+            //         setIsLoading(false)
+            //         alert('Error creating checkout session');
+            //     }
+            // }
 
         } catch (error) {
             setIsLoading(false)
@@ -120,16 +119,25 @@ const PropertiesFunnel = () => {
         };
         const formData = new FormData();
         formData.append("listingType", updatedData?.listingType)
-        // Ensure you are appending actual files, not empty objects:
-        if (updatedData?.details?.images) {
-            updatedData?.details?.images?.forEach((file) => {
-                formData.append("images", file);  // Append actual files
+        // Extract and append image Files only
+        if (Array.isArray(updatedData.details.images)) {
+            updatedData.details.images.forEach((imgObj) => {
+                imgObj.url.forEach((file) => {
+                    if (file instanceof File) {
+                        formData.append("images", file);
+                    }
+                });
             });
         }
 
-        if (data.details.attachments) {
-            data.details.attachments.forEach((file) => {
-                formData.append("attachments", file);  // Append actual files
+        // Extract and append attachment Files only
+        if (Array.isArray(updatedData.details.attachments)) {
+            updatedData.details.attachments.forEach((attachmentObj) => {
+                attachmentObj.url.forEach((file) => {
+                    if (file instanceof File) {
+                        formData.append("attachments", file);
+                    }
+                });
             });
         }
 
@@ -156,7 +164,7 @@ const PropertiesFunnel = () => {
     return (
         <>
             <Seo pageTitle="List Your Billboard For Rent" />
-            <FormProvider {...methods}>
+            <FormProvider {...methodsA}>
                 <form onSubmit={onSubmit}>
                     <Header />
                     <section className='w-[90vw] max-w-[1500px] mx-auto my-[20px] mb-[130px]'>
@@ -167,12 +175,7 @@ const PropertiesFunnel = () => {
                                     <div className='text-[16px] leading-[22px] text-gray-600'>* Everything but the <span className='text-red-500 font-medium'>Required Fields *</span> can be completed later.</div>
                                 </div>
                                 <LineSeparator />
-                                <div className='flex flex-col gap-[40px]'>
-                                    {!user && <ContactInfo />}
-                                    <ListingLocation />
-                                    <Overview sale_type={saleType} />
-                                    <BillboardInfo />
-                                </div>
+                                <BillboardListingFormSection saleType={saleType} />
                             </>)
                         }
                     </section>

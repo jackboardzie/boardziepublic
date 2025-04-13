@@ -23,8 +23,11 @@ const MediaType: React.FC<MediaTypeProps> = ({
     keyName
 }) => {
     // State to track selected options (as an array of selected values)
-    const [selectedOptions, setSelectedOptions] = useState<MediaTypeEnum[]>([]);
-    const { setValue, watch, formState: { errors } } = useFormContext<FormDataTypes>();
+    const { setValue, getValues, formState: { errors } } = useFormContext<FormDataTypes>();
+    const [selectedOptions, setSelectedOptions] = useState<MediaTypeEnum[]>(() => {
+        const initialOptions = getValues('details.media_type');
+        return Array.isArray(initialOptions) ? initialOptions : [];
+      });
 
     // Handle change event for each switch
     const handleSwitchChange = (value: MediaTypeEnum, checked: boolean) => {
