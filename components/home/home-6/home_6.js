@@ -30,7 +30,8 @@ const Home_6 = ({ result }) => {
           <div className="row y-gap-20 justify-between items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">{t('Popular_Destinations')}</h2>
+                {/* <h2 className="sectionTitle__title">{t('Popular_Destinations')}</h2> */}
+                <h2 className="sectionTitle__title">Billboard in my City</h2>
               </div>
             </div>
           </div>
@@ -39,7 +40,7 @@ const Home_6 = ({ result }) => {
           </div>
         </div>
       </section>
-      <section className="layout-pt-md layout-pb-md bg-light-2">
+      {/* <section className="layout-pt-md layout-pb-md bg-light-2">
         <div className="container">
           <div className="row y-gap-30">
             <BlockGuide />
@@ -57,8 +58,8 @@ const Home_6 = ({ result }) => {
             <Surroundings result={result} />
           </div>
         </div>
-      </section>
-      <section className="section-bg layout-pt-md layout-pb-lg">
+      </section> */}
+      {/* <section className="section-bg layout-pt-md layout-pb-lg">
         <div className="section-bg__item -mx-20 bg-light-2" />
         <div className="container">
           <div className="row justify-center text-center">
@@ -102,8 +103,8 @@ const Home_6 = ({ result }) => {
             </div>
           </div>
         </div>
-      </section>
-      <section className="layout-pt-md layout-pb-lg">
+      </section> */}
+      <section className="layout-pt-md layout-pb-lg bg-light-2">
         <div className="container">
           <div className="row">
             <div className="col-auto">

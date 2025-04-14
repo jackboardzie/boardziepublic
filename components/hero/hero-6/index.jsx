@@ -23,8 +23,8 @@ const Index = ({ show_form }) => {
         <div className="row justify-center">
           <div className="col-xl-9">
             <img
-              src="/img/general/logo.png"
-              className="h-12 md:h-40 mx-auto"
+              src="/img/general/new-logo.png"
+              className="h-10 md:h-24 mx-auto"
               alt="Boardzie Logo"
             />
 

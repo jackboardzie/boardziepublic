@@ -55,8 +55,16 @@ export interface BillboardExtendTypes {
   dailyCirculation?: number;
   listingType: Array<"Rent" | "Sell">;
   illuminated: boolean;
-  images: string[]; // Array of image URLs
-  attachments: string[]; // Array of file URLs (e.g., sales sheets, floor plans)
+  images: {
+    url: string;
+    name: string;
+    _id: string;
+  }; // Array of image URLs
+  attachments: {
+    url: string;
+    name: string;
+    _id: string;
+  }; // Array of file URLs (e.g., sales sheets, floor plans)
   owner: {
     _id: string;
     name: string;

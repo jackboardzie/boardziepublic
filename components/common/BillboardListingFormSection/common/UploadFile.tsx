@@ -12,6 +12,13 @@ import { MdDelete } from "react-icons/md";
 import { useFormContext, UseFormRegister } from 'react-hook-form'
 import { FormDataTypes } from '../types'
 
+const getCurrentKey = (fileType: "image" | "video" | "others"): "details.images" | "details.attachments" => {
+    let key: "details.images" | "details.attachments";
+    if (fileType === "image") return key = "details.images";
+    else if (fileType === "others") return key = "details.attachments";
+    else return "details.images";
+}
+
 const UploadFile = ({
     heading,
     description,
@@ -19,7 +26,6 @@ const UploadFile = ({
     fileType,
     MAX_FILE_SIZE_MB = 1,
     MAX_FILE_COUNT = 10,
-    defaultFiles = []
 }: {
     heading: string;
     allowedFileExtensions: string;
@@ -27,27 +33,32 @@ const UploadFile = ({
     fileType: "image" | "video" | "others";
     MAX_FILE_SIZE_MB: number;
     MAX_FILE_COUNT: number;
-    defaultFiles?: {
-        name: string;
-        url: string
-    }[];
 }) => {
     const {
         setValue,
+        getValues,
         formState: { errors }
     } = useFormContext<FormDataTypes>()
+
+    const formValue = getValues(getCurrentKey(fileType));
+    const defaultFiles: { url: string | File; name: string }[] = Array.isArray(formValue) ? formValue : [];
+
+
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const [selectedFiles, setSelectedFiles] = useState<{
         name: string;
-        url: (string | File)[];
-        size?: number | string
+        url: string | File;
+        size?: number | string;
     }[]>(defaultFiles.map(file => ({
         name: file.name,
-        url: [file.url]
+        url: file.url
     })));
+
+    // State for file preview URLs (only strings)
     const [filePreviews, setFilePreviews] = useState<string[]>(
-        defaultFiles.map(file => file.url)
+        defaultFiles.flatMap(file => typeof file.url === 'string' ? [file.url] : [])
     );
+
     const [error, setError] = useState<string | null>(null);
     const [loadedFiles, setLoadedFiles] = useState<{ [key: string]: boolean }>(
         {}
@@ -66,7 +77,7 @@ const UploadFile = ({
         let errorMessage = "";
         const newFiles: {
             name: string;
-            url: (string | File)[];
+            url: string | File;
         }[] = [];
         const newPreviews: string[] = [];
 
@@ -105,7 +116,7 @@ const UploadFile = ({
                 continue;
             }
 
-            newFiles.push({ name: file.name, url: [file] })
+            newFiles.push({ name: file.name, url: file })
             newPreviews.push(URL.createObjectURL(file));
             count++;
         }
@@ -150,10 +161,9 @@ const UploadFile = ({
 
     useEffect(() => {
         if (!selectedFiles) return;
-        let key: "details.images" | "details.attachments";
-        if (fileType === "image") key = "details.images";
-        else if (fileType === "others") key = "details.attachments";
-        else return;
+
+        const key = getCurrentKey(fileType)
+        console.log("Key: ", key)
         setValue(key, selectedFiles)
 
     }, [selectedFiles, fileType])
@@ -175,7 +185,7 @@ const UploadFile = ({
             </div>
             {fileType == "image" && selectedFiles?.length > 0 && (<div className='flex items-center gap-[10px] flex-wrap mt-2'>
                 {filePreviews.map((url, index) => (
-                    <div key={url} className="w-[100px] h-[100px] rounded-[3px] overflow-hidden shrink-0 relative z-0 bg-[#341dcb1c]">
+                    <div key={index} className="w-[100px] h-[100px] rounded-[3px] overflow-hidden shrink-0 relative z-0 bg-[#341dcb1c]">
                         {!loadedFiles[url] && (
                             <div
                                 className={`relative z-[3] bg-[#341dcb1c] left-0 top-0 w-[100px] h-[100px] flex items-center justify-center `}

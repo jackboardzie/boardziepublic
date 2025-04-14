@@ -1,3 +1,4 @@
+'use client'
 import { BillboardExtendTypes } from '@/types/Billboard'
 import React from 'react'
 import LineSeparator from '../common/LineSeparator'
@@ -7,17 +8,34 @@ import { FaTrash, FaFacebookF } from "react-icons/fa";
 import { FiEdit3 } from "react-icons/fi";
 import Link from 'next/link'
 import CustomTooltip from '../ui/Tooltip/CustomTooltip'
+import { cn } from '@/lib/utils'
+import PrimaryButton from '../Buttons/PrimaryButton'
+import Subscription from './Subscription'
+import useBillboards from '@/hooks/useBillboards'
+import toast from 'react-hot-toast'
+import { useRouter } from 'next/router'
 const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
+
+    const router = useRouter()
+    const { deleteBillboard } = useBillboards()
+    const handleDelete = async () => {
+        const res = await deleteBillboard(data?._id)
+        if (res) {
+            toast.success(res)
+            router.push('/dashboard/my-listings')
+        }
+    }
+
     return (
-        <div className='flex gap-[20px] w-full h-full bg-white p-[30px]'>
+        <div className='flex gap-[50px] w-full h-full bg-white p-[30px] max-1400:flex-col-reverse'>
             <div className='w-full flex flex-col gap-[50px]'>
                 <div>
                     <div>
                         <div className='text-[20px] leading-[25px] text-black font-medium'>Billboard Details</div>
                         <LineSeparator />
                     </div>
-                    <div className='grid grid-cols-2 gap-[15px]'>
-                        {data?.mediaType && <InfoBox title={'Media Type'} value={data?.mediaType} />}
+                    <div className='grid grid-cols-2 gap-[15px] max-md:grid-cols-1'>
+                        {data?.mediaType && <MediaTypeInfoBox title={'Media Type'} value={data?.mediaType} className='col-span-2 max-md:col-span-1' />}
                         <InfoBox title={'Posted On'} value={formatDate(data?.createdAt)} />
                         {data?.visibilityDirection && <InfoBox title={'Visibility'} value={data?.visibilityDirection} />}
                         <InfoBox title={'Updated On'} value={formatDate(data?.updatedAt)} />
@@ -43,7 +61,7 @@ const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
                     </div>
                 </div>
             </div>
-            <div className='w-[300px] shrink-0'>
+            <div className='w-[300px] shrink-0 max-1400:w-full'>
                 <div className='flex items-center justify-end gap-[15px] h-max'>
                     <CustomButton icon={<FaFacebookF />} buttonType='link' tooltipNote='Share to Facebook' linkPath={`https://www.facebook.com/sharer/sharer.php?u=${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${data?._id}`} />
                     <CustomButton icon={<FiEdit3 />}
@@ -51,8 +69,15 @@ const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
                         tooltipNote='Edit Listing Data'
                         linkPath={`/dashboard/billboards/${data?._id}/edit?sale_type=${data?.listingType[0] == "Rent" ? "rent" : "sale"}`}
                     />
-                    <CustomButton icon={<FaTrash />} buttonType='button' tooltipNote='Delete Listing' />
+                    <CustomButton
+                        icon={<FaTrash />}
+                        buttonType='button'
+                        tooltipNote='Delete Listing'
+                        onClick={handleDelete}
+                    />
                 </div>
+                <Subscription data={data} />
+
             </div>
         </div>
     )
@@ -60,11 +85,21 @@ const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
 
 export default Billboard
 
-const InfoBox = ({ title, value }: { title: string, value: any }) => {
+const InfoBox = ({ title, value, className }: { title: string, value: any, className?: string }) => {
     return (
-        <div className='flex items-center gap-[5px] text-[16px] leading-[22px] text-gray-900 '>
+        <div className={cn(`flex items-center gap-[5px] text-[16px] leading-[22px] text-gray-900 `, className)}>
             <div className='font-medium'>{title}:</div>
-            <div>{value}</div>
+            <div className=''>{value} </div>
+        </div>
+    )
+}
+const MediaTypeInfoBox = ({ title, value, className }: { title: string, value: any, className?: string }) => {
+    return (
+        <div className={cn(`flex gap-[5px] text-[16px] leading-[22px] text-gray-900 `, className)}>
+            <div className='font-medium'>{title}:</div>
+            <div className='flex flex-wrap gap-[4px]'>
+                {value?.map((v: string, i: number) => (<div key={`media-${i}`} className=''>{v}{i !== (value?.length - 1) ? ',' : ''} </div>))}
+            </div>
         </div>
     )
 }

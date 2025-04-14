@@ -8,9 +8,12 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { FormDataTypes } from '@/components/common/BillboardListingFormSection/types';
 import { validationSchema } from '@/components/common/BillboardListingFormSection/ValidationSchema/ValidationSchema';
 import BillboardListingFormSection from '@/components/common/BillboardListingFormSection/BillboardListingFormSection';
+import PrimaryButton from '../Buttons/PrimaryButton';
+import { LuLoaderCircle } from 'react-icons/lu';
 
 const EditBillboardInfo = ({ data }: { data: any }) => {
-    console.log(data)
+    console.log(data?._id)
+    let billboardId = data?._id
     const router = useRouter();
     const { sale_type } = router.query;
     const [isLoading, setIsLoading] = useState(false)
@@ -71,17 +74,17 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
         },
         listingType: saleType || "rent",
     };
-
+    // console.log("defaultFormValues: ", defaultFormValues)
     const methodsB = useForm<FormDataTypes>({
-        resolver: yupResolver(validationSchema) as any,
+        // resolver: yupResolver(validationSchema) as any,
         defaultValues: defaultFormValues,
-        mode: "onChange",
+        mode: "onTouched",
     });
     const onSubmit = methodsB.handleSubmit(async (data) => {
         try {
             setIsLoading(true)
             const formData = await convertIntoFormData(data)
-            let url = '/api/billboards/listing-billboard'
+            let url = `/api/billboards/update-billboard/${billboardId}`
             let res = await ApiService.post(url,
                 formData,
                 { 'Content-Type': 'multipart/form-data' }
@@ -90,6 +93,11 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
                 toast.error("❌" + res?.message)
             } else {
                 toast.success("Data updated successfully")
+                // Reset the form fields to default values after success
+                methodsB.reset({
+                    listingType: saleType, // Reset to your default values if needed
+                });
+                router.push(`/dashboard/billboards/${billboardId}`)
             }
             setIsLoading(false)
 
@@ -116,24 +124,15 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
         const formData = new FormData();
         formData.append("listingType", updatedData?.listingType)
         // Extract and append image Files only
-        if (Array.isArray(updatedData.details.images)) {
-            updatedData.details.images.forEach((imgObj) => {
-                imgObj.url.forEach((file) => {
-                    if (file instanceof File) {
-                        formData.append("images", file);
-                    }
-                });
+        if (updatedData?.details?.images) {
+            updatedData?.details?.images?.forEach((file) => {
+                formData.append("images", file?.url);  // Append actual files
             });
         }
 
-        // Extract and append attachment Files only
-        if (Array.isArray(updatedData.details.attachments)) {
-            updatedData.details.attachments.forEach((attachmentObj) => {
-                attachmentObj.url.forEach((file) => {
-                    if (file instanceof File) {
-                        formData.append("attachments", file);
-                    }
-                });
+        if (data.details.attachments) {
+            data.details.attachments.forEach((file) => {
+                formData.append("attachments", file?.url);  // Append actual files
             });
         }
 
@@ -141,7 +140,7 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
         formData.append("details", JSON.stringify(updatedData?.details));
         formData.append("property", JSON.stringify(updatedData?.property));
         formData.append("listing_location", JSON.stringify(updatedData?.listing_location));
-
+        console.log(formData)
         // Optional: Append the contact_info if needed
         if (updatedData?.contact_info) {
             formData.append("contact_info", JSON.stringify(updatedData?.contact_info));
@@ -155,7 +154,7 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
                 {isValidSaleType && (
                     <>
                         <BillboardListingFormSection saleType={saleType} />
-                        <button type='submit'>Submit</button>
+                        <PrimaryButton title={isLoading ? <LuLoaderCircle className='text-[14px] animate-spin' /> : "Update"} type='submit' conditions={isLoading} />
                     </>
                 )}
             </form>

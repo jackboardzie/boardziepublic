@@ -76,7 +76,7 @@ const MyListings = () => {
                         {data?.length > 0 && data?.map((item) => (
                             <Link href={`/dashboard/billboards/${item?._id}`} key={item?._id} className='bg-[#f5f5f5] rounded-[8px] overflow-hidden w-full h-full flex flex-col gap-[10px] shadow-md'>
                                 <div className='h-[20vw] w-full relative max-lg:h-[30vw] max-md:h-[40vw] max-mobile:min-h-[200px] max-mobile:h-[50vw]'>
-                                    {item?.images[0] ? <Image src={item?.images[0]} alt={item?.title} width={300} height={300}
+                                    {item?.images[0] ? <Image src={item?.images[0]?.url} alt={item?.title} width={300} height={300}
                                         className='w-full h-full object-cover'
                                     /> : (
                                         <div className='w-full h-full flex items-center justify-center bg-[#0518f80d] text-[18px] leading-[26px] font-semibold'>
@@ -97,11 +97,16 @@ const MyListings = () => {
                                                 <div className='text-[16px] leading-[22px] border border-gray-900/25 w-max px-[7px] py-[3px] rounded-[4px] bg-white'>Billboard for {item?.listingType[0] == "Sell" ? "Sale" : "Rent"}
                                                 </div>
                                             } />
-                                        <CustomTooltip
-                                            tooltipNote={"Media Type"}
-                                            triggerComponent={
-                                                <div className='text-[16px] leading-[22px] border border-gray-900/25 w-max px-[7px] py-[3px] rounded-[4px] bg-white'>{item?.mediaType}</div>
-                                            } />
+                                        <div className='flex flex-wrap gap-[8px]'>
+                                            {item?.mediaType?.map((media, i) => (
+                                                <CustomTooltip
+                                                    tooltipNote={"Media Type"}
+                                                    key={`${media}-${i}`}
+                                                    triggerComponent={
+                                                        <div className='text-[16px] leading-[22px] border border-gray-900/25 w-max px-[7px] py-[3px] rounded-[4px] bg-white'>{media}</div>
+                                                    } />
+                                            ))}
+                                        </div>
 
                                     </div>
                                 </div>

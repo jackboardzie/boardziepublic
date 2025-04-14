@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import {
     GoogleMap,
+    Libraries,
     Marker,
     useJsApiLoader,
 } from '@react-google-maps/api';
@@ -22,10 +23,14 @@ const containerStyle = {
     height: '350px',
 };
 
+// Move libraries array outside component to avoid LoadScript warning
+const GOOGLE_MAPS_LIBRARIES: Libraries = ['places'];
+
 export default function StaticMap({ location }: StaticPointProps) {
     const isMax768 = useMediaQuery({ maxWidth: 768 })
     const { isLoaded } = useJsApiLoader({
         googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || '',
+        libraries: GOOGLE_MAPS_LIBRARIES,
     });
 
     const [markerPosition, setMarkerPosition] = useState({

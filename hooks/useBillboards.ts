@@ -103,6 +103,14 @@ const useBillboards = () => {
     //   console.error("Error fetching billboard by ID:", error);
     }
   };
+  const deleteBillboard = async (id: string) => {
+    try {
+      const response = await ApiService.delete(`/api/billboards/${id}`);
+      return response.message;
+    } catch (error) {
+    //   console.error("Error fetching billboard by ID:", error);
+    }
+  };
 
   const getlikedBillboards = async (id: string) => {
     try {
@@ -126,6 +134,7 @@ const useBillboards = () => {
     getBillboardById,
     getlikedBillboards,
     likeBillboard,
+    deleteBillboard
   };
 };
 

@@ -62,7 +62,7 @@ export default function LocationSelector({ className }) {
     <input
       ref={searchInputRef}
       type="text"
-      placeholder="Search Billboard locations..."
+      placeholder="Find Billboard near me..."
       className={`!border-2 !border-gray-400 text-sm !w-full bg-white rounded-lg max-w-[900px] ${className}`}
       style={{
         width: "300px",

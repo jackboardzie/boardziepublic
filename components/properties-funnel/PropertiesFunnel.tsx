@@ -59,7 +59,7 @@ const PropertiesFunnel = () => {
             setIsLoading(true)
             const formData = await convertIntoFormData(data)
             let url = '/api/billboards/listing-billboard'
-            console.log(formData)
+            // console.log(formData)
             let res = await ApiService.post(url,
                 formData,
                 { 'Content-Type': 'multipart/form-data' }
@@ -67,35 +67,34 @@ const PropertiesFunnel = () => {
             if (res.success == false) {
                 setIsLoading(false)
                 return toast.error("❌" + res?.message)
-            } 
-            setIsLoading(false)
-            // else {
-            //     console.log("Data: ", res?.data)
-            //     let name = user?.name
-            //     let email = user?.email
-            //     let userId = user?._id
-            //     let customerId = user?.stripeCustomerId
-            //     let type = "quarterly"
-            //     let assetId = res?.data?._id
-            //     // alert(assetId)
-            //     const response = await axios.post(`/api/stripe/checkout`, {
-            //         priceId, userId, planId, type, email, customerId, name, assetId
-            //     });
-            //     // console.log("Response: ", response)
-            //     const { url } = await response.data;
-            //     if (url) {
-            //         setIsLoading(false)
-            //         window.location.href = url;
+            }
+            else {
+                // console.log("Data: ", res?.data)
+                let name = user?.name
+                let email = user?.email
+                let userId = user?._id
+                let customerId = user?.stripeCustomerId
+                let type = "quarterly"
+                let assetId = res?.data?._id
+                // alert(assetId)
+                const response = await axios.post(`/api/stripe/checkout`, {
+                    priceId, userId, planId, type, email, customerId, name, assetId
+                });
+                // console.log("Response: ", response)
+                const { url } = await response.data;
+                if (url) {
+                    setIsLoading(false)
+                    window.location.href = url;
 
-            //         // Reset the form fields to default values after success
-            //         methodsA.reset({
-            //             listingType: saleType, // Reset to your default values if needed
-            //         });
-            //     } else {
-            //         setIsLoading(false)
-            //         alert('Error creating checkout session');
-            //     }
-            // }
+                    // Reset the form fields to default values after success
+                    methodsA.reset({
+                        listingType: saleType, // Reset to your default values if needed
+                    });
+                } else {
+                    setIsLoading(false)
+                    alert('Error creating checkout session');
+                }
+            }
 
         } catch (error) {
             setIsLoading(false)
@@ -119,25 +118,16 @@ const PropertiesFunnel = () => {
         };
         const formData = new FormData();
         formData.append("listingType", updatedData?.listingType)
-        // Extract and append image Files only
-        if (Array.isArray(updatedData.details.images)) {
-            updatedData.details.images.forEach((imgObj) => {
-                imgObj.url.forEach((file) => {
-                    if (file instanceof File) {
-                        formData.append("images", file);
-                    }
-                });
+        
+        if (updatedData?.details?.images) {
+            updatedData?.details?.images?.forEach((file) => {
+                formData.append("images", file?.url);  // Append actual files
             });
         }
 
-        // Extract and append attachment Files only
-        if (Array.isArray(updatedData.details.attachments)) {
-            updatedData.details.attachments.forEach((attachmentObj) => {
-                attachmentObj.url.forEach((file) => {
-                    if (file instanceof File) {
-                        formData.append("attachments", file);
-                    }
-                });
+        if (data.details.attachments) {
+            data.details.attachments.forEach((file) => {
+                formData.append("attachments", file?.url);  // Append actual files
             });
         }
 

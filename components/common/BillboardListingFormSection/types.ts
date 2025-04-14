@@ -1,5 +1,6 @@
 
 export interface FormDataTypes {
+    _id: any;
     contact_info?: {
         user_first_name: string;
         user_last_name: string;
@@ -27,11 +28,11 @@ export interface FormDataTypes {
         };
         daily_circulation?: number;
         images?: {
-            url: (string | File)[],
+            url: string | File
             name: string
         }[];
         attachments?: {
-            url: (string | File)[],
+            url: string | File,
             name: string
         }[];
         illuminated: string
