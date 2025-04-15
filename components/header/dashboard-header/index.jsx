@@ -47,8 +47,8 @@ const HeaderDashBoard = () => {
         <div className="header__container px-30 sm:px-20">
           <div className="-left-side">
             <Link href="/" className="header-logo">
-            <div className=" font-bold text-xl text-blue-800" style={{fontWeight:'800',fontSize:'30px'}}>Boardzie</div>
-              {/* <img src="/img/general/logo-dark.svg" alt="logo icon" /> */}
+            {/* <div className=" font-bold text-xl text-blue-800" style={{fontWeight:'800',fontSize:'30px'}}>Boardzie</div> */}
+              <img src="/img/general/new-logo.png" alt="logo icon" />
             </Link>
           </div>
 

@@ -118,6 +118,10 @@ const PropertiesFunnel = () => {
                 // finance_options: data?.property?.finance_options
             },
         };
+        // ✅ Remove finance_options if listingType is 'rent'
+        if (saleType === 'rent') {
+            delete updatedData.property.finance_options;
+        }
         const formData = new FormData();
         formData.append("listingType", updatedData?.listingType)
 

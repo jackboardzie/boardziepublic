@@ -79,9 +79,9 @@ const MyListings = () => {
                                     {item?.images[0] ? <Image src={item?.images[0]?.url} alt={item?.title} width={300} height={300}
                                         className='w-full h-full object-cover'
                                     /> : (
-                                        <div className='w-full h-full flex items-center justify-center bg-[#0518f80d] text-[18px] leading-[26px] font-semibold'>
-                                            Image is not Available!
-                                        </div>
+                                        <img src={`https://maps.googleapis.com/maps/api/streetview?size=300x300&location=${item?.location?.coordinates?.[1]},${item?.location?.coordinates?.[0]}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`} alt={item?.title} width={300} height={300}
+                                            className='w-full h-full object-cover'
+                                        />
                                     )}
                                 </div>
                                 <div className='p-[10px] flex flex-col gap-[10px] mb-2'>

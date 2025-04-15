@@ -2,11 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { isActiveLink } from "../../../utils/linkActiveChecker";
-import {useLogout} from "../../../hooks/useLogout"
+import { useLogout } from "../../../hooks/useLogout"
 import { useAuth } from "../../../components/context/AuthContext";
 const Sidebar = () => {
   const router = useRouter();
-  const {setAuthUser} = useAuth();
+  const { setAuthUser, user } = useAuth();
+
+  let myListingSection = user?.userType == "signOwner" ? {
+    id: 2,
+    icon: "/img/dashboard/sidebar/booking.svg",
+    name: "My Listings",
+    routePath: "/dashboard/my-listings",
+
+  } : undefined
 
   const sidebarContent = [
     {
@@ -15,12 +23,13 @@ const Sidebar = () => {
       name: "Home",
       routePath: "/",
     },
-    // {
-    //   id: 2,
-    //   icon: "/img/dashboard/sidebar/booking.svg",
-    //   name: " SEO Dashboard",
-    //   routePath: "/dashboard/seo-dashboard",
-    // },
+    { ...myListingSection },
+    {
+      id: 3,
+      icon: "/img/dashboard/sidebar/booking.svg",
+      name: "Liked Billboards",
+      routePath: "/dashboard/db-wishlist",
+    },
     {
       id: 4,
       icon: "/img/dashboard/sidebar/gear.svg",
@@ -28,16 +37,10 @@ const Sidebar = () => {
       routePath: "/dashboard/profile",
     },
     {
-      id: 3,
-      icon: "/img/dashboard/sidebar/booking.svg",
-      name: "Billboards",
-      routePath: "/dashboard/db-wishlist",
-    },
-    {
       id: 5,
       icon: "/img/dashboard/sidebar/log-out.svg",
       name: " Logout",
-      function:useLogout
+      function: useLogout
     },
   ];
   return (
@@ -45,11 +48,10 @@ const Sidebar = () => {
       {sidebarContent.map((item) => (
         <div className="sidebar__item" key={item.id}>
           <div
-            className={`${
-              isActiveLink(item.routePath, router.asPath) ? "-is-active" : ""
-            } sidebar__button `}
+            className={`${isActiveLink(item.routePath, router.asPath) ? "-is-active" : ""
+              } sidebar__button `}
           >
-            {item.routePath&&<Link
+            {item.routePath && <Link
               href={item.routePath}
               className="d-flex items-center text-15 lh-1 fw-500"
             >
@@ -62,8 +64,8 @@ const Sidebar = () => {
               />
               {item.name}
             </Link>}
-            {item.function&&<button
-              onClick={()=>{item.function(setAuthUser)}}
+            {item.function && <button
+              onClick={() => { item.function(setAuthUser) }}
               className="d-flex items-center text-15 lh-1 fw-500"
             >
               <Image
