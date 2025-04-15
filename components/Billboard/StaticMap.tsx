@@ -5,9 +5,9 @@ import {
     GoogleMap,
     Libraries,
     Marker,
-    useJsApiLoader,
 } from '@react-google-maps/api';
 import { useMediaQuery } from 'react-responsive'
+import { useGoogleMaps } from '@/hooks/useGoogleMaps';
 
 interface Location {
     latitude: number;
@@ -28,10 +28,7 @@ const GOOGLE_MAPS_LIBRARIES: Libraries = ['places'];
 
 export default function StaticMap({ location }: StaticPointProps) {
     const isMax768 = useMediaQuery({ maxWidth: 768 })
-    const { isLoaded } = useJsApiLoader({
-        googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || '',
-        libraries: GOOGLE_MAPS_LIBRARIES,
-    });
+    const { isLoaded } = useGoogleMaps();
 
     const [markerPosition, setMarkerPosition] = useState({
         lat: location.latitude,

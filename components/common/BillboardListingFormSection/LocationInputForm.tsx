@@ -4,12 +4,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
     GoogleMap,
     Libraries,
-    Marker,
-    useJsApiLoader,
+    Marker
 } from '@react-google-maps/api';
 import { Switch } from '@/components/ui/switch';
 import { FormDataTypes, LocationTypes } from './types';
 import { useMediaQuery } from 'react-responsive'
+import { useGoogleMaps } from '@/hooks/useGoogleMaps';
 // Move libraries array outside component to avoid LoadScript warning
 const GOOGLE_MAPS_LIBRARIES: Libraries = ['places'];
 
@@ -17,7 +17,8 @@ interface LocationInputFormProps {
     className?: string;
     onLocationSelected?: (location: LocationTypes) => void;
     initialLocation?: LocationTypes;
-    error?: string
+    error?: string;
+    isOptional?: boolean
 }
 
 const defaultCenter = { lat: 39.8283, lng: -98.5795 }; // roughly center of the US
@@ -26,14 +27,12 @@ export default function LocationInputForm({
     className,
     onLocationSelected,
     initialLocation,
-    error
+    error,
+    isOptional = false
 }: LocationInputFormProps) {
     const searchInputRef = useRef<HTMLInputElement>(null);
     const isMax768 = useMediaQuery({ maxWidth: 768 })
-    const { isLoaded } = useJsApiLoader({
-        googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || '',
-        libraries: GOOGLE_MAPS_LIBRARIES,
-    });
+    const { isLoaded } = useGoogleMaps();
 
     // If an initial location is provided, use it; otherwise, start with null.
     const [selectedLocation, setSelectedLocation] = useState<LocationTypes | null>(initialLocation || null);
@@ -90,6 +89,11 @@ export default function LocationInputForm({
                         city = component.long_name;
                     }
                 });
+            }
+
+            // Fallback: If city is still empty, default to state (or modify as needed)
+            if (!city) {
+                city = state;
             }
 
             const newLocation: LocationTypes = {
@@ -163,6 +167,10 @@ export default function LocationInputForm({
                             updatedLocation.city = comp.long_name;
                         }
                     });
+                    // Fallback: If city is still empty, default to state (or modify as needed)
+                    if (!updatedLocation?.city) {
+                        updatedLocation.city = updatedLocation?.state;
+                    }
                     setSelectedLocation(updatedLocation);
                     if (onLocationSelected) {
                         onLocationSelected(updatedLocation);
@@ -187,7 +195,7 @@ export default function LocationInputForm({
             <div className='flex items-center justify-between gap-[30px]'>
                 <label htmlFor="location" className="text-[16px] leading-[22px] flex items-center gap-[4px] font-medium">
                     Listing Location
-                    <span className="text-red-500">*</span>
+                    {!isOptional && <span className="text-red-500">*</span>}
                     {error && (
                         <span className='text-red-500 text-[14px] leading-[20px]'>({error})</span>
                     )}
@@ -202,7 +210,7 @@ export default function LocationInputForm({
             <input
                 ref={searchInputRef}
                 type="text"
-                required
+                required={isOptional ? false : true}
                 placeholder="Enter location..."
                 className="border border-gray-900/10 px-[12px] py-[8px] rounded-[4px] text-[16px] leading-[22px] focus:!border-blue-800 transition-all duration-200"
             />

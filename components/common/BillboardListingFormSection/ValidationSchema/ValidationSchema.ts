@@ -37,8 +37,16 @@ export const validationSchema = yup.object().shape({
         finance_options: yup
             .array()
             .of(yup.string().oneOf(Object.values(FinanceOptionEnum)))
-            .min(1, "Select at least one finance option")
-            .required("Finance options are required"),
+            .when("$listingType", (listingType, schema) => {
+                const lt = Array.isArray(listingType) ? listingType[0] : listingType;
+                console.log(listingType)
+                if (lt === "sale") {
+                    return schema
+                        .min(1, "Select at least one finance option")
+                        .required("Finance options are required");
+                }
+                return schema.notRequired();
+            }),
         distressed: yup.string().notRequired(), // expecting a 'yes' or 'no' string which you'll convert on submission
     }),
     details: yup.object().shape({

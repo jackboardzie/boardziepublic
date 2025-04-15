@@ -42,15 +42,15 @@ function App({ Component, pageProps, user }) {
       <QueryClientProvider client={queryClient}>
         <AuthProvider initialUser={user}>
           <HookContextProvider>
-          <NoteState>
-            <MainContextProvider>
-              <Alert />
-              <Component {...pageProps} />
-              <ModalProvider />
-              <Toaster position="bottom-right" />
-              <SrollTop />
-            </MainContextProvider>
-          </NoteState>
+            <NoteState>
+              <MainContextProvider>
+                <Alert />
+                <Component {...pageProps} />
+                <ModalProvider />
+                <Toaster position="bottom-right" />
+                <SrollTop />
+              </MainContextProvider>
+            </NoteState>
           </HookContextProvider>
         </AuthProvider>
       </QueryClientProvider>
