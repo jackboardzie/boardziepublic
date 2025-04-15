@@ -3,7 +3,6 @@ import {
   GoogleMap,
   Marker,
   InfoWindow,
-  useJsApiLoader,
 } from "@react-google-maps/api";
 import { useSearchParams } from "next/navigation";
 import useBillboards from "../../../hooks/useBillboards";
@@ -11,6 +10,7 @@ import SingleBox from "./SingleBox";
 import StreetViewDialogue from "./StreetViewDialogue";
 import LocationSelector from "../../common/LocationSelector";
 import { useMediaQuery } from 'react-responsive'
+import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 const mapContainerStyle = {
   width: "100%",
   height: "100vh",
@@ -25,8 +25,6 @@ const defaultNeLat = 33.748;
 const defaultNeLng = -111.836;
 const defaultSwLat = 33.148;
 const defaultSwLng = -112.574;
-// Move libraries array outside component to avoid LoadScript warning
-const GOOGLE_MAPS_LIBRARIES = ['places'];
 
 const BillboardMap = () => {
   const {
@@ -36,10 +34,7 @@ const BillboardMap = () => {
     updateBounds, // ✅ Updated hook function
   } = useBillboards();
   const searchInputRef = useRef(null);
-  const { isLoaded } = useJsApiLoader({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY,
-    libraries: GOOGLE_MAPS_LIBRARIES,
-  });
+  const { isLoaded } = useGoogleMaps();
   const searchParams = useSearchParams();
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);

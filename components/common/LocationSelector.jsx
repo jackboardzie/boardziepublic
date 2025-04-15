@@ -1,22 +1,12 @@
 import React, { useEffect } from "react";
-import {
-  GoogleMap,
-  Marker,
-  InfoWindow,
-  useJsApiLoader,
-} from "@react-google-maps/api";
 import { useRef } from "react";
 import { useRouter } from "next/router";
-// Move libraries array outside component to avoid LoadScript warning
-const GOOGLE_MAPS_LIBRARIES = ['places'];
+import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 
 export default function LocationSelector({ className }) {
   const searchInputRef = useRef(null);
   const router = useRouter();
-  const { isLoaded } = useJsApiLoader({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY,
-    libraries: GOOGLE_MAPS_LIBRARIES,
-  });
+  const { isLoaded } = useGoogleMaps();
   useEffect(() => {
     if (
       !isLoaded ||

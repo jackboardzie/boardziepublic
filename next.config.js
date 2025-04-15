@@ -20,6 +20,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "shortful-content-bucket.s3.eu-north-1.amazonaws.com",
       },
+      {
+        protocol: "https",
+        hostname: "maps.googleapis.com",
+      },
     ],
   },
   webpack: (config) => {

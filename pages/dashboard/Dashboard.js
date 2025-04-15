@@ -3,32 +3,27 @@ import userContex from "../../components/context/userContex"
 import { useRouter } from "next/router"
 import CheckAuth from "../../components/common/CheckAuth"
 import Link from "next/link"
+import { useAuth } from "@/components/context/AuthContext"
 const Dashboard = ({ children }) => {
    const i = useContext(userContex)
+   const { user } = useAuth()
    const [showOther, handleData] = useState(false)
    const [loading, setLoading] = useState(true)
    const [isLooged, setIsLooged] = useState(true)
    const router = useRouter()
-   
+
    async function CheckAuthen() {
-      if (!isLooged) {
-         router.push("/others-pages/login")
+      if (!user) {
+         router.push("/")
       }
    }
    useEffect(() => {
       CheckAuthen()
-   }, [isLooged])
+   }, [user])
    return (
       <>
-         <CheckAuth setLoading={setLoading} setLoggedFunc={setIsLooged} handleData={handleData} />
-         {!loading && <div>
-            {children}
-         </div>
-         }
-         {(loading || !isLooged) && <div>
-            <div className="dispo my-20">Your Session has been expired <Link className="text-blue-500 ml-2" href={`/others-pages/login`}> Log In Again</Link></div>
-         </div>
-         }</>
+         {children}
+      </>
    )
 }
 

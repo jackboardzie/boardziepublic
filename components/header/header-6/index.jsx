@@ -33,13 +33,40 @@ const Header1 = () => {
   return (
     <>
       <nav className="bg-white border-gray-200 ">
-        <div className=" relative flex flex-wrap items-center justify-between mx-auto p-3">
-          <div
-            className={`${!showMenu ? "hidden" : "block"
-              } top-24 z-50 w-full left-0 lg:static absolute lg:block lg:w-[40%] select-none`}
+        <div className="relative flex flex-wrap items-center justify-between mx-auto p-3">
+          <button
+            onClick={() => {
+              setShowMenu(!showMenu);
+            }}
+            data-collapse-toggle="navbar-default"
+            type="button"
+            className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200   "
+            aria-controls="navbar-default"
+            aria-expanded="false"
           >
-            <div className={`mx-2 lg:block lg:w-auto`} id="navbar-default">
-              <ul className="font-medium flex flex-col p-4 lg:!p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 lg:flex-row lg:space-x-8 rtl:space-x-reverse lg:mt-0 lg:!border-0 lg:bg-white">
+            <span className="sr-only">Open main menu</span>
+            <svg
+              className="w-5 h-5"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 17 14"
+            >
+              <path
+                stroke="#1e40af"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M1 1h15M1 7h15M1 13h15"
+              />
+            </svg>
+          </button>
+          <div
+            className={`${!showMenu ? "translate-x-[-100%]" : "translate-x-0"
+              } top-20 z-50 w-[400px] h-[calc(100vh-5rem)] left-0 absolute transition-transform duration-300 ease-out select-none bg-white shadow-[0px_5px_5px_0px_#00000054] max-mobile:w-screen max-mobile:shadow-none`}
+          >
+            <div className={`h-full`} id="navbar-default">
+              <ul className="font-medium flex flex-col p-4 h-full rtl:space-x-reverse ">
                 {/* <li>
                   <Link
                     href="/"
@@ -48,27 +75,35 @@ const Header1 = () => {
                   >
                     Home
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link
                     href="/about"
-                    className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 lg:hover:bg-transparent lg:border-0 lg:hover:text-blue-700 lg:p-0     "
+                    className="block py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700"
                   >
                     About
                   </Link>
-                </li>*/}
+                </li>
                 <li>
                   <Link
                     href="/pricing"
-                    className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 lg:hover:bg-transparent lg:border-0 lg:hover:text-blue-700 lg:p-0     "
+                    className="block py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700"
                   >
                     List with Boardzie
                   </Link>
                 </li>
                 <li>
                   <Link
+                    href="/drone-service"
+                    className="block py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700"
+                  >
+                    Drone Services
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/creative"
-                    className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 lg:hover:bg-transparent lg:border-0 lg:hover:text-blue-700 lg:p-0     "
+                    className="block py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700"
                   >
                     Creative
                   </Link>
@@ -76,15 +111,15 @@ const Header1 = () => {
                 <li>
                   <Link
                     href="/drone-service"
-                    className="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 lg:hover:bg-transparent lg:border-0 lg:hover:text-blue-700 lg:p-0     "
+                    className="block py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700"
                   >
-                    Drone Services
+                    Real Estate
                   </Link>
                 </li>
                 <li className="sm:hidden">
                   <AddListing renderTrigger={({ onClick }) => (<div
                     onClick={onClick}
-                    className="py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 flex items-center gap-[4px] cursor-pointer"
+                    className="py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700 flex items-center gap-[4px] cursor-pointer"
                   >
                     <div className="max-sm:hidden"><LuMapPinPlus className="text-[18px]" /></div>
                     <div>Add Listing</div>
@@ -97,43 +132,9 @@ const Header1 = () => {
                     }}
                     className="px-3 block w-auto bg-blue-800 text-white font-bold h-10 rounded-lg"
                   >
-                    Get Started
+                    Login/Register
                   </button>
                 </li>}
-                {/* {user && (
-                  <li className="hidden lg:block">
-                    <div className="col-auto">
-                      <div className="d-flex items-center">
-                        <div className="header-menu">
-                          <div className="header-menu__content"></div>
-                        </div>
-
-                        <div className="row items-center x-gap-5 y-gap-20 pl-20 lg:d-none">
-                          <Link href="/dashboard/messages" className="col-auto">
-                            <button
-                              className={`button ${
-                                isRead && "animate-bounce"
-                              } relative -blue-1-05 size-[50px] rounded-22 flex-center`}
-                            >
-                              <i className="icon-email-2 text-20"></i>
-                              {isRead && (
-                                <div className="w-2 relative right-0 -top-2 h-2 rounded-full bg-lime-500"></div>
-                              )}
-                            </button>
-                          </Link>
-                          <div className="col-auto">
-                            <button className="button -blue-1-05 size-[50px] rounded-22 flex-center">
-                              <i className="icon-notification text-20"></i>
-                            </button>
-                          </div>
-                        </div>
-                        <div className="pl-15">
-                          <ProfileDropdown />
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                )} */}
               </ul>
             </div>
           </div>
@@ -147,7 +148,7 @@ const Header1 = () => {
               alt="Boardzie Logo"
             />
           </Link>}
-          <div className="lg:w-[40%]">
+          <div className="">
             <div className="flex gap-2 justify-end min-w-max">
               {user && (
                 <div className="block">
@@ -208,40 +209,13 @@ const Header1 = () => {
                       onClick={() => {
                         useModal("login", {});
                       }}
-                      className="px-2 block w-auto bg-blue-800 text-white font-bold h-10 rounded-lg max-lg:bg-transparent max-lg:!text-blue-800 max-lg:hover:bg-gray-100 max-lg:focus:outline-none max-lg:focus:ring-2 max-lg:focus:ring-gray-200"
+                      className="px-2 block w-auto bg-blue-800 text-white font-bold h-10 rounded-lg"
                     >
-                      Get Started
+                      Login/Register
                     </button>
                   </li>
                 </>
               )}
-              <button
-                onClick={() => {
-                  setShowMenu(!showMenu);
-                }}
-                data-collapse-toggle="navbar-default"
-                type="button"
-                className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200   "
-                aria-controls="navbar-default"
-                aria-expanded="false"
-              >
-                <span className="sr-only">Open main menu</span>
-                <svg
-                  className="w-5 h-5"
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 17 14"
-                >
-                  <path
-                    stroke="#1e40af"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M1 1h15M1 7h15M1 13h15"
-                  />
-                </svg>
-              </button>
             </div>
           </div>
         </div>

@@ -47,16 +47,18 @@ const PropertiesFunnel = () => {
 
     // Check if saleType is a valid 'rent' or 'sale'
     const isValidSaleType = saleType === 'rent' || saleType === 'sale';
-
+    console.log("SaleType: ", saleType)
     const methodsA = useForm<FormDataTypes>({
         resolver: yupResolver(validationSchema) as any,
         defaultValues: {
             listingType: saleType,
         },
+        context: { listingType: saleType },
     });
     const onSubmit = methodsA.handleSubmit(async (data) => {
         try {
             setIsLoading(true)
+            console.log("data: ", data)
             const formData = await convertIntoFormData(data)
             let url = '/api/billboards/listing-billboard'
             // console.log(formData)
@@ -118,7 +120,7 @@ const PropertiesFunnel = () => {
         };
         const formData = new FormData();
         formData.append("listingType", updatedData?.listingType)
-        
+
         if (updatedData?.details?.images) {
             updatedData?.details?.images?.forEach((file) => {
                 formData.append("images", file?.url);  // Append actual files
@@ -143,7 +145,6 @@ const PropertiesFunnel = () => {
         return formData
     }
 
-
     useEffect(() => {
         if (plans?.length > 0) {
             let getPlanPrice = plans?.find((id) => id._id == planId)?.priceId
@@ -160,6 +161,7 @@ const PropertiesFunnel = () => {
                     <section className='w-[90vw] max-w-[1500px] mx-auto my-[20px] mb-[130px]'>
                         {isValidSaleType && (
                             <>
+                                {/* {JSON.stringify(methodsA.formState.errors)} */}
                                 <div className='flex flex-col gap-[3px] mb-[10px]'>
                                     <h1 className='m-0 p-0 text-[30px] leading-[38px] text-black font-medium max-sm:text-[24px] max-sm:leading-[30px]'>Step {step} of 2: Listing Information</h1>
                                     <div className='text-[16px] leading-[22px] text-gray-600'>* Everything but the <span className='text-red-500 font-medium'>Required Fields *</span> can be completed later.</div>

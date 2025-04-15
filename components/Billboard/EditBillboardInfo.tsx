@@ -76,9 +76,9 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
     };
     // console.log("defaultFormValues: ", defaultFormValues)
     const methodsB = useForm<FormDataTypes>({
-        // resolver: yupResolver(validationSchema) as any,
+        resolver: yupResolver(validationSchema) as any,
         defaultValues: defaultFormValues,
-        mode: "onTouched",
+        context: { listingType: saleType },
     });
     const onSubmit = methodsB.handleSubmit(async (data) => {
         try {
@@ -153,7 +153,8 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
             <form onSubmit={onSubmit}>
                 {isValidSaleType && (
                     <>
-                        <BillboardListingFormSection saleType={saleType} />
+                    {JSON.stringify(methodsB?.formState?.errors)}
+                        <BillboardListingFormSection saleType={saleType} isLocationOptional={true} />
                         <PrimaryButton title={isLoading ? <LuLoaderCircle className='text-[14px] animate-spin' /> : "Update"} type='submit' conditions={isLoading} />
                     </>
                 )}

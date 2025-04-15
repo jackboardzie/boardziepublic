@@ -187,10 +187,10 @@ export default function ModalProvider() {
   return (
     <>
       <Dialog open={openModalName === "login"} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
+        <DialogContent className="sm:max-w-[425px] lg:max-w-[550px] p-0 max-h-screen overflow-y-auto">
           <div className={"flex flex-col gap-6"}>
             <Card className="overflow-hidden">
-              <CardContent className="grid p-0 lg:grid-cols-2">
+              <CardContent className="grid p-0">
                 {loginStep == 1 && (
                   <div className="p-4 !py-20">
                     <div className="flex flex-col items-center text-center">
@@ -397,30 +397,30 @@ export default function ModalProvider() {
                     </div>
                   </form>
                 )}
-                <div className="relative hidden bg-muted md:block">
+                {/* <div className="relative hidden bg-muted md:block">
                   <img
                     src="/img/destinations/1/billboard1.jpg"
                     alt="Image"
                     className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
                   />
-                </div>
+                </div> */}
               </CardContent>
             </Card>
           </div>
         </DialogContent>
       </Dialog>
       <Dialog open={openModalName === "signup"} onOpenChange={onClose}>
-        <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
+        <DialogContent className="sm:max-w-[425px] lg:max-w-[550px] p-0 max-h-screen overflow-y-auto">
           <div className={"flex flex-col gap-6"}>
             <div className="">
-              <div className="grid p-0 lg:grid-cols-2">
-                <div className="relative hidden bg-muted lg:block">
+              <div className="grid p-0">
+                {/* <div className="relative hidden bg-muted lg:block">
                   <img
                     src="/img/general/signup_img.avif"
                     alt="Image"
                     className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
                   />
-                </div>
+                </div> */}
                 {signUpStep == 1 && (
                   <div className="p-4 !py-20">
                     <div className="flex flex-col items-center text-center">
@@ -685,18 +685,18 @@ export default function ModalProvider() {
         <DialogContent
           onInteractOutside={(e) => e.preventDefault()}
           onEscapeKeyDown={(e) => e.preventDefault()}
-          className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto"
+          className="sm:max-w-[425px] lg:max-w-[550px] p-0 max-h-screen overflow-y-auto"
         >
           <div className={"flex flex-col gap-6"}>
             <div className="">
-              <div className="grid p-0 lg:grid-cols-2">
-                <div className="relative hidden bg-muted lg:block">
+              <div className="grid p-0">
+                {/* <div className="relative hidden bg-muted lg:block">
                   <img
                     src="/img/general/signup_img.avif"
                     alt="Image"
                     className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
                   />
-                </div>
+                </div> */}
                 <form
                   onSubmit={signupRequest}
                   className="p-6 lg:p-8 overflow-y-auto"
@@ -756,17 +756,17 @@ export default function ModalProvider() {
           onClose(event);
         }}
       >
-        <DialogContent className="sm:max-w-[425px] lg:max-w-[900px] p-0 max-h-screen overflow-y-auto">
+        <DialogContent className="sm:max-w-[425px] lg:max-w-[550px] p-0 max-h-screen overflow-y-auto">
           <div className={"flex flex-col gap-6"}>
             <div className="">
-              <div className="grid p-0 lg:grid-cols-2">
-                <div className="relative hidden bg-muted lg:block">
+              <div className="grid p-0">
+                {/* <div className="relative hidden bg-muted lg:block">
                   <img
                     src="/img/general/signup_img.avif"
                     alt="Image"
                     className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
                   />
-                </div>
+                </div> */}
                 <div className="p-6 lg:p-8 overflow-y-auto">
                   <div className="w-full flex flex-col items-center justify-center !text-center">
                     <div className="mb-2 text-[36px] leading-[44px] font-bold">

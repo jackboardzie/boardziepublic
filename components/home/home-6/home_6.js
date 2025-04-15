@@ -31,7 +31,7 @@ const Home_6 = ({ result }) => {
             <div className="col-auto">
               <div className="sectionTitle -md">
                 {/* <h2 className="sectionTitle__title">{t('Popular_Destinations')}</h2> */}
-                <h2 className="sectionTitle__title">Billboard in my City</h2>
+                <h2 className="sectionTitle__title font-semibold">Billboards in my City</h2>
               </div>
             </div>
           </div>

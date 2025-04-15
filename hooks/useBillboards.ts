@@ -28,13 +28,6 @@ const fetchBillboards = async (
   return response.data;
 };
 
-const fetchBillboardById = async (id: string) => {
-  const response = await axios.get(
-    `${process.env.NEXT_PUBLIC_SERVER_URL}/api/billboards/${id}`
-  );
-  return response.data;
-};
-
 const useBillboards = () => {
   const queryClient = useQueryClient();
   const [searchName, setSearchName] = useState<string>("");
@@ -43,7 +36,7 @@ const useBillboards = () => {
   const [swLat, setSwLat] = useState<number | null>(33.148);
   const [swLng, setSwLng] = useState<number | null>(-112.574);
   const [page, setPage] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(10);
+  const [limit, setLimit] = useState<number>(20);
 
   const { data, isLoading, isFetching } = useQuery({
     queryKey: [
@@ -134,7 +127,8 @@ const useBillboards = () => {
     getBillboardById,
     getlikedBillboards,
     likeBillboard,
-    deleteBillboard
+    deleteBillboard,
+    fetchBillboards
   };
 };
 

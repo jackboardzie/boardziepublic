@@ -8,7 +8,7 @@ import { FormDataTypes } from './types'
 const data = {
   title: 'Location'
 }
-const ListingLocation = () => {
+const ListingLocation = ({ isLocationOptional }: { isLocationOptional?: boolean }) => {
   const { setValue, watch, formState: { errors } } = useFormContext<FormDataTypes>();
 
   return (
@@ -20,6 +20,7 @@ const ListingLocation = () => {
       <LocationInputForm
         initialLocation={watch("listing_location") ?? undefined}
         error={errors?.listing_location?.message}
+        isOptional={isLocationOptional}
         onLocationSelected={(location) => {
           setValue("listing_location", location);
         }}
