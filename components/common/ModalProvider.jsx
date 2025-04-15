@@ -75,19 +75,19 @@ export default function ModalProvider() {
     e.preventDefault();
   };
   const AuthFunc = async (thirdParty) => {
-    const userType = "advertiser";
+    const userType = registrationData.userType || loginData.userType;
     window.location.href = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/auth/${thirdParty}?userType=${userType}`;
   };
 
   const onClose = () => {
     setSignupStep(1);
-    setLoginStep(1)
-    setFpStep(1)
+    setLoginStep(1);
+    setFpStep(1);
     setLoginData({
       email: "",
       name: "",
       userType: "",
-    })
+    });
     useModal(null, {});
   };
 
@@ -212,10 +212,11 @@ export default function ModalProvider() {
                             userType: "signOwner",
                           });
                         }}
-                        className={`cursor-pointer hover:scale-105 duration-200 flex flex-col items-center justify-center p-2 rounded-lg shadow-lg ${loginData?.userType == "signOwner"
-                          ? "border-4 border-blue-500 bg-white"
-                          : "border-2 border-gray-500 bg-gray-200"
-                          }`}
+                        className={`cursor-pointer hover:scale-105 duration-200 flex flex-col items-center justify-center p-2 rounded-lg shadow-lg ${
+                          loginData?.userType == "signOwner"
+                            ? "border-4 border-blue-500 bg-white"
+                            : "border-2 border-gray-500 bg-gray-200"
+                        }`}
                       >
                         <img
                           className="h-[5rem]"
@@ -233,10 +234,11 @@ export default function ModalProvider() {
                             userType: "advertiser",
                           });
                         }}
-                        className={`cursor-pointer hover:scale-105 duration-200 flex flex-col items-center justify-center p-2 rounded-lg shadow-lg ${loginData?.userType == "advertiser"
-                          ? "border-4 border-blue-500 bg-white"
-                          : "border-2 border-gray-500 bg-gray-200"
-                          }`}
+                        className={`cursor-pointer hover:scale-105 duration-200 flex flex-col items-center justify-center p-2 rounded-lg shadow-lg ${
+                          loginData?.userType == "advertiser"
+                            ? "border-4 border-blue-500 bg-white"
+                            : "border-2 border-gray-500 bg-gray-200"
+                        }`}
                       >
                         <img
                           className="h-[5rem]"
@@ -257,9 +259,10 @@ export default function ModalProvider() {
                     >
                       Signin{" "}
                       {loginData.userType &&
-                        `as ${loginData.userType == "signOwner"
-                          ? "Billboard Owner"
-                          : "Advertiser"
+                        `as ${
+                          loginData.userType == "signOwner"
+                            ? "Billboard Owner"
+                            : "Advertiser"
                         }`}
                     </Button>
                     <div className="text-center mt-[1rem] text-sm">
@@ -442,10 +445,11 @@ export default function ModalProvider() {
                             userType: "signOwner",
                           });
                         }}
-                        className={`cursor-pointer hover:scale-105 duration-200 flex flex-col items-center justify-center p-2 rounded-lg shadow-lg ${registrationData?.userType == "signOwner"
-                          ? "border-4 border-blue-500 bg-white"
-                          : "border-2 border-gray-500 bg-gray-200"
-                          }`}
+                        className={`cursor-pointer hover:scale-105 duration-200 flex flex-col items-center justify-center p-2 rounded-lg shadow-lg ${
+                          registrationData?.userType == "signOwner"
+                            ? "border-4 border-blue-500 bg-white"
+                            : "border-2 border-gray-500 bg-gray-200"
+                        }`}
                       >
                         <img
                           className="h-[5rem]"
@@ -463,10 +467,11 @@ export default function ModalProvider() {
                             userType: "advertiser",
                           });
                         }}
-                        className={`cursor-pointer hover:scale-105 duration-200 flex flex-col items-center justify-center p-2 rounded-lg shadow-lg ${registrationData?.userType == "advertiser"
-                          ? "border-4 border-blue-500 bg-white"
-                          : "border-2 border-gray-500 bg-gray-200"
-                          }`}
+                        className={`cursor-pointer hover:scale-105 duration-200 flex flex-col items-center justify-center p-2 rounded-lg shadow-lg ${
+                          registrationData?.userType == "advertiser"
+                            ? "border-4 border-blue-500 bg-white"
+                            : "border-2 border-gray-500 bg-gray-200"
+                        }`}
                       >
                         <img
                           className="h-[5rem]"
@@ -487,9 +492,10 @@ export default function ModalProvider() {
                     >
                       Continue{" "}
                       {registrationData.userType &&
-                        `as ${registrationData.userType == "signOwner"
-                          ? "Billboard Owner"
-                          : "Advertiser"
+                        `as ${
+                          registrationData.userType == "signOwner"
+                            ? "Billboard Owner"
+                            : "Advertiser"
                         }`}
                     </Button>
                     <div className="text-center mt-[1rem] text-sm">
