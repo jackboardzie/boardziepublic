@@ -121,6 +121,10 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
                 // finance_options: data?.property?.finance_options
             },
         };
+        // ✅ Remove finance_options if listingType is 'rent'
+        if (saleType === 'rent') {
+            delete updatedData.property.finance_options;
+        }
         const formData = new FormData();
         formData.append("listingType", updatedData?.listingType)
         // Extract and append image Files only
@@ -153,7 +157,6 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
             <form onSubmit={onSubmit}>
                 {isValidSaleType && (
                     <>
-                    {JSON.stringify(methodsB?.formState?.errors)}
                         <BillboardListingFormSection saleType={saleType} isLocationOptional={true} />
                         <PrimaryButton title={isLoading ? <LuLoaderCircle className='text-[14px] animate-spin' /> : "Update"} type='submit' conditions={isLoading} />
                     </>
