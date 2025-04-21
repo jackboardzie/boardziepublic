@@ -2,8 +2,9 @@ import React, { useEffect } from "react";
 import { useRef } from "react";
 import { useRouter } from "next/router";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
+import toast from "react-hot-toast";
 
-export default function LocationSelector({ className }) {
+export default function LocationSelector({ className, setSelectedPlace }) {
   const searchInputRef = useRef(null);
   const router = useRouter();
   const { isLoaded } = useGoogleMaps();
@@ -32,14 +33,21 @@ export default function LocationSelector({ className }) {
         console.error("No location data found");
         return;
       }
-      router.push(
-        "/search?location=" +
-        place.geometry.location.lat() +
-        "," +
-        place.geometry.location.lng() +
-        "&zoom=" +
-        "12"
-      );
+
+      const location = {
+        lat: place.geometry.location.lat(),
+        lng: place.geometry.location.lng(),
+      };
+
+      setSelectedPlace(location);
+      // router.push(
+      //   "/search?location=" +
+      //   place.geometry.location.lat() +
+      //   "," +
+      //   place.geometry.location.lng() +
+      //   "&zoom=" +
+      //   "12"
+      // );
       // Move map to selected location
       //   mapRef.current.setCenter(place.geometry.location);
       //   mapRef.current.setZoom(12);
@@ -52,7 +60,7 @@ export default function LocationSelector({ className }) {
     <input
       ref={searchInputRef}
       type="text"
-      placeholder="Find Billboard near me..."
+      placeholder="Find billboards near me..."
       className={`!border-2 !border-gray-400 text-sm !w-full bg-white rounded-lg max-w-[900px] ${className}`}
       style={{
         width: "300px",

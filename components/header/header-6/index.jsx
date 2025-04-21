@@ -116,12 +116,11 @@ const Header1 = () => {
                     Real Estate
                   </Link>
                 </li>
-                <li className="sm:hidden">
+                <li className="">
                   <AddListing renderTrigger={({ onClick }) => (<div
                     onClick={onClick}
                     className="py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700 flex items-center gap-[4px] cursor-pointer"
                   >
-                    <div className="max-sm:hidden"><LuMapPinPlus className="text-[18px]" /></div>
                     <div>Add Listing</div>
                   </div>)} />
                 </li>
@@ -159,7 +158,7 @@ const Header1 = () => {
                       </div>
 
                       <div className="row items-center x-gap-5 y-gap-20 pl-20 max-sm:hidden">
-                        <div className="col-auto">
+                        {/* <div className="col-auto">
                           <AddListing renderTrigger={({ onClick }) => (
                             <CustomTooltip
                               triggerComponent={<div
@@ -168,7 +167,7 @@ const Header1 = () => {
                                 <LuMapPinPlus className="text-[18px]" />
                               </div>} tooltipNote={"Add Listing"} />
                           )} />
-                        </div>
+                        </div> */}
                         <Link href="/" className="col-auto">
                           <button
                             className={`button ${isRead && "animate-bounce"
@@ -195,7 +194,7 @@ const Header1 = () => {
               )}
               {!user && (
                 <>
-                  <li className="max-sm:hidden">
+                  {/* <li className="max-sm:hidden">
                     <AddListing renderTrigger={({ onClick }) => (<div
                       onClick={onClick}
                       className="px-2 flex gap-[4px] w-auto text-blue-800 font-bold h-10 rounded-lg items-center justify-center cursor-pointer max-lg:hover:bg-gray-100 max-lg:focus:!outline-none max-lg:focus:!ring-2 max-lg:focus:!ring-gray-200"
@@ -203,7 +202,7 @@ const Header1 = () => {
                       <div className=""><LuMapPinPlus className="text-[18px]" /></div>
                       <div>Add Listing</div>
                     </div>)} />
-                  </li>
+                  </li> */}
                   <li className="max-sm:hidden">
                     <button
                       onClick={() => {
