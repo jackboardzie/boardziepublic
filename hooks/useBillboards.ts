@@ -13,12 +13,7 @@ const fetchBillboards = async (
   page?: number,
   limit?: number
 ) => {
-  console.log("Fetching billboards within bounds:", {
-    neLat,
-    neLng,
-    swLat,
-    swLng,
-  });
+
   const response = await axios.get(
     `${process.env.NEXT_PUBLIC_SERVER_URL}/api/billboards`,
     {

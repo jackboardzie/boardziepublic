@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { hotelsData } from "@/data/hotels";
-import useBillboards from "../../../hooks/useBillboards";
 import SingleBox from "./SingleBox";
 import { useEffect, useState } from "react";
+import { useBillboardHook } from "@/components/context/BillboardContext";
 const Properties = () => {
-  const { getlikedBillboards } = useBillboards();
+  const { getlikedBillboards } = useBillboardHook();
   const [billboards, setBillboards] = useState([]);
   const getBillboards = async () => {
     try {

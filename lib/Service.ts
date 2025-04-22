@@ -20,7 +20,7 @@ class ApiService {
     return headers;
   }
 
-  public static async get<T>(endpoint: string): Promise<any> {
+  public static async get<T>(endpoint: string, params?: { limit: number; page: number; searchName: string; swLng: number; swLat: number; neLng: number; neLat: number; }): Promise<any> {
     try {
       const response: AxiosResponse<T> = await axios.get(`${BASE_URL}${endpoint}`, {
         headers: this.getHeaders(),

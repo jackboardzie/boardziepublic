@@ -1,91 +1,12 @@
 "use client"
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper";
-import { Scrollbar } from "swiper";
-import { destinations2 } from "../../../data/desinations";
-import { useUserLocationBounds } from "@/hooks/useUserLocationBounds";
-import axios from "axios";
-import { useAuth } from "@/components/context/AuthContext";
-import ApiService from "@/lib/Service";
-
+import { Scrollbar } from "swiper";;
+import useNearestBillboards from "@/hooks/useNearestBillboards";
+import { useHooks } from "@/components/context/HookContext";
 const PopularDestinations = () => {
-  const { bounds } = useUserLocationBounds(5000)
-  const [billboards, setBillboards] = useState([]);
-  const { user } = useAuth()
-
-  const fetchBillboards = async (
-    neLat,
-    neLng,
-    swLat,
-    swLng,
-    searchName,
-    page,
-    limit
-  ) => {
-    const params = {
-      ...(neLat && { neLat }),
-      ...(neLng && { neLng }),
-      ...(swLat && { swLat }),
-      ...(swLng && { swLng }),
-      ...(searchName && { searchName }),
-      ...(page && { page }),
-      ...(limit && { limit }),
-    };
-
-    const response = user
-      ? await ApiService.get('/api/billboards', params)
-      : await axios.get(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/billboards`, {
-        params,
-      });
-
-    const { data, userBillboards, success } = user ? response : response.data;
-    let returnResposne = []
-    if (success) {
-      let new_data = data || []
-      console.log("new_data: ", new_data)
-      let new_user_data = userBillboards || []
-      console.log("new_user_data: ", new_user_data)
-      returnResposne = [...new_data, ...new_user_data]
-      console.log("returnResposne: ", returnResposne)
-      return returnResposne
-    } else {
-      return returnResposne
-    }
-  };
-
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const data = await getNearestBillboards();
-      if (data) {
-        const formatted = data?.map((d) => (
-          {
-            id: d?._id,
-            hoverText: "",
-            city: `${d?.location?.city ? d?.location?.city + ',' : ''} ${d?.location?.state}, ${d?.location?.country}`,
-            link: `/search?location=${d?.location?.coordinates?.[1]},${d?.location?.coordinates?.[0]}&zoom=12`,
-            img: d?.images?.length > 0 ? d?.images?.[0]?.url : `https://maps.googleapis.com/maps/api/streetview?size=500x500&location=${d?.location?.coordinates?.[1]},${d?.location?.coordinates?.[0]}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`,
-          }
-        ));
-        setBillboards(formatted);
-      }
-    };
-    fetchData();
-  }, [bounds]);
-
-  // console.log(billboards)
-
-  const getNearestBillboards = async () => {
-    let neLat = bounds?.neLat
-    let neLng = bounds?.neLng
-    let swLat = bounds?.swLat
-    let swLng = bounds?.swLng
-    let data = await fetchBillboards(neLat, neLng, swLat, swLng)
-    console.log("Nearest data locs: ", data)
-    return Array.isArray(data) ? data : [];
-  }
+  const { billboards } = useHooks()
 
   return (
     <>

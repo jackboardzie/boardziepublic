@@ -11,13 +11,13 @@ import CustomTooltip from '../ui/Tooltip/CustomTooltip'
 import { cn } from '@/lib/utils'
 import PrimaryButton from '../Buttons/PrimaryButton'
 import Subscription from './Subscription'
-import useBillboards from '@/hooks/useBillboards'
 import toast from 'react-hot-toast'
 import { useRouter } from 'next/router'
+import { useBillboardHook } from "@/components/context/BillboardContext"
 const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
 
     const router = useRouter()
-    const { deleteBillboard } = useBillboards()
+    const { deleteBillboard } = useBillboardHook()
     const handleDelete = async () => {
         const res = await deleteBillboard(data?._id)
         if (res) {

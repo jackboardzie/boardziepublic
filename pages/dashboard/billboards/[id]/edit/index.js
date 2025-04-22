@@ -6,17 +6,17 @@ import Footer from "@/pages/dashboard/common/Footer";
 import Billboard from "@/components/Billboard/Billboard";
 import Dashboard from "@/pages/dashboard/Dashboard";
 import { useRouter } from 'next/router'
-import useBillboards from "@/hooks/useBillboards";
 import { useEffect, useState } from "react";
 import { FaLocationDot } from "react-icons/fa6";
 
 import EditBillboardInfo from "@/components/Billboard/EditBillboardInfo";
+import { useBillboardHook } from "@/components/context/BillboardContext";
 
 
 
 const Index = () => {
     const router = useRouter()
-    const { getBillboardById } = useBillboards()
+    const { getBillboardById } = useBillboardHook()
     const [data, setData] = useState(null)
 
     const fetchBillboardById = async () => {

@@ -4,9 +4,9 @@ import { FaHeart } from "react-icons/fa";
 import { Heart } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../../context/AuthContext";
-import useBillboards from "../../../hooks/useBillboards";
 import { useMainContext } from "../../context/MainContext";
 import Link from "next/link";
+import { useBillboardHook } from "@/components/context/BillboardContext";
 export default function SingleBox({
   billboard,
   isSelected,
@@ -14,7 +14,7 @@ export default function SingleBox({
   handleSidebarClick,
 }) {
   const {useModal} = useMainContext();
-  const { likeBillboard } = useBillboards();
+  const { likeBillboard } = useBillboardHook();
   const { user } = useAuth();
   const [isLiked, setIsLiked] = useState(
     user?.likedBillboards?.includes(billboard?._id)

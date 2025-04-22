@@ -21,6 +21,7 @@ import { HookContextProvider } from "../components/context/HookContext";
 import "../i18n";
 import { appWithTranslation, useTranslation } from "next-i18next";
 import axios from "axios";
+import { BillboardContextProvider } from "@/components/context/BillboardContext";
 if (typeof window !== "undefined") {
   require("bootstrap/dist/js/bootstrap");
 }
@@ -42,15 +43,17 @@ function App({ Component, pageProps, user }) {
       <QueryClientProvider client={queryClient}>
         <AuthProvider initialUser={user}>
           <HookContextProvider>
-            <NoteState>
-              <MainContextProvider>
-                <Alert />
-                <Component {...pageProps} />
-                <ModalProvider />
-                <Toaster position="bottom-right" />
-                <SrollTop />
-              </MainContextProvider>
-            </NoteState>
+            <BillboardContextProvider>
+              <NoteState>
+                <MainContextProvider>
+                  <Alert />
+                  <Component {...pageProps} />
+                  <ModalProvider />
+                  <Toaster position="bottom-right" />
+                  <SrollTop />
+                </MainContextProvider>
+              </NoteState>
+            </BillboardContextProvider>
           </HookContextProvider>
         </AuthProvider>
       </QueryClientProvider>
