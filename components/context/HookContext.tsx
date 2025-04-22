@@ -4,6 +4,7 @@ import React, { createContext, ReactNode, useContext } from 'react';
 import usePlans from '@/hooks/usePlans';
 import { PlanTypes } from '@/types/Plans';
 import useNearestBillboards, { NearestBillboard } from '@/hooks/useNearestBillboards';
+import useNearbyBillboards from '@/hooks/useNearbyBillboards';
 
 interface contextProps {
     plans: PlanTypes[];

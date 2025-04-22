@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import toast from "react-hot-toast";
 
-export default function LocationSelector({ className, setSelectedPlace }) {
+export default function LocationSelector({ className, onPlaceSelect, isSearchPage,setRemoveBoundaries }) {
   const searchInputRef = useRef(null);
   const router = useRouter();
   const { isLoaded } = useGoogleMaps();
@@ -24,6 +24,7 @@ export default function LocationSelector({ className, setSelectedPlace }) {
       {
         types: ["geocode"], // Restrict to addresses
         componentRestrictions: { country: "us" }, // Adjust if needed
+        fields: ["geometry", "place_id"]
       }
     );
 
@@ -34,23 +35,18 @@ export default function LocationSelector({ className, setSelectedPlace }) {
         return;
       }
 
-      const location = {
-        lat: place.geometry.location.lat(),
-        lng: place.geometry.location.lng(),
-      };
-
-      setSelectedPlace(location);
-      // router.push(
-      //   "/search?location=" +
-      //   place.geometry.location.lat() +
-      //   "," +
-      //   place.geometry.location.lng() +
-      //   "&zoom=" +
-      //   "12"
-      // );
-      // Move map to selected location
-      //   mapRef.current.setCenter(place.geometry.location);
-      //   mapRef.current.setZoom(12);
+      if (isSearchPage) {
+        const { place_id } = place;
+        let lat = place.geometry.location.lat()
+        let lng = place.geometry.location.lng()
+        setRemoveBoundaries && setRemoveBoundaries(false)
+        router.push(
+          `/search?location=${lat},${lng}&zoom=5&placeId=${place_id}`
+        );
+      }
+      else {
+        onPlaceSelect(place);
+      }
     });
 
     return () => google.maps.event.clearInstanceListeners(autocomplete);

@@ -26,14 +26,29 @@ export default function App({ locale }) {
     }, 8500);
   }
 
+  // pass this into your LocationSelector
+  const onPlaceSelect = (place) => {
+    if (!place.geometry?.location || !place.place_id) {
+      toast.error("Could not read location");
+      return;
+    }
+    setSelectedPlace({
+      lat: place.geometry.location.lat(),
+      lng: place.geometry.location.lng(),
+      placeId: place.place_id,
+    });
+  };
+
 
   const handleGoClick = async () => {
     if (!selectedPlace) {
       toast.error("Please select a location first.");
       return;
     }
+    const { lat, lng, placeId } = selectedPlace;
+
     router.push(
-      `/search?location=${selectedPlace.lat},${selectedPlace.lng}&zoom=12`
+      `/search?location=${lat},${lng}&zoom=5&placeId=${placeId}`
     );
   };
 
@@ -47,6 +62,7 @@ export default function App({ locale }) {
   };
 
 
+
   return (
     <div
       onMouseEnter={() => {
@@ -58,7 +74,7 @@ export default function App({ locale }) {
         <div className=" w-full  mx-auto gap-2 md:w-[38rem] lg:w-[57rem] flex flex-col items-center p-4 ">
           <div className="bg-white gap-2 w-full">
             <LocationSelector
-              setSelectedPlace={setSelectedPlace}
+              onPlaceSelect={onPlaceSelect}
               className={
                 "p-2 bg-gray-200 border-2 border-gray-400 h-10 rounded-lg w-full"
               }

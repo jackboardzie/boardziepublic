@@ -11,6 +11,7 @@ export interface NearestBillboard {
     city: string;
     link: string;
     img: string;
+
 }
 
 export interface UseNearestBillboardsOptions {
@@ -23,7 +24,7 @@ export interface UseNearestBillboardsOptions {
 }
 
 export interface UseNearestBillboardsResult {
-    billboards: NearestBillboard[];
+    billboards: any[];
     loading: boolean;
     error: Error | null;
     /** manually trigger a refetch */
@@ -38,7 +39,7 @@ export default function useNearestBillboards({
     const { bounds, error: boundsError } = useUserLocationBounds(5000);
     const { user } = useAuth();
 
-    const [billboards, setBillboards] = useState<NearestBillboard[]>([]);
+    const [billboards, setBillboards] = useState<any[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<Error | null>(null);
 
@@ -96,7 +97,7 @@ export default function useNearestBillboards({
         let swLng = bounds?.swLng
         let raw = await fetchBillboards(neLat, neLng, swLat, swLng);
         Array.isArray(raw) ? raw : []
-        const formatted: NearestBillboard[] = raw.map((d: any) => {
+        const formatted: any[] = raw.map((d: any) => {
             const [lng, lat] = d?.location?.coordinates || [0, 0];
             const cityParts = [
                 d?.location?.city,
@@ -117,6 +118,7 @@ export default function useNearestBillboards({
                 city: cityParts,
                 link,
                 img,
+                ...d
             };
         });
 

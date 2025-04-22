@@ -67,6 +67,7 @@
     "react-slick": "^0.29.0",
     "react-tabs": "^6.0.0",
     "sass": "^1.57.1",
+    "simplify-js": "^1.2.4",
     "slick-carousel": "^1.8.1",
     "stripe": "^18.0.0",
     "swiper": "^8.4.7",

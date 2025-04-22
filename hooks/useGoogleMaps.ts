@@ -1,6 +1,6 @@
 import { Libraries, useJsApiLoader } from "@react-google-maps/api";
 
-const GOOGLE_MAPS_LIBRARIES: Libraries = ['places'];
+const GOOGLE_MAPS_LIBRARIES: Libraries = ['places', 'geometry'];
 
 export const useGoogleMaps = () => {
     return useJsApiLoader({

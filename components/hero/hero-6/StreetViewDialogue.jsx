@@ -3,9 +3,9 @@ import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import Button from "@/components/ui/Button";
 import DialogHeader from "./StreetViewModal/Header";
 import toast from "react-hot-toast";
-import useBillboards from "../../../hooks/useBillboards";
 import { useAuth } from "../../context/AuthContext";
 import { useMainContext } from "../../context/MainContext";
+import { useBillboardHook } from "@/components/context/BillboardContext";
 
 export default function StreetViewDialogue({
   isDialogOpen,
@@ -13,7 +13,7 @@ export default function StreetViewDialogue({
   selectedBillboard,
 }) {
   const streetViewRef = useRef(null);
-  const { likeBillboard } = useBillboards();
+  const { likeBillboard } = useBillboardHook();
   const { user } = useAuth();
   const { useModal } = useMainContext();
   const [isLiked, setIsLiked] = useState(

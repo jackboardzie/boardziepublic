@@ -4,8 +4,8 @@ import { FaHeart } from "react-icons/fa";
 import { Heart } from "lucide-react";
 import toast from "react-hot-toast";
 import { useAuth } from "../../context/AuthContext";
-import useBillboards from "../../../hooks/useBillboards";
 import { useMainContext } from "../../context/MainContext";
+import { useBillboardHook } from "@/components/context/BillboardContext";
 export default function SingleBox({
   billboard,
   isSelected,
@@ -13,14 +13,14 @@ export default function SingleBox({
   handleSidebarClick,
 }) {
   const {useModal} = useMainContext();
-  const { likeBillboard } = useBillboards();
+  const { likeBillboard } = useBillboardHook();
   const { user } = useAuth();
   const [isLiked, setIsLiked] = useState(
     user?.likedBillboards?.includes(billboard?._id)
   );
   const shareLoc = () => {
     navigator.clipboard.writeText(
-      `${process.env.NEXT_PUBLIC_FRONTED_URL}/search?billboardId=${billboard._id}`
+      `${process.env.NEXT_PUBLIC_FRONTED_URL}/search?billboardId=${billboard?._id}`
     );
     toast.success("Location Copied Successfully");
   };
@@ -32,7 +32,7 @@ export default function SingleBox({
       return;
     }
     try {
-      likeBillboard(billboard._id);
+      likeBillboard(billboard?._id);
       toast.success(
         isLiked
           ? "Billboard Unliked successfully"
@@ -46,7 +46,7 @@ export default function SingleBox({
 
   return (
     <div
-      key={billboard.id}
+      key={billboard?._id}
       className={`p-2 cursor-pointer rounded-lg mb-2 ${
         isSelected ? "bg-blue-200 text-white" : "bg-white"
       }`}
@@ -54,7 +54,7 @@ export default function SingleBox({
     >
       <div className="font-semibold flex justify-between w-full text-md text-blue-800">
         <div>
-          Location ID : <span className="">{billboard._id.slice(0, 6)}</span>
+          Location ID : <span className="">{billboard?._id?.slice(0, 6)}</span>
         </div>
         <div className="flex gap-2">
           <button
@@ -84,7 +84,7 @@ export default function SingleBox({
       <div className="flex w-full gap-2">
         <div>
           <img
-            src={`https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${billboard.location.coordinates[1]},${billboard.location.coordinates[0]}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`}
+            src={`https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${billboard?.location?.coordinates?.[1]},${billboard?.location?.coordinates?.[0]}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`}
             alt="Billboard Location"
             className="rounded-lg w-[8rem] mt-2"
           />
@@ -93,16 +93,16 @@ export default function SingleBox({
           <ul>
             <li className="font-semibold text-sm text-gray-600">
               State :{" "}
-              <span className="font-normal">{billboard.location.state}</span>
+              <span className="font-normal">{billboard?.location?.state}</span>
             </li>
             <li className="font-semibold text-sm text-gray-600">
               City :{" "}
-              <span className="font-normal">{billboard.location.city}</span>
+              <span className="font-normal">{billboard?.location?.city}</span>
             </li>
             <li className="font-semibold text-sm text-gray-600">
               Type :{" "}
               <span className="font-normal">
-                {billboard.mediaType[0] || "N/A"}
+                {billboard?.mediaType?.[0] || "N/A"}
               </span>
             </li>
             <li className="font-semibold text-sm text-gray-600">
