@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import toast from "react-hot-toast";
 
-export default function LocationSelector({ className, onPlaceSelect, isSearchPage,setRemoveBoundaries }) {
+export default function LocationSelector({ className, onPlaceSelect, isSearchPage, setRemoveBoundaries }) {
   const searchInputRef = useRef(null);
   const router = useRouter();
   const { isLoaded } = useGoogleMaps();
@@ -43,6 +43,9 @@ export default function LocationSelector({ className, onPlaceSelect, isSearchPag
         router.push(
           `/search?location=${lat},${lng}&zoom=5&placeId=${place_id}`
         );
+        if (searchInputRef.current) {
+          searchInputRef.current.value = "";
+        }
       }
       else {
         onPlaceSelect(place);

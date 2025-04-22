@@ -26,6 +26,7 @@ const defaultCenter = {
   lat: 33.4484, // Default center (Phoenix, Arizona)
   lng: -112.074,
 };
+const defaultPlaceId = "ChIJy3mhUO0SK4cRrBtKNfjHaYw" //(Phoenix, Arizona)
 
 const defaultNeLat = 33.748;
 const defaultNeLng = -111.836;
@@ -39,7 +40,6 @@ const BillboardMap = () => {
   } = useBillboardHook();
 
   const searchInputRef = useRef(null);
-  const queryClient = useQueryClient();
   const { isLoaded } = useGoogleMaps();
   const searchParams = useSearchParams();
   const isMax768 = useMediaQuery({ maxWidth: 768 })
@@ -55,12 +55,18 @@ const BillboardMap = () => {
   const [selectedMode, setSelectedMode] = useState("map");
 
   // read params
-  const locationParam = searchParams.get("location");
-  const zoomParam = searchParams.get("zoom");
-  const placeId = searchParams.get("placeId");
+  const locationParam = searchParams.get("location") ?? `${defaultCenter?.lat},${defaultCenter?.lng}`;
+  const zoomParam = searchParams.get("zoom") ?? "5"
+  const placeId = searchParams.get("placeId") ?? defaultPlaceId
 
   const [lat, lng] = locationParam.split(",").map(Number);
-  const { billboards: billboardData, isLoading, setRemoveBoundaries, removeBoundaries } = useNearbyBillboards(placeId, lat, lng, 20, 1)
+  const {
+    billboards: billboardData,
+    isLoading,
+    removeBoundaries,
+    setRemoveBoundaries,
+    setNeLat, setNeLng, setSwLat, setSwLng,
+  } = useNearbyBillboards(placeId, lat, lng, 20, 1);
 
   // const [tooltip, setTooltip] = useState({ visible: false, x: 0, y: 0, text: "" });
 
@@ -288,19 +294,63 @@ const BillboardMap = () => {
     }
   }, [locationParam, zoomParam, placeId]);
 
+  // --- inside BillboardMap, alongside your other useEffects ---
+  useEffect(() => {
+    if (!mapRef.current) return;
+
+    // 1) parse the fresh params
+    const [newLat, newLng] = locationParam.split(",").map(Number);
+    const newZoom = parseInt(zoomParam, 10);
+
+    // 2) clear any old boundary
+    clearBoundary();
+
+    // 3) recenter & zoom
+    mapRef.current.setCenter({ lat: newLat, lng: newLng });
+    mapRef.current.setZoom(newZoom);
+
+    // 4) if we have a placeId, fetch & draw that polygon again
+    if (placeId && window.google?.maps?.places) {
+      const svc = new window.google.maps.places.PlacesService(mapRef.current);
+      svc.getDetails(
+        { placeId, fields: ["name"] },
+        (place, status) => {
+          if (
+            status === window.google.maps.places.PlacesServiceStatus.OK &&
+            place.name
+          ) {
+            fetchAndDrawPolygon(mapRef.current, place.name);
+          }
+        }
+      );
+    }
+  }, [locationParam, zoomParam, placeId]);
+
+
   // 2️⃣ keep your existing handleMapIdle + markers + infoWindows …
   const handleMapIdle = useCallback(() => {
     const m = mapRef.current;
     if (!m) return;
-    const b = polygonBounds ?? m.getBounds();
-    if (!b) return;
-    updateBounds(
-      b.getNorthEast().lat(),
-      b.getNorthEast().lng(),
-      b.getSouthWest().lat(),
-      b.getSouthWest().lng()
-    );
-  }, [polygonBounds, updateBounds]);
+    const bounds = m.getBounds();
+    if (!bounds) return;
+
+    const ne = bounds.getNorthEast();
+    const sw = bounds.getSouthWest();
+
+    if (removeBoundaries) {
+      // ─── viewport mode: fetch by box
+      setNeLat(ne.lat());
+      setNeLng(ne.lng());
+      setSwLat(sw.lat());
+      setSwLng(sw.lng());
+    } else {
+      // ─── place‑mode: still fit polygon & call updateBounds(…) as you had
+      updateBounds(
+        ne.lat(), ne.lng(),
+        sw.lat(), sw.lng()
+      );
+    }
+  }, [removeBoundaries, updateBounds]);
 
   const handleInfoWindowClick = () => {
     if (!selectedBillboard) return;
@@ -358,8 +408,24 @@ const BillboardMap = () => {
 
 
   const handleRemoveBoundary = async () => {
-    clearBoundary()
-    setRemoveBoundaries(true)
+    // 1) if we have a polygon, snap the map to exactly that box
+    if (polygonBounds && mapRef.current) {
+      mapRef.current.fitBounds(polygonBounds);
+
+      // seed our viewport‐mode bounds so the first fetch happens immediately
+      const ne = polygonBounds.getNorthEast();
+      const sw = polygonBounds.getSouthWest();
+      setNeLat(ne.lat());
+      setNeLng(ne.lng());
+      setSwLat(sw.lat());
+      setSwLng(sw.lng());
+    }
+
+    // 2) now clear out the drawn boundary
+    clearBoundary();
+
+    // 3) flip us into viewport mode
+    setRemoveBoundaries(true);
   }
 
   // new effect: whenever we switch into “all data” mode, fit the map to every marker
@@ -393,7 +459,7 @@ const BillboardMap = () => {
   }, [handleRemoveBoundary, removeBoundaries])
 
 
-  if (!isLoaded || isLoading) return <div className="w-full h-[90vh] flex items-center justify-center">
+  if (!isLoaded) return <div className="w-full h-[90vh] flex items-center justify-center">
     <LuLoaderCircle className="animate-spin text-blue-500 size-[40px]" />
   </div>;
 
@@ -407,18 +473,6 @@ const BillboardMap = () => {
             "!border-2 !border-gray-400 text-sm !w-full bg-white rounded-lg max-w-[900px]"
           }
         />
-        {/* <input
-          ref={searchInputRef}
-          type="text"
-          placeholder="Search Billboard locations..."
-          className="!border-2 !border-gray-400 text-sm !w-full bg-white rounded-lg max-w-[900px]"
-          style={{
-            width: "300px",
-            padding: "5px 8px",
-            margin: "6px",
-            border: "2px solid gray",
-          }}
-        /> */}
       </div>
       <div className="flex h-[85vh]">
         <div

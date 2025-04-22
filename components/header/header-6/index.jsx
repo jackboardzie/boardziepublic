@@ -142,8 +142,8 @@ const Header1 = () => {
             className="flex items-center justify-center space-x-3 lg:w-[20%] rtl:space-x-reverse"
           >
             <img
-              src="/img/general/logo.png"
-              className="h-12"
+              src="/img/general/new-logo.png"
+              className="h-8"
               alt="Boardzie Logo"
             />
           </Link>}
