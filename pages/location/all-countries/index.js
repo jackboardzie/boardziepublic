@@ -164,21 +164,21 @@ const Home_6 = (result) => {
     </>
   );
 };
-export async function getServerSideProps(context) {
-  const host = process.env.NEXT_PUBLIC_HOST
-  let result = null
-  try{
-  let url = `${host}/api/v1/links/getRandom?branch=country&limit=40&countryLimit=20`
-  result = await axios.get(url)
-  result = result.data
-  }catch(err){
+// export async function getServerSideProps(context) {
+//   const host = process.env.NEXT_PUBLIC_HOST
+//   let result = null
+//   try{
+//   let url = `${host}/api/v1/links/getRandom?branch=country&limit=40&countryLimit=20`
+//   result = await axios.get(url)
+//   result = result.data
+//   }catch(err){
     
-  }
+//   }
   
-  return {
-    props: {
-      data: result
-    }
-  }
-}
+//   return {
+//     props: {
+//       data: result
+//     }
+//   }
+// }
 export default dynamic(() => Promise.resolve(Home_6), { ssr: false });

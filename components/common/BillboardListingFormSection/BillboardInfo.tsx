@@ -124,15 +124,14 @@ const BillboardInfo = () => {
                         <Input
                             registerProps={register("details.daily_circulation")}
                             error={errors?.details?.daily_circulation?.message}
-                            required
                             inputType='number' keyName='daily_circulation' label='Daily Effective Circulation' tooltipNote='Average number of people who can see the message in a day.' />
                         <CustomRadio
                             registerProps={register("details.illuminated")}
                             defaultValue={getValues("details.illuminated")}
                             error={errors?.details?.illuminated?.message}
-                            label='Illuminated' 
-                            keyName='illuminated' 
-                            />
+                            label='Illuminated'
+                            keyName='illuminated'
+                        />
                     </div>
                 </div>
             </div>
@@ -155,14 +154,14 @@ const BillboardInfo = () => {
                 />
             </div>
             <div>
-                <div>
-                    <div className='text-[20px] leading-[25px] text-black font-medium'>Video</div>
-                    <LineSeparator />
-                </div>
-                <Input
-                    registerProps={register("details.video_url")}
-                    error={errors?.details?.video_url?.message}
-                    keyName='video_url' label='Enter URL for a YouTube or Vimeo Video' labelClassName='font-normal' />
+                <UploadFile
+                    heading='Upload Video'
+                    description='Upload a video to showcase your listing. MP4, MOV, and WEBM formats are supported. A file size of 10MB or smaller is recommended'
+                    allowedFileExtensions=".mp4,.mov,.webm"
+                    fileType="video"
+                    MAX_FILE_COUNT={1}
+                    MAX_FILE_SIZE_MB={10}
+                />
             </div>
         </div>
     )

@@ -17,6 +17,7 @@ import Image from "next/image";
 import { LuLoaderCircle } from "react-icons/lu";
 import simplify from "simplify-js";
 import { useBillboardHook } from "@/components/context/BillboardContext";
+import SearchMapSelector from "@/components/common/Selectors/SearchMapSelector";
 const mapContainerStyle = {
   width: "100%",
   height: "100vh",
@@ -32,6 +33,7 @@ const defaultNeLat = 33.748;
 const defaultNeLng = -111.836;
 const defaultSwLat = 33.148;
 const defaultSwLng = -112.574;
+
 
 const BillboardMap = () => {
   const {
@@ -53,6 +55,21 @@ const BillboardMap = () => {
   const [selectedBillboard, setSelectedBillboard] = useState(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedMode, setSelectedMode] = useState("map");
+  const mediaTypeOptions = [
+    // {
+    //   name: "All"
+    // },
+    {
+      name: "For Rent"
+    },
+    {
+      name: "For Sale"
+    },
+    {
+      name: "Sold"
+    },
+  ]
+  const [selectedMediaType, setSelectedMediaType] = useState(mediaTypeOptions[0]?.name)
 
   // read params
   const locationParam = searchParams.get("location") ?? `${defaultCenter?.lat},${defaultCenter?.lng}`;
@@ -66,7 +83,7 @@ const BillboardMap = () => {
     removeBoundaries,
     setRemoveBoundaries,
     setNeLat, setNeLng, setSwLat, setSwLng,
-  } = useNearbyBillboards(placeId, lat, lng, 20, 1);
+  } = useNearbyBillboards(selectedMediaType, placeId, lat, lng, 20, 1);
 
   // const [tooltip, setTooltip] = useState({ visible: false, x: 0, y: 0, text: "" });
 
@@ -465,7 +482,7 @@ const BillboardMap = () => {
 
   return (
     <>
-      <div className="w-full flex bg-gray-200 justify-center px-6 items-center">
+      <div className="w-full flex bg-gray-200 justify-center px-6 items-center max-miniMobile:px-0 max-miniMobile:pr-[6px]">
         <LocationSelector
           isSearchPage={true}
           setRemoveBoundaries={setRemoveBoundaries}
@@ -473,6 +490,7 @@ const BillboardMap = () => {
             "!border-2 !border-gray-400 text-sm !w-full bg-white rounded-lg max-w-[900px]"
           }
         />
+        <SearchMapSelector className="max-miniMobile:w-[120px]" options={mediaTypeOptions} selectedValue={selectedMediaType} setSelectedValue={setSelectedMediaType} />
       </div>
       <div className="flex h-[85vh]">
         <div

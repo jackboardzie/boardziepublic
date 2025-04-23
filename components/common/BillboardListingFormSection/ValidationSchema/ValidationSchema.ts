@@ -50,7 +50,14 @@ export const validationSchema = yup.object().shape({
         distressed: yup.string().notRequired(), // expecting a 'yes' or 'no' string which you'll convert on submission
     }),
     details: yup.object().shape({
-        daily_circulation: yup.number().typeError("Must be a number").nullable().required(),
+        daily_circulation: yup
+            .number()
+            .transform((value, originalValue) => {
+                return originalValue === '' ? null : value;
+            })
+            .typeError("Must be a number")
+            .nullable()
+            .notRequired(),
         media_type: yup
             .array()
             .of(yup.string().oneOf(Object.values(MediaTypeEnum)))
@@ -59,13 +66,27 @@ export const validationSchema = yup.object().shape({
         visibility_direction: yup.string(),
         view: yup.string().nullable(),
         size: yup.object().shape({
-            width: yup.number().typeError("Must be a number").nullable().required(),
-            height: yup.number().typeError("Must be a number").nullable().required(),
+            width: yup
+                .number()
+                .transform((value, originalValue) => {
+                    return originalValue === '' ? null : value;
+                })
+                .typeError("Must be a number")
+                .nullable()
+                .required(),
+            height: yup
+                .number()
+                .transform((value, originalValue) => {
+                    return originalValue === '' ? null : value;
+                })
+                .typeError("Must be a number")
+                .nullable()
+                .required(),
         }),
         images: yup.array().of(yup.mixed()).nullable(),
         attachments: yup.array().of(yup.mixed()).nullable(),
         illuminated: yup.string().notRequired(), // you’ll convert to boolean when needed
-        video_url: yup.string().url("Invalid video URL").nullable(),
+        video_url: yup.array().of(yup.mixed()).nullable(),
     }),
     listingType: yup.string().oneOf(["rent", "sale"]).required("Listing type is required"),
 });

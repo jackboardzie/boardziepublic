@@ -140,6 +140,12 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
             });
         }
 
+        if (data.details.video_url) {
+            data.details.video_url.forEach((file) => {
+                formData.append("videos", file?.url);  // Append actual files
+            });
+        }
+
         // Serialize the details, property, and location objects as JSON strings
         formData.append("details", JSON.stringify(updatedData?.details));
         formData.append("property", JSON.stringify(updatedData?.property));

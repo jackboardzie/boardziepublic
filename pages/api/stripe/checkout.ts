@@ -11,47 +11,68 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         return res.status(405).json({ message: 'Method not allowed' });
     }
 
-    const { priceId, userId, planId, type, customerId, email, name, assetId } = req.body;
-    // console.log("assetId: ", assetId)
+    const {
+        priceId,
+        userId,
+        planId,
+        type,
+        customerId,
+        email,
+        name,
+        assetId,
+        stripeSubscriptionId
+    } = req.body;
 
     if (!userId || !planId || !email) {
         return res.status(400).json({ message: 'Invalid Credentials' });
     }
 
     try {
-        let stripeCustomerId = customerId;
 
-        if (!stripeCustomerId) {
-            const customer = await stripe.customers.create({
-                metadata: { userId },
-                email,
-                name,
+        if (!stripeSubscriptionId) {
+            let stripeCustomerId = customerId;
+            if (!stripeCustomerId) {
+                const customer = await stripe.customers.create({
+                    metadata: { userId },
+                    email,
+                    name,
+                });
+                stripeCustomerId = customer.id;
+            }
+
+            const session = await stripe.checkout.sessions.create({
+                payment_method_types: ['card'],
+                customer: stripeCustomerId,
+                line_items: [
+                    {
+                        price: priceId,
+                        quantity: 1,
+                    },
+
+                ],
+                subscription_data: {},
+                mode: 'subscription',
+                cancel_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${assetId}?success=false`,
+                success_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${assetId}?success=true`,
+                metadata: {
+                    userId,
+                    planId,
+                    type,
+                    assetId
+                },
             });
-            stripeCustomerId = customer.id;
+            return res.status(200).json({ url: session.url });
+        } else {
+            console.log("stripeSubscriptionId found")
+            const subscription = await stripe.subscriptions.retrieve(stripeSubscriptionId);
+            const itemId = subscription.items.data[0].id;
+            await stripe.subscriptions.update(stripeSubscriptionId, {
+                items: [{ id: itemId, quantity: subscription.items.data[0].quantity + 1 }],
+                proration_behavior: 'create_prorations'
+            });
+            return res.status(200).json({ url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${assetId}?success=true` });
         }
 
-        const session = await stripe.checkout.sessions.create({
-            payment_method_types: ['card'],
-            customer: stripeCustomerId,
-            line_items: [
-                {
-                    price: priceId,
-                    quantity: 1,
-                },
-
-            ],
-            mode: 'subscription',
-            cancel_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${assetId}`,
-            success_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${assetId}`,
-            metadata: {
-                userId,
-                planId,
-                type,
-                assetId
-            },
-        });
-
-        return res.status(200).json({ url: session.url });
     } catch (error: any) {
         console.error("Stripe Error: ", error.message);
         return res.status(400).json({ message: error.message });

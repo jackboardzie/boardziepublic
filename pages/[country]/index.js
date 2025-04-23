@@ -252,40 +252,40 @@ const Destinations = ({ isFind, data }) => {
     </>
   );
 };
-export async function getServerSideProps(context) {
-  let query = context.query
-  let { locale } = context
-  let isFind = false
-  let data = null
-  if (query.country) {
-    try {
+// export async function getServerSideProps(context) {
+//   let query = context.query
+//   let { locale } = context
+//   let isFind = false
+//   let data = null
+//   if (query.country) {
+//     try {
 
-      // 
-      // let getNearLocationsUrl = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getRandom?countryName=${query.country}&limit=${process.env.NEXT_PUBLIC_PERPAGE}`
-      // let res = await axios.get(getNearLocationsUrl)
-      // res = res.data
+//       // 
+//       // let getNearLocationsUrl = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getRandom?countryName=${query.country}&limit=${process.env.NEXT_PUBLIC_PERPAGE}`
+//       // let res = await axios.get(getNearLocationsUrl)
+//       // res = res.data
 
-      let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getCountry?name=${query.country}&lang=${locale}`
-      let result = await axios.get(url)
-      result = result.data
+//       let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getCountry?name=${query.country}&lang=${locale}`
+//       let result = await axios.get(url)
+//       result = result.data
 
-      data = result.data || null
-      if (result.status === 'success') {
-        isFind = true
-        // data.result = res
-      }
-    } catch (err) {
-      isFind = false
+//       data = result.data || null
+//       if (result.status === 'success') {
+//         isFind = true
+//         // data.result = res
+//       }
+//     } catch (err) {
+//       isFind = false
 
 
-    }
-  }
-  return {
-    props: {
-      isFind,
-      data
-    },
-    // fallback:false
-  }
-}
+//     }
+//   }
+//   return {
+//     props: {
+//       isFind,
+//       data
+//     },
+//     // fallback:false
+//   }
+// }
 export default dynamic(() => Promise.resolve(Destinations), { ssr: false });

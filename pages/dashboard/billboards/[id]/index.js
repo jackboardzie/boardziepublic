@@ -9,9 +9,11 @@ import { useEffect, useState } from "react";
 import { FaLocationDot } from "react-icons/fa6";
 import dynamic from "next/dynamic";
 import { useBillboardHook } from "@/components/context/BillboardContext";
+import AddMoreListingPopup from "@/components/common/AddMoreListingPopup/AddMoreListingPopup";
 
 const Index = () => {
     const router = useRouter()
+    const isSuccess = router.query.success == "true"
     const { getBillboardById } = useBillboardHook()
     const [data, setData] = useState(null)
 
@@ -60,6 +62,7 @@ const Index = () => {
                     </div>
                 </div>
             </div>
+            {data && data !== null && <AddMoreListingPopup showPopup={isSuccess} listingType={data?.listingType[0] == "Rent" ? "rent" : "sale"} />}
         </Dashboard>
     );
 };
@@ -67,8 +70,8 @@ const Index = () => {
 export default dynamic(() => Promise.resolve(Index), { ssr: false });
 
 
-const defBillingStats={
-    "active":"Active",
-    "inactive":"Inactive",
-    "not_paid":"Not Paid"
+const defBillingStats = {
+    "active": "Active",
+    "inactive": "Inactive",
+    "not_paid": "Not Paid"
 }

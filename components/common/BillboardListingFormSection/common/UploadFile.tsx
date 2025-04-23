@@ -12,10 +12,11 @@ import { MdDelete } from "react-icons/md";
 import { useFormContext, UseFormRegister } from 'react-hook-form'
 import { FormDataTypes } from '../types'
 
-const getCurrentKey = (fileType: "image" | "video" | "others"): "details.images" | "details.attachments" => {
-    let key: "details.images" | "details.attachments";
+const getCurrentKey = (fileType: "image" | "video" | "others"): "details.images" | "details.attachments" | "details.video_url" => {
+    let key: "details.images" | "details.attachments" | "details.video_url";
     if (fileType === "image") return key = "details.images";
     else if (fileType === "others") return key = "details.attachments";
+    else if (fileType === "video") return key = "details.video_url";
     else return "details.images";
 }
 
@@ -174,8 +175,8 @@ const UploadFile = ({
             <div>
                 <div className='text-[20px] leading-[25px] text-black font-medium flex items-center gap-[4px]'>
                     {heading}
-                    {(errors?.details?.images?.message || errors?.details?.attachments?.message) && (
-                        <span className='text-red-500 text-[14px] leading-[20px]'>({(errors?.details?.images?.message || errors?.details?.attachments?.message)})</span>
+                    {(errors?.details?.images?.message || errors?.details?.attachments?.message || errors?.details?.video_url?.message) && (
+                        <span className='text-red-500 text-[14px] leading-[20px]'>({(errors?.details?.images?.message || errors?.details?.attachments?.message || errors?.details?.video_url?.message)})</span>
                     )}
                 </div>
                 <LineSeparator />
@@ -234,6 +235,39 @@ const UploadFile = ({
                     })}
                 </div>
             )}
+            {fileType == "video" && selectedFiles?.length > 0 && (<div className='flex items-center gap-[10px] flex-wrap mt-2'>
+                {filePreviews.map((url, index) => (
+                    <div key={index} className="w-[100px] h-[100px] rounded-[3px] overflow-hidden shrink-0 relative z-0 bg-[#341dcb1c]">
+                        <video
+                            muted
+                            autoPlay={false}
+                            controls={false}
+                            playsInline
+                            width={100}
+                            height={100}
+                            className='relative z-[1] object-cover w-[100px] h-[100px]'
+                            controlsList='nodownload'
+                            disablePictureInPicture={true}
+                            style={{
+                                pointerEvents: "none",
+                            }}
+                        >
+                            <source src={url} type="video/mp4" />
+                            <source src={url} type="video/quicktime" /> {/* for .mov */}
+                            <source src={url} type="video/webm" />
+                            Your browser does not support the video tag.
+                        </video>
+                        <button
+                            className='absolute z-[2] top-1.5 right-1.5 p-[5px] bg-[#f8f9fa] rounded-full'
+                            type="button"
+                            onClick={() => handleDeleteFile(index)}
+                        >
+                            <MdDelete className='text-[12px] text-red-500' />
+                        </button>
+                    </div>
+
+                ))}
+            </div>)}
             <div className='mt-[20px]'>
                 {error && (
                     <div className="text-sm font-medium text-red-600 mb-2">{error}</div>
@@ -246,7 +280,7 @@ const UploadFile = ({
                     multiple
                     className="hidden"
                     onChange={handleFileChange}
-                    name={fileType == "image" ? "images" : fileType == "others" && "attachments"}
+                    name={fileType == "image" ? "images" : fileType == "others" ? "attachments" : fileType == "video" && "videos"}
                 />
             </div>
         </div>

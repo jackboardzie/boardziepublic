@@ -14,7 +14,7 @@ const defaultNeLng = -111.836;
 const defaultSwLat = 33.148;
 const defaultSwLng = -112.574;
 
-const useNearbyBillboards = (placeId?: string, lat?: number, lng?: number, limit?: number, page?: number) => {
+const useNearbyBillboards = (mediaType: string, placeId?: string, lat?: number, lng?: number, limit?: number, page?: number) => {
     const [neLat, setNeLat] = useState<number | null>(null);
     const [neLng, setNeLng] = useState<number | null>(null);
     const [swLat, setSwLat] = useState<number | null>(null);
@@ -24,11 +24,13 @@ const useNearbyBillboards = (placeId?: string, lat?: number, lng?: number, limit
     const { data, isLoading, error, refetch, isFetching } = useQuery({
         queryKey: [
             'nearbyBillboards',
+            mediaType,
             placeId, lat, lng,
             removeBoundaries, neLat, neLng, swLat, swLng,
             limit, page
         ],
         queryFn: () => fetchNearbyBillboards({
+            mediaType,
             placeId,
             lat,
             lng,

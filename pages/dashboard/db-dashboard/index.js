@@ -134,12 +134,12 @@ const index = ({ host }) => {
     </Dashboard>
   );
 };
-export async function getServerSideProps() { 
-  const host = process.env.NEXT_PUBLIC_HOST
-  return {
-    props: {
-      host
-    }
-  }
-}
+// export async function getServerSideProps() { 
+//   const host = process.env.NEXT_PUBLIC_HOST
+//   return {
+//     props: {
+//       host
+//     }
+//   }
+// }
 export default index;

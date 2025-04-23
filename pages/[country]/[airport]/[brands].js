@@ -290,47 +290,47 @@ const Destinations = ({ isFind, data }) => {
         </>
     );
 };
-export async function getServerSideProps(context) {
-    let query = context.query
-    let isFind = false
-    let {locale} = context
-    let data = null
-    if (query.country && query.airport) {
-        try {
-            if (query.airport != 'company' && query.airport != 'brands') {
-                let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getBrands?name=${query.brands}&airport=${query.airport}&country=${query.country}&lang=${locale}`
-                let result = await axios.get(url)
-                result = result.data
-                data = result.data || null
-                if (result.status === 'success') {
-                    isFind = true
-                    data.bname = query.brands
-                }
-            }
-            else {
-                let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getCountryBrands?name=${query.brands}&country=${query.country}&lang=${locale}`
-                let result = await axios.get(url)
-                result = result.data
+// export async function getServerSideProps(context) {
+//     let query = context.query
+//     let isFind = false
+//     let {locale} = context
+//     let data = null
+//     if (query.country && query.airport) {
+//         try {
+//             if (query.airport != 'company' && query.airport != 'brands') {
+//                 let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getBrands?name=${query.brands}&airport=${query.airport}&country=${query.country}&lang=${locale}`
+//                 let result = await axios.get(url)
+//                 result = result.data
+//                 data = result.data || null
+//                 if (result.status === 'success') {
+//                     isFind = true
+//                     data.bname = query.brands
+//                 }
+//             }
+//             else {
+//                 let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getCountryBrands?name=${query.brands}&country=${query.country}&lang=${locale}`
+//                 let result = await axios.get(url)
+//                 result = result.data
                 
-                data = result.data || null
-                if (result?.status === 'success') {
-                    isFind = true
-                    data.bname = query?.brands
-                }
-            }
-        } catch (err) {
+//                 data = result.data || null
+//                 if (result?.status === 'success') {
+//                     isFind = true
+//                     data.bname = query?.brands
+//                 }
+//             }
+//         } catch (err) {
             
-            isFind = false
-            //   
-        }
-    }
+//             isFind = false
+//             //   
+//         }
+//     }
 
-    return {
-        props: {
-            isFind,
-            data
-        }
-    }
-}
+//     return {
+//         props: {
+//             isFind,
+//             data
+//         }
+//     }
+// }
 // export default dynamic(() => Promise.resolve(Destinations), { ssr: false });
 export default Destinations

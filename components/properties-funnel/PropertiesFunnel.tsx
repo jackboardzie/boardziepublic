@@ -76,21 +76,22 @@ const PropertiesFunnel = () => {
                 let email = user?.email
                 let userId = user?._id
                 let customerId = user?.stripeCustomerId
+                const stripeSubscriptionId = user?.stripeSubscriptionId
                 let type = "quarterly"
                 let assetId = res?.data?._id
-                // alert(assetId)
-                const response = await axios.post(`/api/stripe/checkout`, {
-                    priceId, userId, planId, type, email, customerId, name, assetId
+
+                let response = await axios.post(`/api/stripe/checkout`, {
+                    priceId, userId, planId, type, email, customerId, name, assetId, stripeSubscriptionId
                 });
                 // console.log("Response: ", response)
-                const { url } = await response.data;
+                const { url } = await response?.data;
+                console.log("response: ", response)
                 if (url) {
                     setIsLoading(false)
                     window.location.href = url;
 
-                    // Reset the form fields to default values after success
                     methodsA.reset({
-                        listingType: saleType, // Reset to your default values if needed
+                        listingType: saleType,
                     });
                 } else {
                     setIsLoading(false)
@@ -134,6 +135,11 @@ const PropertiesFunnel = () => {
         if (data.details.attachments) {
             data.details.attachments.forEach((file) => {
                 formData.append("attachments", file?.url);  // Append actual files
+            });
+        }
+        if (data.details.video_url) {
+            data.details.video_url.forEach((file) => {
+                formData.append("videos", file?.url);  // Append actual files
             });
         }
 

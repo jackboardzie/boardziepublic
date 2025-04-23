@@ -44,9 +44,10 @@ const PlansPopup = ({
         let assetId = billboardId
         let planId = plan?._id
         let priceId = plan?.priceId
+        const stripeSubscriptionId = user?.stripeSubscriptionId
         // alert(assetId)
         const response = await axios.post(`/api/stripe/checkout`, {
-            priceId, userId, planId, type, email, customerId, name, assetId
+            priceId, userId, planId, type, email, customerId, name, assetId,stripeSubscriptionId
         });
         // console.log("Response: ", response)
         const { url } = await response.data;

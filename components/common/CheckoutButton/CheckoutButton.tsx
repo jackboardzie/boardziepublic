@@ -16,10 +16,11 @@ const CheckoutButton = ({ planId, priceId }: { planId: string, priceId: string }
             let email = user?.email
             let userId = user?._id
             let customerId = user?.stripeCustomerId
+            const stripeSubscriptionId = user?.stripeSubscriptionId
             let type = "quarterly"
             setLoading(true);
             const stripe = await stripePromise;
-            const response = await axios.post(`/api/stripe/checkout`, { priceId, userId, planId, type, email, customerId, name });
+            const response = await axios.post(`/api/stripe/checkout`, { priceId, userId, planId, type, email, customerId, name, stripeSubscriptionId });
             console.log("Response: ", response)
             const { url } = await response.data;
             if (url) {

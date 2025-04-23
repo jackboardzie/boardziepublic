@@ -6,9 +6,9 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
-import { OptionsType } from './types'
+import { OptionsType } from '../../my-listings/types'
 import { cn } from '@/lib/utils'
-import CustomTooltip from '../ui/Tooltip/CustomTooltip'
+import CustomTooltip from '../../ui/Tooltip/CustomTooltip'
 
 
 const ActionButton = ({

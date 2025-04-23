@@ -36,7 +36,10 @@ export interface FormDataTypes {
             name: string
         }[];
         illuminated: string
-        video_url?: string
+        video_url?: {
+            url: string | File,
+            name: string
+        }[]
     };
     listingType: "rent" | "sale"
 
