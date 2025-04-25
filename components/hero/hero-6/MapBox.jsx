@@ -3,9 +3,9 @@ import React, { useState, useRef, useCallback, useEffect } from "react";
 import {
   GoogleMap,
   Marker,
+  OverlayView,
   InfoWindow
 } from "@react-google-maps/api";
-import { useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from "next/navigation";
 import useNearbyBillboards from "@/hooks/useNearbyBillboards";
 import SingleBox from "./SingleBox";
@@ -18,6 +18,7 @@ import { LuLoaderCircle } from "react-icons/lu";
 import simplify from "simplify-js";
 import { useBillboardHook } from "@/components/context/BillboardContext";
 import SearchMapSelector from "@/components/common/Selectors/SearchMapSelector";
+import { IoClose } from "react-icons/io5";
 const mapContainerStyle = {
   width: "100%",
   height: "100vh",
@@ -29,23 +30,16 @@ const defaultCenter = {
 };
 const defaultPlaceId = "ChIJy3mhUO0SK4cRrBtKNfjHaYw" //(Phoenix, Arizona)
 
-const defaultNeLat = 33.748;
-const defaultNeLng = -111.836;
-const defaultSwLat = 33.148;
-const defaultSwLng = -112.574;
-
-
 const BillboardMap = () => {
   const {
     getBillboardById,
     updateBounds, // ✅ Updated hook function
   } = useBillboardHook();
-
-  const searchInputRef = useRef(null);
   const { isLoaded } = useGoogleMaps();
   const searchParams = useSearchParams();
   const isMax768 = useMediaQuery({ maxWidth: 768 })
-
+  const [neVertex, setNeVertex] = useState(null);
+  const btnOverlayRef = useRef(null);
   const mapRef = useRef(null);;
   const dataLayerRef = useRef(null);
   // ← NEW: store the google.maps.Polygon for point‑in‑poly tests
@@ -80,66 +74,18 @@ const BillboardMap = () => {
   const {
     billboards: billboardData,
     isLoading,
+    totalCount: totalBillboardsData,
     removeBoundaries,
     setRemoveBoundaries,
     setNeLat, setNeLng, setSwLat, setSwLng,
-  } = useNearbyBillboards(selectedMediaType, placeId, lat, lng, 20, 1);
-
-  // const [tooltip, setTooltip] = useState({ visible: false, x: 0, y: 0, text: "" });
-
-  // const handleMapClick = (e) => {
-  //   // if we have no polygon drawn, nothing to remove
-  //   if (!polygonRef.current) return;
-
-  //   const clickedLatLng = e.latLng; // a google.maps.LatLng
-  //   const google = window.google;
-
-  //   // containsLocation returns true if the click was INSIDE the polygon
-  //   const inside = google.maps.geometry.poly.containsLocation(
-  //     clickedLatLng,
-  //     polygonRef.current
-  //   );
-
-  //   if (!inside) {
-  //     // clicked outside → clear polygon and refetch all
-  //     handleRemoveBoundary();
-  //   }
-  // };
-
-  // const handleMapMouseMove = (e) => {
-  //   if (!e.domEvent || !e.latLng) return;
-  //   const { clientX, clientY } = e.domEvent;
-
-  //   // If we have a polygon, and the cursor is INSIDE it, hide tooltip
-  //   if (
-  //     polygonRef.current &&
-  //     window.google.maps.geometry.poly.containsLocation(
-  //       e.latLng,
-  //       polygonRef.current
-  //     )
-  //   ) {
-  //     setTooltip((t) => t.visible ? { ...t, visible: false } : t);
-  //     return;
-  //   }
-
-  //   // Otherwise show it just offset from the pointer
-  //   setTooltip({
-  //     visible: true,
-  //     x: clientX + 10,
-  //     y: clientY + 10,
-  //     text: "Click outside to remove boundary",
-  //   });
-  // };
-
-  // const handleMapMouseOut = () => {
-  //   setTooltip((t) => (t.visible ? { ...t, visible: false } : t));
-  // };
+  } = useNearbyBillboards(selectedMediaType, placeId, lat, lng, 100, 1);
 
   // helper: clear any existing boundary layer
   const clearBoundary = () => {
     dataLayerRef.current?.setMap(null);
     polygonRef.current = null;
     setPolygonBounds(null);
+    setNeVertex(null);
   };
 
   const handleMarkerClick = (billboard) => {
@@ -186,44 +132,47 @@ const BillboardMap = () => {
           geometry: geojson,
         });
         dataLayer.setStyle({
-          strokeColor: "#0000FF",
+          strokeColor: "Black",
           strokeWeight: 2,
-          fillOpacity: 0,
+          fillOpacity: 0.1,
+          fillColor: 'Black'
         });
         dataLayerRef.current = dataLayer;
 
-        // — build Polygon paths
+        // build raw coords array
         let paths = [];
         if (geojson.type === "Polygon") {
-          paths = [
-            geojson?.coordinates[0].map(([lng, lat]) => ({ lat, lng })),
-          ];
-        }
-        else if (geojson.type === "MultiPolygon") {
-          paths = geojson.coordinates.map((poly) =>
-            poly[0].map(([lng, lat]) => ({ lat, lng }))
-          );
+          paths = [geojson.coordinates[0].map(([lng, lat]) => ({ lat, lng }))];
+        } else {
+          paths = geojson.coordinates.map(poly => poly[0].map(([lng, lat]) => ({ lat, lng })));
         }
 
-        let simplified = simplify(paths, 0.009, true);
-        if (simplified.length < 3) {  // Fallback to original data if simplified is invalid
-          console.warn("Simplified coordinates too few, using original data.");
-          simplified = paths;
-        }
-        const simplifiedCoordinates = simplified.map(([lng, lat]) => ({ lat, lng }))
-        // console.log("simplifiedCoordinates: ", simplifiedCoordinates)
-        // Create a Google Map Polygon with the simplified coordinates
+        // simplify the outer ring only
+        let simplified = simplify(paths[0], 0.02, false);
+        if (simplified.length < 3) simplified = paths[0];
+
+        // compute the “true” NE vertex of the simplified ring:
+        let neVertex = simplified.reduce((best, pt) => {
+          if (!best) return pt;
+          // pick the point with the larger latitude; if tie, larger longitude
+          if (pt.lat > best.lat || (pt.lat === best.lat && pt.lng > best.lng)) {
+            return pt;
+          }
+          return best;
+        }, null);
+
+        setNeVertex(neVertex);
+
+        // keep an invisible polygon for future hit‐tests if you like
         polygonRef.current = new google.maps.Polygon({
-          paths: simplifiedCoordinates,
+          paths: simplified,
           strokeWeight: 0,
           fillOpacity: 0,
         });
 
-        // polygonRef.current.setMap(map);
-
-        // — compute its bounds
+        // finally fit & update bounds
         const bounds = new google.maps.LatLngBounds();
-        paths.flat().forEach((pt) => bounds.extend(pt));
+        paths.flat().forEach(pt => bounds.extend(pt));
         setPolygonBounds(bounds);
 
         // — fit map to that boundary
@@ -354,56 +303,20 @@ const BillboardMap = () => {
     const ne = bounds.getNorthEast();
     const sw = bounds.getSouthWest();
 
-    if (removeBoundaries) {
-      // ─── viewport mode: fetch by box
-      setNeLat(ne.lat());
-      setNeLng(ne.lng());
-      setSwLat(sw.lat());
-      setSwLng(sw.lng());
-    } else {
-      // ─── place‑mode: still fit polygon & call updateBounds(…) as you had
-      updateBounds(
-        ne.lat(), ne.lng(),
-        sw.lat(), sw.lng()
-      );
-    }
+    setNeLat(ne.lat());
+    setNeLng(ne.lng());
+    setSwLat(sw.lat());
+    setSwLng(sw.lng());
+    updateBounds(
+      ne.lat(), ne.lng(),
+      sw.lat(), sw.lng()
+    );
   }, [removeBoundaries, updateBounds]);
 
   const handleInfoWindowClick = () => {
     if (!selectedBillboard) return;
     setIsDialogOpen(true);
   };
-
-  // const handleMapLoad = useCallback((map) => {
-  //   mapRef.current = map;
-
-  //   // Use Google Geolocation API instead of navigator.geolocation
-  //   fetch(
-  //     `https://www.googleapis.com/geolocation/v1/geolocate?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`,
-  //     {
-  //       method: "POST",
-  //     }
-  //   )
-  //     .then((response) => response.json())
-  //     .then((data) => {
-  //       if (data.location) {
-  //         const userLat = data.location.lat;
-  //         const userLng = data.location.lng;
-
-  //         const bounds = new google.maps.LatLngBounds(
-  //           { lat: userLat - 0.05, lng: userLng - 0.05 }, // SW
-  //           { lat: userLat + 0.05, lng: userLng + 0.05 } // NE
-  //         );
-
-  //         map.fitBounds(bounds);
-  //       } else {
-  //         console.error("Failed to get location from Geolocation API.");
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       console.error("Error calling Geolocation API:", error);
-  //     });
-  // }, []);
 
   const fetchBillboardById = async (id) => {
     try {
@@ -482,7 +395,7 @@ const BillboardMap = () => {
 
   return (
     <>
-      <div className="w-full flex bg-gray-200 justify-center px-6 items-center max-miniMobile:px-0 max-miniMobile:pr-[6px]">
+      <div className="w-full flex bg-gray-200 justify-center px-6 items-center">
         <LocationSelector
           isSearchPage={true}
           setRemoveBoundaries={setRemoveBoundaries}
@@ -490,7 +403,7 @@ const BillboardMap = () => {
             "!border-2 !border-gray-400 text-sm !w-full bg-white rounded-lg max-w-[900px]"
           }
         />
-        <SearchMapSelector className="max-miniMobile:w-[120px]" options={mediaTypeOptions} selectedValue={selectedMediaType} setSelectedValue={setSelectedMediaType} />
+        <SearchMapSelector className="h-[40px] max-miniMobile:w-[120px]" options={mediaTypeOptions} selectedValue={selectedMediaType} setSelectedValue={setSelectedMediaType} />
       </div>
       <div className="flex h-[85vh]">
         <div
@@ -501,7 +414,7 @@ const BillboardMap = () => {
             <h2 className="text-md font-bold text-blue-800 mb-4">
               Billboards & OOH Advertising Locations
             </h2>
-            <p className="text-sm">{billboardData?.length} Locations</p>
+            <p className="text-sm">Displaying {billboardData?.length} out of {totalBillboardsData} Locations</p>
           </div>
           <div className="px-[1rem]">
             {selectedBillboard?._id && (
@@ -524,19 +437,6 @@ const BillboardMap = () => {
         </div>
 
         <div className={`${selectedMode == "map" ? "flex " : "hidden"} w-full`}>
-          {/* {tooltip.visible && (
-            <div
-              className="pointer-events-none bg-white px-2 py-1 text-xs rounded shadow max-w-[150px] text-center"
-              style={{
-                position: "fixed",
-                left: tooltip.x,
-                top: tooltip.y,
-                zIndex: 9999,
-              }}
-            >
-              {tooltip.text}
-            </div>
-          )} */}
           <GoogleMap
             mapContainerStyle={mapContainerStyle}
             defaultCenter={defaultCenter}
@@ -547,9 +447,6 @@ const BillboardMap = () => {
             }}
             onLoad={handleMapLoad}
             onIdle={handleMapIdle} // ✅ Fetch data when map stops moving
-          // onClick={handleMapClick}         // your outside-click handler
-          // onMouseIn={handleMapMouseMove}
-          // onMouseOut={handleMapMouseOut}
           >
             {billboardData && billboardData?.map((billboard) => (
               <Marker
@@ -625,12 +522,24 @@ const BillboardMap = () => {
                 </div>
               </InfoWindow>
             )}
+            {!removeBoundaries && neVertex && (
+              <OverlayView
+                position={neVertex}
+                mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
+              >
+                <div
+                  onClick={handleRemoveBoundary}
+                  className="w-[40px] h-[40px] flex items-center justify-center bg-black text-white rounded-full p-1 shadow-lg cursor-pointer"
+                >
+                  <IoClose className="size-[30px]" />
+                </div>
+              </OverlayView>
+            )}
+            {/* {!removeBoundaries && <button onClick={() => handleRemoveBoundary()} className="!text-black/90 px-[20px] h-[40px] flex items-center justify-center bg-white absolute m-[10px] right-[60px] shadow-md cursor-pointer hover:!text-black max-mobile:bottom-[190px] max-mobile:left-[0px] max-mobile:right-auto">Remove Boundary</button>} */}
+          </GoogleMap >
 
-            {!removeBoundaries && <button onClick={() => handleRemoveBoundary()} className="!text-black/90 px-[20px] h-[40px] flex items-center justify-center bg-white absolute m-[10px] right-[60px] shadow-md cursor-pointer hover:!text-black max-mobile:bottom-[190px] max-mobile:left-[0px] max-mobile:right-auto">Remove Boundary</button>}
-          </GoogleMap>
-
-        </div>
-      </div>
+        </div >
+      </div >
       <div className="mt-28 mb:mt-[0rem]">
         <div className=" md:hidden fixed w-full bottom-0 flex p-2 bg-blue-700 text-white">
           <button

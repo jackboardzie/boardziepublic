@@ -35,3 +35,14 @@ export function formatDate(isoDate) {
 
   return date.toLocaleDateString('en-US', options);
 }
+
+
+export function downloadDocumentFast(url, filename) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;    // this tells the browser “save as”
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}

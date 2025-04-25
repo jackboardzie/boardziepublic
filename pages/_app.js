@@ -22,6 +22,8 @@ import "../i18n";
 import { appWithTranslation, useTranslation } from "next-i18next";
 import axios from "axios";
 import { BillboardContextProvider } from "@/components/context/BillboardContext";
+import { TypingProvider } from "@/components/context/TypingContext";
+import { SocketProvider } from "@/components/context/SocketContext";
 if (typeof window !== "undefined") {
   require("bootstrap/dist/js/bootstrap");
 }
@@ -35,24 +37,25 @@ function App({ Component, pageProps, user }) {
     });
   }, []);
 
-  useEffect(() => {
-    console.log("user", user);
-  }, [user]);
   return (
     <main>
       <QueryClientProvider client={queryClient}>
         <AuthProvider initialUser={user}>
           <HookContextProvider>
             <BillboardContextProvider>
-              <NoteState>
-                <MainContextProvider>
-                  <Alert />
-                  <Component {...pageProps} />
-                  <ModalProvider />
-                  <Toaster position="bottom-right" />
-                  <SrollTop />
-                </MainContextProvider>
-              </NoteState>
+              <SocketProvider>
+                <NoteState>
+                  <MainContextProvider>
+                    <TypingProvider>
+                      <Alert />
+                      <Component {...pageProps} />
+                      <ModalProvider />
+                      <Toaster position="bottom-right" />
+                      <SrollTop />
+                    </TypingProvider>
+                  </MainContextProvider>
+                </NoteState>
+              </SocketProvider>
             </BillboardContextProvider>
           </HookContextProvider>
         </AuthProvider>

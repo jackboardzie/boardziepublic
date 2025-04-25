@@ -24,7 +24,7 @@
       "**/*.jsx",
       "components/hero/hero-6/MainFilterSearchBox_working.js",
       "pages/dashboard/billboards/[id]/index.js"
-    ],
+, "lib/socket.ts"    ],
     "exclude": ["node_modules"]
   }
   

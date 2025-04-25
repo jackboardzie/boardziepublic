@@ -69,6 +69,7 @@
     "sass": "^1.57.1",
     "simplify-js": "^1.2.4",
     "slick-carousel": "^1.8.1",
+    "socket.io-client": "^4.8.1",
     "stripe": "^18.0.0",
     "swiper": "^8.4.7",
     "tailwind-merge": "^3.0.2",

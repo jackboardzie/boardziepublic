@@ -8,13 +8,6 @@ const Sidebar = () => {
   const router = useRouter();
   const { setAuthUser, user } = useAuth();
 
-  let myListingSection = user?.userType == "signOwner" ? {
-    id: 2,
-    icon: "/img/dashboard/sidebar/booking.svg",
-    name: "My Listings",
-    routePath: "/dashboard/my-listings",
-
-  } : undefined
 
   const sidebarContent = [
     {
@@ -23,7 +16,12 @@ const Sidebar = () => {
       name: "Home",
       routePath: "/",
     },
-    { ...myListingSection },
+    {
+      id: 2,
+      icon: "/img/dashboard/sidebar/booking.svg",
+      name: "My Listings",
+      routePath: "/dashboard/my-listings",
+    },
     {
       id: 3,
       icon: "/img/dashboard/sidebar/booking.svg",
@@ -45,42 +43,47 @@ const Sidebar = () => {
   ];
   return (
     <div className="sidebar -dashboard">
-      {sidebarContent.map((item) => (
-        <div className="sidebar__item" key={item.id}>
-          <div
-            className={`${isActiveLink(item.routePath, router.asPath) ? "-is-active" : ""
-              } sidebar__button `}
-          >
-            {item.routePath && <Link
-              href={item.routePath}
-              className="d-flex items-center text-15 lh-1 fw-500"
+      {sidebarContent.map((item) => {
+        if (user?.userType === "advertiser" && item.name === "My Listings") {
+          return null;
+        }
+        return (
+          <div className="sidebar__item" key={item.id} >
+            <div
+              className={`${isActiveLink(item.routePath, router.asPath) ? "-is-active" : ""
+                } sidebar__button `}
             >
-              <Image
-                width={20}
-                height={20}
-                src={item.icon}
-                alt="image"
-                className="mr-15"
-              />
-              {item.name}
-            </Link>}
-            {item.function && <button
-              onClick={() => { item.function(setAuthUser) }}
-              className="d-flex items-center text-15 lh-1 fw-500"
-            >
-              <Image
-                width={20}
-                height={20}
-                src={item.icon}
-                alt="image"
-                className="mr-15"
-              />
-              {item.name}
-            </button>}
+              {item.routePath && <Link
+                href={item.routePath}
+                className="d-flex items-center text-15 lh-1 fw-500"
+              >
+                <Image
+                  width={20}
+                  height={20}
+                  src={item.icon}
+                  alt="image"
+                  className="mr-15"
+                />
+                {item.name}
+              </Link>}
+              {item.function && <button
+                onClick={() => { item.function(setAuthUser) }}
+                className="d-flex items-center text-15 lh-1 fw-500"
+              >
+                <Image
+                  width={20}
+                  height={20}
+                  src={item.icon}
+                  alt="image"
+                  className="mr-15"
+                />
+                {item.name}
+              </button>}
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
+        )
+      })}
+    </div >
   );
 };
 

@@ -75,14 +75,14 @@ export default function App({ locale }) {
           <div className="bg-white gap-2 w-full">
             <LocationSelector
               onPlaceSelect={onPlaceSelect}
-              className={
-                "p-2 bg-gray-200 border-2 border-gray-400 h-10 rounded-lg w-full"
-              }
+              // className={
+              //   // "p-2 bg-gray-200 border-2 border-gray-400 h-10 rounded-lg w-full"
+              // }
             />
           </div>
           <div className="flex items-center justify-center gap-[10px]">
             <PrimaryButton title="Go!" type="button" onClick={handleGoClick} className="w-[110px] h-max px-[14px] py-[5px]" />
-            <PrimaryButton title="Explore" type="button" onClick={handleExploreClick} className="w-[110px] h-max px-[14px] py-[5px]" />
+            <PrimaryButton title="Random" type="button" onClick={handleExploreClick} className="w-[110px] h-max px-[14px] py-[5px]" />
           </div>
         </div>
       </div>

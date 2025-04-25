@@ -26,7 +26,7 @@ const SearchMapSelector = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false)
     return (
-        <div className='flex items-center gap-[8px]'>
+        <div className='flex items-center gap-[8px] m-[6px]'>
             <Select open={isOpen} onOpenChange={setIsOpen} defaultValue={selectedValue} onValueChange={setSelectedValue}>
                 <SelectTrigger className={cn(`w-[140px] font-medium bg-white border-2 border-solid !border-[#9ca3af] !rounded-lg`, className, " !text-[16px] !leading-[22px] select-none")}>
                     <SelectValue>{selectedValue}</SelectValue>

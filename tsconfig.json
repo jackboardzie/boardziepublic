@@ -20,6 +20,6 @@
     "incremental": true,
     "module": "esnext"
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "components/hero/hero-6/MainFilterSearchBox_working.js", "pages/dashboard/billboards/[id]/index.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "components/hero/hero-6/MainFilterSearchBox_working.js", "pages/dashboard/billboards/[id]/index.js", "components/context/TypingContext.js"],
   "exclude": ["node_modules"]
 }

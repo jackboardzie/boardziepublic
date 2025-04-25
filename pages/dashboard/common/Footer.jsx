@@ -1,6 +1,6 @@
 import React from "react";
 
-function Footer() {
+function Footer({ className='' }) {
   const linksData = [
     { label: "Privacy", url: "#" },
     { label: "Terms", url: "#" },
@@ -8,7 +8,7 @@ function Footer() {
   ];
 
   return (
-    <footer className="footer -dashboard mt-60">
+    <footer className={`footer -dashboard mt-60 ${className}`}>
       <div className="footer__row row y-gap-10 items-center justify-between">
         <div className="col-auto">
           <div className="row y-gap-20 items-center">
