@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { hotelsData } from "@/data/hotels";
+import { hotelsData } from "@/components/data/hotels";
 import SingleBox from "./SingleBox";
 import { useEffect, useState } from "react";
 import { useBillboardHook } from "@/components/context/BillboardContext";

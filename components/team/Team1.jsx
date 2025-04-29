@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Slider from "react-slick";
-import teamData from "../../data/teamData";
+import teamData from "../data/teamData";
 
 const Team1 = () => {
   var settings = {

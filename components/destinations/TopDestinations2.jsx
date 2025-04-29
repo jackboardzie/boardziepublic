@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper";
-import { destinations4 } from "../../data/desinations";
+import { destinations4 } from "../data/desinations";
 import Image from "next/image";
 
 const TopDestinations2 = () => {

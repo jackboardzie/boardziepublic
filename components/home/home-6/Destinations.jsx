@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useState } from "react";
-import { destinations1 } from "../../../data/desinations";
+import { destinations1 } from "../../data/desinations";
 import { useRouter } from "next/router";
 const billboardLocations = [
   { name: "Times Square, New York City, NY", billboards: 50 },

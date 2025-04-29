@@ -14,7 +14,7 @@ const App = () => {
   const [currentStep, setCurrentStep] = useState(3);
 
   useEffect(() => {
-    console.log("User is ", user);
+    // console.log("User is ", user);
     if (user) {
       if (params.get("token")) {
         document.cookie = `authToken=` + params.get("token");

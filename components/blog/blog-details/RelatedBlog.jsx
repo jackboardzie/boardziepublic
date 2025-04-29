@@ -1,5 +1,5 @@
 import Image from "next/image";
-import blogsData from "../../../data/blogs";
+import blogsData from "../../data/blogs";
 
 const RelatedBlog = () => {
   return (

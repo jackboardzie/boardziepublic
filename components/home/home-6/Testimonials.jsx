@@ -3,7 +3,7 @@ import React, { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Thumbs } from "swiper";
 import "swiper/css/thumbs";
-import { testimonial2 } from "../../../data/testimonialData";
+import { testimonial2 } from "../../data/testimonialData";
 
 export default function Testimonials() {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);

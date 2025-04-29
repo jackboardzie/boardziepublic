@@ -20,7 +20,8 @@ interface contextProps {
     isSendingMessage: boolean;
     sendMessage: UseMutateFunction<any, Error, SendMessagePayload, unknown>;
     isMessageSent: boolean;
-    handleTyping: (conversationId: string, senderId: string, recipientId: string, isTyping: boolean) => void
+    handleTyping: (conversationId: string, senderId: string, recipientId: string, isTyping: boolean) => void;
+    setOpponentId: (val:string)=>void
 }
 
 export const HookContext = createContext<contextProps | null>(null);
@@ -30,7 +31,7 @@ export const useHooks = () => {
 export const HookContextProvider = ({ children }: { children: ReactNode; }) => {
     let { plans, loading } = usePlans();
     const { billboards } = useNearestBillboards()
-    const { data: conversationData, isLoading: conversationLoading, selectedConversationId, setSelectedConversationId } = useConversationMessages()
+    const { data: conversationData, isLoading: conversationLoading, selectedConversationId, setSelectedConversationId, setOpponentId } = useConversationMessages()
     const { isSendingMessage, sendMessage, isMessageSent, handleTyping } = useSendMessage()
     let value: contextProps = {
         plans,
@@ -43,7 +44,8 @@ export const HookContextProvider = ({ children }: { children: ReactNode; }) => {
         isSendingMessage,
         sendMessage,
         isMessageSent,
-        handleTyping
+        handleTyping,
+        setOpponentId
     }
     return <HookContext.Provider value={value}>{children}</HookContext.Provider>;
 };

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import blogsData from "../../data/blogs";
+import blogsData from "../data/blogs";
 import BlogPagination from "./BlogPagination";
 
 const Blog1 = () => {

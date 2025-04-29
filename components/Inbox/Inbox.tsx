@@ -15,6 +15,7 @@ import toast from 'react-hot-toast'
 import { useTyping } from '../context/TypingContext'
 import ApiService from '@/lib/Service'
 import { MdDelete } from 'react-icons/md'
+import { useSearchParams } from "next/navigation";
 import {
     AiOutlineFilePdf,
     AiOutlineFileWord,
@@ -60,13 +61,15 @@ const Inbox = () => {
         conversationData,
         conversationLoading,
         selectedConversationId,
+        setSelectedConversationId,
         sendMessage,
         isSendingMessage,
         isMessageSent,
-        handleTyping
+        handleTyping,
+        setOpponentId
     } = useHooks();
     const { user } = useAuth()
-
+    const searchParams = useSearchParams();
     const { setTyping } = useTyping();
 
     const [messageContent, setMessageContent] = useState('');
@@ -131,6 +134,14 @@ const Inbox = () => {
         }
     }, [selectedConversationId]);
 
+    useEffect(() => {
+        const convId = searchParams.get("convId")
+        const opponentId = searchParams.get("ownerId")
+        if (convId && opponentId) {
+            setSelectedConversationId(convId)
+            setOpponentId(opponentId)
+        }
+    }, [])
 
     const handleSend = () => {
         if (!messageContent.trim() || !selectedConversationId) {
@@ -340,7 +351,7 @@ const Inbox = () => {
                                                                             // document
                                                                             return (
                                                                                 <div
-                                                                                    onClick={() => downloadDocumentFast(file?.url!,file?.name!)}
+                                                                                    onClick={() => downloadDocumentFast(file?.url!, file?.name!)}
                                                                                     key={i}
                                                                                     className={`${cellClass} h-[100px] border bg-slate-100 rounded flex flex-col items-center justify-center p-2 cursor-pointer`}
                                                                                 >

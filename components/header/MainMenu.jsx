@@ -5,7 +5,7 @@ import {
   blogItems,
   pageItems,
   dashboardItems,
-} from "../../data/mainMenuData";
+} from "../data/mainMenuData";
 import CategoriesMegaMenu from "./CategoriesMegaMenu";
 import {
   isActiveParent,

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Slider from "react-slick";
-import { testimonial1 } from "../../data/testimonialData";
+import { testimonial1 } from "../data/testimonialData";
 
 const Testimonial = () => {
   var settings = {

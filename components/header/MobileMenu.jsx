@@ -15,7 +15,7 @@ import {
   pageItems,
   dashboardItems,
   categorieMobileItems,
-} from "../../data/mainMenuData";
+} from "../data/mainMenuData";
 import {
   isActiveLink,
   isActiveParent,

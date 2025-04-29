@@ -1,6 +1,6 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper";
-import { destinations2 } from "../../../data/desinations";
+import { destinations2 } from "../../data/desinations";
 import Link from "next/link";
 import Image from "next/image";
 

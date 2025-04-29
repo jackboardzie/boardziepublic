@@ -46,3 +46,18 @@ export function downloadDocumentFast(url, filename) {
   link.click();
   link.remove();
 }
+
+export function getDaysSince(date) {
+  if (!date) return null; // handle invalid case
+
+  const createdDate = new Date(date); // ensure it's a Date object
+  const today = new Date();
+
+  // Calculate the time difference in milliseconds
+  const timeDifference = today - createdDate;
+
+  // Convert milliseconds to days
+  const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+
+  return daysDifference;
+}

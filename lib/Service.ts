@@ -24,37 +24,38 @@ class ApiService {
     try {
       const response: AxiosResponse<T> = await axios.get(`${BASE_URL}${endpoint}`, {
         headers: this.getHeaders(),
-        withCredentials:true,
+        withCredentials: true,
         timeout: 30000,
+        params
       });
       return response.data;
-    } catch (error:any) {
+    } catch (error: any) {
       return this.handleError(error);
     }
   }
 
-  public static async post<T>(endpoint: string, data?: Record<string, unknown>| FormData,headers={}): Promise<any> {
+  public static async post<T>(endpoint: string, data?: Record<string, unknown> | FormData, headers = {}): Promise<any> {
     try {
-      console.log("the headers are ",{...headers,...this.getHeaders()})
+      console.log("the headers are ", { ...headers, ...this.getHeaders() })
       const response: AxiosResponse<T> = await axios.post(`${BASE_URL}${endpoint}`, data, {
-        headers: {...this.getHeaders(),...headers},
-        withCredentials:true,
+        headers: { ...this.getHeaders(), ...headers },
+        withCredentials: true,
       });
       return response.data;
-    } catch (error:any) {
+    } catch (error: any) {
       return this.handleError(error);
     }
   }
 
-  public static async put<T>(endpoint: string, data: Record<string, unknown>,headers={}): Promise<any> {
+  public static async put<T>(endpoint: string, data: Record<string, unknown>, headers = {}): Promise<any> {
     try {
-      console.log("the headers are ",{...headers,...this.getHeaders()})
+      console.log("the headers are ", { ...headers, ...this.getHeaders() })
       const response: AxiosResponse<T> = await axios.put(`${BASE_URL}${endpoint}`, data, {
-        headers: {...this.getHeaders(),...headers},
-        withCredentials:true,
+        headers: { ...this.getHeaders(), ...headers },
+        withCredentials: true,
       });
       return response.data;
-    } catch (error:any) {
+    } catch (error: any) {
 
       return this.handleError(error);
     }
@@ -64,10 +65,10 @@ class ApiService {
     try {
       const response: AxiosResponse<T> = await axios.delete(`${BASE_URL}${endpoint}`, {
         headers: this.getHeaders(),
-        withCredentials:true,
+        withCredentials: true,
       });
       return response.data;
-    } catch (error:any) {
+    } catch (error: any) {
       return this.handleError(error);
     }
   }
@@ -76,10 +77,10 @@ class ApiService {
     try {
       const response: AxiosResponse<T> = await axios.patch(`${BASE_URL}${endpoint}`, data, {
         headers: this.getHeaders(),
-        withCredentials:true,
+        withCredentials: true,
       });
       return response.data;
-    } catch (error:any) {
+    } catch (error: any) {
       return this.handleError(error);
     }
   }

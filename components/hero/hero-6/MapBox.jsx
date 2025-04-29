@@ -3,12 +3,11 @@ import React, { useState, useRef, useCallback, useEffect } from "react";
 import {
   GoogleMap,
   Marker,
-  OverlayView,
-  InfoWindow
+  OverlayView
 } from "@react-google-maps/api";
 import { useSearchParams } from "next/navigation";
 import useNearbyBillboards from "@/hooks/useNearbyBillboards";
-import SingleBox from "./SingleBox";
+import SearchSideBar from "./SearchSideBar";
 import StreetViewDialogue from "./StreetViewDialogue";
 import LocationSelector from "../../common/LocationSelector";
 import { useMediaQuery } from 'react-responsive'
@@ -18,7 +17,9 @@ import { LuLoaderCircle } from "react-icons/lu";
 import simplify from "simplify-js";
 import { useBillboardHook } from "@/components/context/BillboardContext";
 import SearchMapSelector from "@/components/common/Selectors/SearchMapSelector";
+import InfoWindow from "./InfoWindow"
 import { IoClose } from "react-icons/io5";
+import toast from "react-hot-toast";
 const mapContainerStyle = {
   width: "100%",
   height: "100vh",
@@ -100,6 +101,7 @@ const BillboardMap = () => {
         lng: billboard?.location?.coordinates[0],
       });
     }
+    handleInfoWindowClick()
   }, []);
 
   // helper: fetch GeoJSON polygon from OSM Nominatim and draw it
@@ -314,15 +316,19 @@ const BillboardMap = () => {
   }, [removeBoundaries, updateBounds]);
 
   const handleInfoWindowClick = () => {
-    if (!selectedBillboard) return;
-    setIsDialogOpen(true);
+    // toast.success("Clicked!")
+    console.log("selectedBillboard: ",selectedBillboard)
+    if (selectedBillboard) {
+      setIsDialogOpen(true);
+    };
+    return
   };
 
   const fetchBillboardById = async (id) => {
     try {
       let billboard = await getBillboardById(id);
       billboard = billboard?.data;
-      console.log("The Billboard is ", billboard);
+      // console.log("The Billboard is ", billboard);
       if (billboard) {
         setSelectedBillboard(billboard);
         setIsDialogOpen(true);
@@ -406,36 +412,13 @@ const BillboardMap = () => {
         <SearchMapSelector className="h-[40px] max-miniMobile:w-[120px]" options={mediaTypeOptions} selectedValue={selectedMediaType} setSelectedValue={setSelectedMediaType} />
       </div>
       <div className="flex h-[85vh]">
-        <div
-          className={`${selectedMode == "list" ? "block " : "hidden"
-            } md:block !w-full md:!w-1/3 bg-gray-100 overflow-y-auto`}
-        >
-          <div className="bg-white px-[1rem] mb-2">
-            <h2 className="text-md font-bold text-blue-800 mb-4">
-              Billboards & OOH Advertising Locations
-            </h2>
-            <p className="text-sm">Displaying {billboardData?.length} out of {totalBillboardsData} Locations</p>
-          </div>
-          <div className="px-[1rem]">
-            {selectedBillboard?._id && (
-              <SingleBox
-                key={selectedBillboard._id}
-                billboard={selectedBillboard}
-                isSelected={true}
-              />
-            )}
-            {billboardData && billboardData?.map((billboard, ind) => (
-              <SingleBox
-                key={billboard?._id}
-                billboard={billboard}
-                handleSidebarClick={handleSidebarClick}
-                index={ind}
-                isSelected={false}
-              />
-            ))}
-          </div>
-        </div>
-
+        <SearchSideBar
+          selectedMode={selectedMode}
+          billboardData={billboardData}
+          totalBillboardsData={totalBillboardsData}
+          selectedBillboard={selectedBillboard}
+          handleSidebarClick={handleSidebarClick}
+        />
         <div className={`${selectedMode == "map" ? "flex " : "hidden"} w-full`}>
           <GoogleMap
             mapContainerStyle={mapContainerStyle}
@@ -467,60 +450,12 @@ const BillboardMap = () => {
 
             {selectedBillboard && (
               <InfoWindow
-                position={{
-                  lat: selectedBillboard?.location?.coordinates?.[1],
-                  lng: selectedBillboard?.location?.coordinates?.[0],
-                }}
-                onCloseClick={() => setSelectedBillboard(null)}
-              >
-                <div
-                  onClick={handleInfoWindowClick}
-                  className="flex gap-2 cursor-pointer"
-                >
-                  <Image
-                    src={`https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${selectedBillboard?.location?.coordinates?.[1]},${selectedBillboard?.location?.coordinates?.[0]}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`}
-                    alt="Billboard Location"
-                    className="rounded-lg w-[8rem] mt-2"
-                    width={300}
-                    height={150}
-                    loading="lazy"
-                  />
-                  <div>
-                    <h3 className="text-[16px] font-bold">
-                      {selectedBillboard?.title}
-                    </h3>
-                    <p className="text-xs">{selectedBillboard?.description}</p>
-                    <div className="w-full">
-                      <ul>
-                        <li className="font-semibold text-xs text-gray-600">
-                          State :{" "}
-                          <span className="font-normal">
-                            {selectedBillboard?.location?.state}
-                          </span>
-                        </li>
-                        <li className="font-semibold text-xs text-gray-600">
-                          City :{" "}
-                          <span className="font-normal">
-                            {selectedBillboard?.location?.city}
-                          </span>
-                        </li>
-                        <li className="font-semibold text-xs text-gray-600">
-                          Type :{" "}
-                          <span className="font-normal">
-                            {selectedBillboard?.mediaType?.[0] || "N/A"}
-                          </span>
-                        </li>
-                        <li className="font-semibold text-xs text-gray-600">
-                          Roadway :{" "}
-                          <span className="font-normal">
-                            {"jack@boardzie.com"}
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </InfoWindow>
+                seletedLat={selectedBillboard?.location?.coordinates?.[1]}
+                selectedLng={selectedBillboard?.location?.coordinates?.[0]}
+                setSelectedBillboard={setSelectedBillboard}
+                data={selectedBillboard}
+                handleSidebarClick={handleSidebarClick}
+              />
             )}
             {!removeBoundaries && neVertex && (
               <OverlayView

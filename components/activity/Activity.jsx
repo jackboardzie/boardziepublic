@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Slider from "react-slick";
-import activityData from "../../data/activity";
+import activityData from "../data/activity";
 import isTextMatched from "../../utils/isTextMatched";
 
 const Activity = () => {

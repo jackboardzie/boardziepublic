@@ -22,6 +22,10 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "boardzie-content-bucket.s3.eu-north-1.amazonaws.com",
+      },
+      {
+        protocol: "https",
         hostname: "maps.googleapis.com",
       },
     ],

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import footerDataContent from "../../../data/footerContent";
+import footerDataContent from "../../data/footerContent";
 
 const FooterContent = () => {
   return (

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import { categorieMegaMenuItems } from "../../data/mainMenuData";
+import { categorieMegaMenuItems } from "../data/mainMenuData";
 import {
   isActiveParent,
   isActiveLink,

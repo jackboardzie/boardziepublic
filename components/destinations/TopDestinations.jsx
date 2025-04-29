@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { destinations5 } from "../../data/desinations";
+import { destinations5 } from "../data/desinations";
 
 const TopDestinations = () => {
   return (

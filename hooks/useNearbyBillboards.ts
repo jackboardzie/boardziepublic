@@ -1,10 +1,11 @@
+import ApiService from '@/lib/Service';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import { useState } from 'react';
 
 const fetchNearbyBillboards = async (params) => {
-    const { data } = await axios.get(`${process.env.NEXT_PUBLIC_SERVER_URL}/api/billboards/nearby`,
-        { params }
+    const data = await ApiService.get(`/api/billboards/nearby`,
+        params 
     );
     return data
 };
@@ -42,6 +43,7 @@ const useNearbyBillboards = (mediaType: string, placeId?: string, lat?: number, 
             swLat: swLat,
             swLng: swLng,
         }),
+        enabled: !!removeBoundaries || !!placeId || !mediaType || !!(lat && lng) || !!(neLat && neLng && swLat && swLng),
         staleTime: 5 * 60 * 1000,
         retry: 2
     })
