@@ -284,8 +284,8 @@ const Inbox = () => {
                             const opponent = conversationData.opponent;
                             let isOponent = (msg?.sender?._id || msg?.recipient?._id) == conversationData?.opponent?._id
                             const avatarSrc = isOponent
-                                ? (opponent?.role == "admin" ? "/favicon.ico" : opponent.userAvatar || "/img/avatars/5.jpg")
-                                : (currentUser.role == "admin" ? "/favicon.ico" : currentUser?.userAvatar || "/img/avatars/5.jpg");
+                                ? (opponent?.role == "admin" ? "/favicon.ico" : opponent?.userAvatar || "/img/avatars/5.jpg")
+                                : (currentUser?.role == "admin" ? "/favicon.ico" : currentUser?.userAvatar || "/img/avatars/5.jpg");
                             return (
                                 <div key={msg?._id} className={`w-full flex flex-col gap-[10px] ${isOponent ? "justify-start" : "justify-end"} `}>
                                     {msg.attachments?.length > 0 && (
