@@ -1,6 +1,8 @@
 import * as yup from 'yup';
 import { MediaTypeEnum, FinanceOptionEnum } from '../types';
 
+const sizeRegex = /^\d+'(\d+"|)?$/;
+
 export const validationSchema = yup.object().shape({
     contact_info: yup.object({
         user_first_name: yup.string().required("First name is required"),
@@ -31,7 +33,11 @@ export const validationSchema = yup.object().shape({
         longitude: yup.number().typeError("Must be a number").required("Longitude is required"),
     }),
     property: yup.object().shape({
-        price: yup.number().typeError("Must be a number").required("Price is required").positive("Price must be positive"),
+        price: yup
+            .number()
+            .typeError("Must be a number")
+            .required("Price is required")
+            .min(0, "Price must be 0 or more"),
         title: yup.string().required("Title is required"),
         description: yup.string().required("Description is required"),
         finance_options: yup
@@ -67,21 +73,16 @@ export const validationSchema = yup.object().shape({
         view: yup.string().nullable(),
         size: yup.object().shape({
             width: yup
-                .number()
-                .transform((value, originalValue) => {
-                    return originalValue === '' ? null : value;
-                })
-                .typeError("Must be a number")
-                .nullable()
-                .required(),
+                .string()
+                .transform(val => (val == null ? "" : val.trim()))
+                .matches(sizeRegex, `Width must be in format 6' or 6'11"`)
+                .required("Width is required"),
+
             height: yup
-                .number()
-                .transform((value, originalValue) => {
-                    return originalValue === '' ? null : value;
-                })
-                .typeError("Must be a number")
-                .nullable()
-                .required(),
+                .string()
+                .transform(val => (val == null ? "" : val.trim()))
+                .matches(sizeRegex, `Height must be in format 6' or 6'11"`)
+                .required("Height is required"),
         }),
         images: yup.array().of(yup.mixed()).nullable(),
         attachments: yup.array().of(yup.mixed()).nullable(),

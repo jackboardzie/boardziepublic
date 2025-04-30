@@ -101,7 +101,6 @@ const BillboardMap = () => {
         lng: billboard?.location?.coordinates[0],
       });
     }
-    handleInfoWindowClick()
   }, []);
 
   // helper: fetch GeoJSON polygon from OSM Nominatim and draw it
@@ -401,15 +400,18 @@ const BillboardMap = () => {
 
   return (
     <>
-      <div className="w-full flex bg-gray-200 justify-center px-6 items-center">
+      <div className="w-full flex bg-white px-3 items-center border-t border-b">
         <LocationSelector
           isSearchPage={true}
           setRemoveBoundaries={setRemoveBoundaries}
           className={
-            "!border-2 !border-gray-400 text-sm !w-full bg-white rounded-lg max-w-[900px]"
+            "border text-sm !w-full rounded-[4px] bg-white max-w-[900px]"
           }
         />
-        <SearchMapSelector className="h-[40px] max-miniMobile:w-[120px]" options={mediaTypeOptions} selectedValue={selectedMediaType} setSelectedValue={setSelectedMediaType} />
+        <SearchMapSelector 
+        className="h-[40px] max-miniMobile:w-[120px]" 
+        options={mediaTypeOptions} selectedValue={selectedMediaType} setSelectedValue={setSelectedMediaType}
+        />
       </div>
       <div className="flex h-[85vh]">
         <SearchSideBar
@@ -418,6 +420,7 @@ const BillboardMap = () => {
           totalBillboardsData={totalBillboardsData}
           selectedBillboard={selectedBillboard}
           handleSidebarClick={handleSidebarClick}
+          handleInfoWindowClick={handleInfoWindowClick}
         />
         <div className={`${selectedMode == "map" ? "flex " : "hidden"} w-full`}>
           <GoogleMap
@@ -455,6 +458,7 @@ const BillboardMap = () => {
                 setSelectedBillboard={setSelectedBillboard}
                 data={selectedBillboard}
                 handleSidebarClick={handleSidebarClick}
+                handleInfoWindowClick={handleInfoWindowClick}
               />
             )}
             {!removeBoundaries && neVertex && (

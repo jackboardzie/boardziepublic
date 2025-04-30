@@ -18,7 +18,7 @@ let listingOptions: OptionsType[] =
         },
         {
             name: "For Sale",
-            value: "Sell",
+            value: "Sale",
             tooltipNote: "Billboard For Sale"
         },
         {
@@ -94,7 +94,7 @@ const MyListings = () => {
                                         <CustomTooltip
                                             tooltipNote={"Listing Type"}
                                             triggerComponent={
-                                                <div className='text-[16px] leading-[22px] border border-gray-900/25 w-max px-[7px] py-[3px] rounded-[4px] bg-white'>Billboard for {item?.listingType[0] == "Sell" ? "Sale" : "Rent"}
+                                                <div className='text-[16px] leading-[22px] border border-gray-900/25 w-max px-[7px] py-[3px] rounded-[4px] bg-white'>Billboard for {item?.listingType == "Sale" ? "Sale" : "Rent"}
                                                 </div>
                                             } />
                                         <div className='flex flex-wrap gap-[8px]'>

@@ -1,28 +1,28 @@
-export const modifiedPara=(data, cn, ap='', bname) =>{
-    if(!data){
-        return null
-    }
-    let br = bname
-    let modifiedHtmlCode =  data?.replace(/\{\{location\}\}/ig, customizeAirport(ap))
-    modifiedHtmlCode = cn ? modifiedHtmlCode.replace(/\{\{country\}\}/ig, customizeAirport(cn)) : modifiedHtmlCode;
-    modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{brand\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
-    modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{company\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
-    modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{group\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
-  
-    return modifiedHtmlCode
+export const modifiedPara = (data, cn, ap = '', bname) => {
+  if (!data) {
+    return null
   }
+  let br = bname
+  let modifiedHtmlCode = data?.replace(/\{\{location\}\}/ig, customizeAirport(ap))
+  modifiedHtmlCode = cn ? modifiedHtmlCode.replace(/\{\{country\}\}/ig, customizeAirport(cn)) : modifiedHtmlCode;
+  modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{brand\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
+  modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{company\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
+  modifiedHtmlCode = br ? modifiedHtmlCode.replace(/\{\{group\}\}/ig, customizeAirport(br)) : modifiedHtmlCode
 
-  export function customizeAirport(data) {
-    let val = data?.split("-")
-    val = val?.map(el => {
-      return el[0].toUpperCase() + el.slice(1, el.length).toLowerCase()
-    });
-    val = val?.join(" ")
-    return val
-  }
+  return modifiedHtmlCode
+}
 
- export function getRadiusFromZoom(zoomLevel) {
-    return 40075 / Math.pow(2, zoomLevel);
+export function customizeAirport(data) {
+  let val = data?.split("-")
+  val = val?.map(el => {
+    return el[0].toUpperCase() + el.slice(1, el.length).toLowerCase()
+  });
+  val = val?.join(" ")
+  return val
+}
+
+export function getRadiusFromZoom(zoomLevel) {
+  return 40075 / Math.pow(2, zoomLevel);
 }
 
 export function formatDate(isoDate) {
@@ -51,13 +51,27 @@ export function getDaysSince(date) {
   if (!date) return null; // handle invalid case
 
   const createdDate = new Date(date); // ensure it's a Date object
-  const today = new Date();
+  const now = new Date();
 
   // Calculate the time difference in milliseconds
-  const timeDifference = today - createdDate;
+  const diffMs = now - createdDate;
 
-  // Convert milliseconds to days
-  const daysDifference = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+  const seconds = Math.floor(diffMs / 1000);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(seconds / 3600);
+  const days = Math.floor(seconds / 86400);
 
-  return daysDifference;
+  if (days >= 1) return days === 1 ? "1 day" : `${days} days`;
+  if (hours >= 1) return hours === 1 ? "1 hour" : `${hours} hours`;
+  if (minutes >= 1) return minutes === 1 ? "1 minute" : `${minutes} minutes`;
+  return seconds === 1 ? "1 second" : `${seconds} seconds`;
+}
+
+
+export function parseDimensionPart(part) {
+  const match = part.match(/^(\d+)'(?:\s*(\d+))?(?:")?$/);
+  if (!match) throw new Error(`Invalid dimension format: "${part}"`);
+  const feet = parseInt(match[1], 10);
+  const inches = match[2] ? parseInt(match[2], 10) : 0;
+  return feet + inches / 12;
 }

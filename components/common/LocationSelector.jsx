@@ -187,7 +187,7 @@ export default function LocationSelector({ className, onPlaceSelect, isSearchPag
 
 
   return (
-    <div className={cn(`h-[40px] relative w-full max-w-[900px] border-2 border-solid !border-gray-400 m-[6px] rounded-lg `, className)}>
+    <div className={cn(`h-[40px] relative w-full max-w-[900px] border m-[6px] rounded-[4px] `, className)}>
       <input
         ref={searchInputRef}
         onInput={handleInput}

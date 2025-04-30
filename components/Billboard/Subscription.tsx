@@ -16,7 +16,7 @@ const Subscription = ({ data }: { data: BillboardExtendTypes }) => {
             {data?.billingStatus == "not_paid" ? (
                 <div className='flex flex-col gap-[15px]'>
                     <div className='bg-[#f8d7da] p-[15px] rounded-[5px] border border-[#f1aeb5] text-[#58151c] text-[14px] leading-[20px]'>
-                        This billboard for {data?.listingType[0] == "Rent" ? "rent" : "sale"} does not have listing subscription - it is not visible to others. Click the link below to add a subscription.
+                        This billboard for {data?.listingType == "Rent" ? "rent" : "sale"} does not have listing subscription - it is not visible to others. Click the link below to add a subscription.
                     </div>
                     <PrimaryButton
                         title="Add Subscription"

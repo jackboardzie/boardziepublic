@@ -86,14 +86,14 @@ const CompareComp = () => {
         { label: 'Updated At', getValue: (b) => formatDate(b.updatedAt) },
         { label: 'Likes', getValue: (b) => b.likeCount },
         { label: 'Views', getValue: (b) => '- - -' },
-        { label: 'Price (USD)', getValue: (b) => `$${b.price}` },
+        { label: 'Price (USD)', getValue: (b) => b?.price > 0 ? `${b?.price}` : "Call for Price" },
 
         { label: 'Daily Circulation', getValue: (b) => b.dailyCirculation, section: 'Properties' },
         { label: 'Illuminated', getValue: (b) => (b.illuminated ? 'Yes' : 'No'), section: 'Properties' },
         {
             label: 'Listing Type',
             getValue: (b) =>
-                b.listingType[0] === 'Rent' ? 'Billboard for Rent' : 'Billboard for Sale',
+                b.listingType === 'Rent' ? 'Billboard for Rent' : 'Billboard for Sale',
             section: 'Properties'
         },
         {

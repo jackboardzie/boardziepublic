@@ -5,16 +5,32 @@ import { useHooks } from '../context/HookContext'
 import RecentChats from './RecentChats'
 
 const UsersForChat = () => {
+  const [platformConversation, setPlatformConversation] = useState(null)
   const [conversations, setConversations] = useState([])
-  const { setSelectedConversationId } = useHooks()
+  const { setSelectedConversationId, setOpponentId } = useHooks()
 
   useEffect(() => {
+    const fetchPlatformConversations = async () => {
+      try {
+        const response = await ApiService.get("/api/conversation/platformConversations");
+        if (response?.success) {
+          // console.log("Platform Conversations: ", response?.data);
+          setPlatformConversation(response?.data)
+          setOpponentId(response?.data?.participant?._id)
+        }
+      } catch (error) {
+        console.error("Error fetching platform conversations", error);
+      }
+    };
+
     const fetchAllUsers = async () => {
       const res = await ApiService.get('/api/conversation')
       if (res?.success) {
         setConversations(res?.conversations)
       }
     }
+
+    fetchPlatformConversations()
     fetchAllUsers()
   }, [])
 
@@ -23,6 +39,11 @@ const UsersForChat = () => {
       <div className='flex w-full items-center justify-center text-[25px] leading-[32px] font-semibold'>Inbox</div>
       <div className='relative flex flex-col gap-[10px]'>
         <div className='w-full h-full overflow-y-auto'>
+          {platformConversation !== null && 
+              <div onClick={() => setSelectedConversationId(platformConversation?._id)} key={platformConversation?._id} className='flex relative w-full p-[10px] hover:!bg-slate-200/60 rounded-[10px] cursor-pointer'>
+                <RecentChats conversation={platformConversation} />
+              </div>
+            }
           {conversations?.length > 0 && conversations?.map((conversation) => {
             return (
               <div onClick={() => setSelectedConversationId(conversation?._id)} key={conversation?._id} className='flex relative w-full p-[10px] hover:!bg-slate-200/60 rounded-[10px] cursor-pointer'>

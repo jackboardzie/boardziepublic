@@ -49,7 +49,7 @@ const SizeInput = ({
             <div className='flex items-center flex-nowrap'>
                 {/* Width input */}
                 <input
-                    type="number"
+                    type="text"
                     id={`width`}
                     name={`width`}
                     className='border border-gray-900/10 px-[12px] py-[8px] rounded-[4px_0px_0px_4px] text-[16px] leading-[22px] focus:!border-blue-800 transition-all duration-200'
@@ -64,7 +64,7 @@ const SizeInput = ({
                 />
                 <div className='w-max h-max border !border-r-0 border-gray-900/10 px-[14px] py-[8px] text-[16px] leading-[22px] bg-[#f8f9fa] shrink-0'>X</div>
                 <input
-                    type="number"
+                    type="text"
                     id={`height`}
                     name={`height`}
                     className='border border-gray-900/10 px-[12px] py-[8px] rounded-[0px_4px_4px_0px] text-[16px] leading-[22px] focus:!border-blue-800 transition-all duration-200'

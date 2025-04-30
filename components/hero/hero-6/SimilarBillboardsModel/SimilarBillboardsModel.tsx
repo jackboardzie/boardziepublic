@@ -3,19 +3,22 @@ import React from 'react'
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import Image from 'next/image';
 import SingleBox from '../SingleBox';
+import { parseDimensionPart } from '@/utils';
 
 const SimilarBillboardsModel = ({
     isOpen,
     setIsOpen,
     similarBillboards,
     selectedBillboard,
-    handleSidebarClick
+    handleSidebarClick,
+    handleInfoWindowClick
 }: {
     isOpen: boolean
     setIsOpen: (open: boolean) => void;
     similarBillboards: BillboardExtendTypes[] | [];
     selectedBillboard: BillboardExtendTypes;
-    handleSidebarClick: (billboard: any) => void
+    handleSidebarClick: (billboard: any) => void;
+    handleInfoWindowClick: () => void;
 }) => {
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -41,21 +44,14 @@ const SimilarBillboardsModel = ({
                                     />}
                             </div>
                             <div>
-                                <div className="text-[20px] left-[30px] font-bold text-black">${selectedBillboard?.price}</div>
+                                <div className="text-[20px] left-[30px] font-bold text-black">{selectedBillboard?.price > 0 ? `$${selectedBillboard?.price}${selectedBillboard?.listingType == "Rent" ? "/month" : ""}` : "Call for Price"}</div>
                                 <div className="text-[14px] left-[20px] flex items-center gap-[4px]">
-                                    {(() => {
-                                        const width = Number(selectedBillboard?.size?.width);
-                                        const height = Number(selectedBillboard?.size?.height);
-
-                                        const hasValidDimensions =
-                                            selectedBillboard?.size?.width != null &&
-                                            selectedBillboard?.size?.height != null &&
-                                            width > 0 &&
-                                            height > 0;
-
-                                        return hasValidDimensions ? <span>{width * height} sqft - </span> : null;
-                                    })()}
-                                    <span>{selectedBillboard?.listingType[0] == "Rent" ? "Billboard For Rent" : "Billboard For Sale"}</span>
+                                    {(selectedBillboard?.size) ? <span>{(() => {
+                                        const width = parseDimensionPart(selectedBillboard?.size?.width);
+                                        const height = parseDimensionPart(selectedBillboard?.size?.height);
+                                        return `${(width * height).toFixed(0)} sqft`;
+                                    })()}</span> : ''}
+                                    <span>{selectedBillboard?.listingType == "Rent" ? "Billboard For Rent" : "Billboard For Sale"}</span>
                                 </div>
                                 <div className="text-[14px] left-[20px]">{selectedBillboard?.location?.address ?? `${selectedBillboard?.location?.city}, ${selectedBillboard?.location?.state}, ${selectedBillboard?.location?.country}`}</div>
                             </div>
@@ -64,7 +60,16 @@ const SimilarBillboardsModel = ({
                 </div>
                 <div className='flex items-center justify-start gap-[15px] flex-wrap p-[10px] pl-[20px]'>
                     {similarBillboards && similarBillboards?.length > 0 && similarBillboards?.map((smB: BillboardExtendTypes) => (
-                        <SingleBox key={smB?._id} billboard={smB} handleSidebarClick={handleSidebarClick} isSimilarBillboardBox={true} />
+                        <SingleBox
+                            key={smB?._id}
+                            billboard={smB}
+                            handleSidebarClick={handleSidebarClick}
+                            handleInfoWindowClick={handleInfoWindowClick}
+                            isSimilarBillboardBox={true}
+                            setIsCompare={undefined}
+                            setSelectedBillboardsForComparison={undefined}
+                            selectedBillboardsForComparison={undefined}
+                        />
                     ))
                     }
                 </div>

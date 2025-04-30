@@ -16,6 +16,8 @@ export interface User {
         count: number;
     }>;
     userType: string;
+    companyName: string | null | undefined
+    role: "admin" | "user" | undefined
 }
 
 export interface Message {

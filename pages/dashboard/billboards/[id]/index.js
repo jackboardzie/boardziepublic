@@ -62,7 +62,7 @@ const Index = () => {
                     </div>
                 </div>
             </div>
-            {data && data !== null && <AddMoreListingPopup showPopup={isSuccess} listingType={data?.listingType[0] == "Rent" ? "rent" : "sale"} />}
+            {data && data !== null && <AddMoreListingPopup showPopup={isSuccess} listingType={data?.listingType == "Rent" ? "rent" : "sale"} />}
         </Dashboard>
     );
 };

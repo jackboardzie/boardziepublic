@@ -13,13 +13,15 @@ const SearchSideBar = ({
     billboardData,
     totalBillboardsData,
     selectedBillboard,
-    handleSidebarClick
+    handleSidebarClick,
+    handleInfoWindowClick
 }: {
     selectedMode: string;
     billboardData: any;
     totalBillboardsData: any;
     selectedBillboard: any;
-    handleSidebarClick: (billboard: any) => void
+    handleSidebarClick: (billboard: any) => void;
+    handleInfoWindowClick: () => void
 }) => {
     const router = useRouter()
     const [selectedBillboardsForComparison, setSelectedBillboardsForComparison] = useState([])
@@ -80,6 +82,7 @@ const SearchSideBar = ({
                         setIsCompare={setIsCompare}
                         setSelectedBillboardsForComparison={setSelectedBillboardsForComparison}
                         selectedBillboardsForComparison={selectedBillboardsForComparison}
+                        handleInfoWindowClick={handleInfoWindowClick}
 
                     />
                 ))}

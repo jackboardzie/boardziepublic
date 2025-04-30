@@ -40,7 +40,7 @@ const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
                         {data?.visibilityDirection && <InfoBox title={'Visibility'} value={data?.visibilityDirection} />}
                         <InfoBox title={'Updated On'} value={formatDate(data?.updatedAt)} />
                         {data?.view && <InfoBox title={'View'} value={data?.view} />}
-                        {data?.listingType && <InfoBox title={'Listing Type'} value={`Billboard for ${data?.listingType[0] == "Sell" ? "Sale" : "Rent"}`} />}
+                        {data?.listingType && <InfoBox title={'Listing Type'} value={`Billboard for ${data?.listingType == "Sale" ? "Sale" : "Rent"}`} />}
                         {data?.status && <InfoBox title={'Availability'} value={data?.status} />}
                     </div>
                 </div>
@@ -67,7 +67,7 @@ const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
                     <CustomButton icon={<FiEdit3 />}
                         buttonType='link'
                         tooltipNote='Edit Listing Data'
-                        linkPath={`/dashboard/billboards/${data?._id}/edit?sale_type=${data?.listingType[0] == "Rent" ? "rent" : "sale"}`}
+                        linkPath={`/dashboard/billboards/${data?._id}/edit?sale_type=${data?.listingType == "Rent" ? "rent" : "sale"}`}
                     />
                     <CustomButton
                         icon={<FaTrash />}

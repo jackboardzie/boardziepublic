@@ -49,11 +49,23 @@ const useSendMessage = () => {
     } = useMutation({
         mutationFn: sendMessageFn,
         onSuccess: (newMessage) => {
-            queryClient.setQueryData(['conversationMessages', newMessage?.conversationId], (old: any) => ({
-                ...old,
-                messages: [...(old?.messages || []), newMessage],
-            }));
+            // 1) update any cache whose key matches ["conversationMessages", newMessage.conversationId, *]
+            queryClient.setQueriesData(
+                {
+                    predicate: (query) => {
+                        const k = query.queryKey;
+                        return Array.isArray(k)
+                            && k[0] === 'conversationMessages'
+                            && k[1] === newMessage.conversationId;
+                    }
+                },
+                (old: any) => ({
+                    ...old,
+                    messages: [...(old?.messages || []), newMessage],
+                })
+            );
 
+            // 2) let the other side know
             socket?.emit('send-message', newMessage);
         },
         onError: (err) => {

@@ -10,8 +10,11 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   const socket = getSocket();
 
   useEffect(() => {
-    socket.connect();
-    return () => { socket.disconnect(); };
+    // connect once on mount
+    if (!socket.connected) {
+      socket.connect();
+    }
+    // NO cleanup disconnect here
   }, [socket]);
 
   return (

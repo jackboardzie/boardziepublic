@@ -11,7 +11,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper";
 import Image from "next/image";
 import { MdArrowBackIos, MdArrowForwardIos, MdHideSource } from "react-icons/md";
-import { getDaysSince } from "@/utils";
+import { getDaysSince, parseDimensionPart } from "@/utils";
 import { IoEllipsisHorizontalOutline } from "react-icons/io5";
 import { BsUiRadiosGrid, BsCircle } from "react-icons/bs";
 import { GrCompare } from "react-icons/gr";
@@ -35,7 +35,8 @@ export default function SingleBox({
   isCompare = false,
   setIsCompare,
   setSelectedBillboardsForComparison,
-  selectedBillboardsForComparison
+  selectedBillboardsForComparison,
+  handleInfoWindowClick
 }) {
   const { useModal } = useMainContext();
   const { likeBillboard } = useBillboardHook();
@@ -81,7 +82,7 @@ export default function SingleBox({
   const hideBillboard = async () => {
     if (!user) {
       useModal("login");
-      toast.error("Please login to like this billboard");
+      toast.error("Please login to continue!");
       return;
     }
     try {
@@ -102,7 +103,7 @@ export default function SingleBox({
   const handleSimilarBillboards = async () => {
     if (!user) {
       useModal("login");
-      toast.error("Please login to like this billboard");
+      toast.error("Please login to continue!");
       return;
     }
     try {
@@ -119,15 +120,6 @@ export default function SingleBox({
       setIsOpenSimilarBillboardModel(false)
     }
   }
-
-  let images = [
-    `https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${30.484390764806143},${-97.665260644458}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`,
-    `https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${30.484390764806143},${-97.665260644458}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`,
-    `https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${30.484390764806143},${-97.665260644458}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`,
-    `https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${30.484390764806143},${-97.665260644458}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`,
-    `https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${30.484390764806143},${-97.665260644458}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`,
-    `https://maps.googleapis.com/maps/api/streetview?size=300x150&location=${30.484390764806143},${-97.665260644458}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`,
-  ]
 
 
   const ellipsisOptions = [
@@ -146,36 +138,39 @@ export default function SingleBox({
       icon: <BsUiRadiosGrid size={20} />,
       fn: async () => await handleSimilarBillboards(),
     },
-    {
-      title: 'Compare',
-      icon: <GrCompare size={20} />,
-      fn: () => setIsCompare(true),
-    },
+    // {
+    //   title: 'Compare',
+    //   icon: <GrCompare size={20} />,
+    //   fn: () => setIsCompare(true),
+    // },
   ]
 
   const handleMain = () => {
-    if (isCompare) {
-      setSelectedBillboardsForComparison((prev) => {
-        const isAlreadySelected = prev.some((b) => b._id === billboard._id);
+    // if (isCompare) {
+    //   setSelectedBillboardsForComparison((prev) => {
+    //     const isAlreadySelected = prev.some((b) => b._id === billboard._id);
 
-        if (isAlreadySelected) {
-          // Deselect
-          return prev.filter((b) => b._id !== billboard._id);
-        }
+    //     if (isAlreadySelected) {
+    //       // Deselect
+    //       return prev.filter((b) => b._id !== billboard._id);
+    //     }
 
-        if (prev.length >= 5) {
-          toast.error("You cannot select more than 5 billboards");
-          return prev; // Do not add the 6th
-        }
-        // Select
-        return [...prev, billboard];
-      });
+    //     if (prev.length >= 5) {
+    //       toast.error("You cannot select more than 5 billboards");
+    //       return prev; // Do not add the 6th
+    //     }
+    //     // Select
+    //     return [...prev, billboard];
+    //   });
 
-    }
+    // }
+    handleInfoWindowClick && handleInfoWindowClick()
     if (billboard && handleSidebarClick && !isCompare) {
       handleSidebarClick(billboard)
     }
   }
+
+
 
   return (
     <>
@@ -220,7 +215,7 @@ export default function SingleBox({
                 </button>
               </>
             }
-            <div className="absolute z-10 top-2 left-2 w-max py-[3px] px-[10px] bg-[#0a0a1499] rounded-[20px] text-white text-[12px] leading-[16px] font-bold">{getDaysSince(billboard?.createdAt) <= 1 ? getDaysSince(billboard?.createdAt) + ' day' : getDaysSince(billboard?.createdAt) + ' days'} on Boardzie</div>
+            <div className="absolute z-10 top-2 left-2 w-max py-[3px] px-[10px] bg-[#0a0a1499] rounded-[20px] text-white text-[12px] leading-[16px] font-bold">{getDaysSince(billboard?.createdAt)} on Boardzie</div>
             {!isCompare ? <button
               type="button"
               onClick={(e) => {
@@ -250,20 +245,30 @@ export default function SingleBox({
         </div>
         <div className='p-[10px] flex flex-col gap-[5px] mb-2'>
           <div className="flex items-center justify-between gap-[10px]">
-            <div className="text-[20px] left-[30px] font-bold text-black">${billboard?.price}</div>
+            <div className="text-[20px] left-[30px] font-bold text-black">{billboard?.price > 0 ? `$${billboard?.price}${billboard?.listingType == "Rent" ? "/month" : ""}` : "Call for Price"}</div>
             {!isSimilarBillboardBox && !isCompare && <EllipsisOptions
               options={ellipsisOptions}
               triggerComponent={<div className="text-blue-500" ><IoEllipsisHorizontalOutline size={30} /></div>} />}
           </div>
           <div className="text-[14px] left-[20px] flex items-center gap-[4px]">
-            {(billboard?.size?.width && billboard?.size?.height) ? <span>{billboard?.size?.width * billboard?.size?.height} sqft - </span> : ''}
-            <span>{billboard?.listingType[0] == "Rent" ? "Billboard For Rent" : "Billboard For Sale"}</span>
+            {(billboard?.size) ? <span>{(() => {
+              const width = parseDimensionPart(billboard?.size?.width);
+              const height = parseDimensionPart(billboard?.size?.height);
+              return `${(width * height).toFixed(0)} sqft -`;
+            })()}</span> : ''}
+            <span>{billboard?.listingType == "Rent" ? "Billboard For Rent" : "Billboard For Sale"}</span>
           </div>
           <div className="text-[14px] left-[20px]">{billboard?.location?.address ?? `${billboard?.location?.city}, ${billboard?.location?.state}, ${billboard?.location?.country}`}</div>
           {isSimilarBillboardBox && <div className="text-[14px] left-[20px] font-medium">{billboard?.status}</div>}
         </div>
       </div>
-      {isOpenSimilarBillboardModel && <SimilarBillboardsModel similarBillboards={similarBillboards} selectedBillboard={billboard} isOpen={isOpenSimilarBillboardModel} setIsOpen={setIsOpenSimilarBillboardModel} handleSidebarClick={handleSidebarClick} />}
+      {isOpenSimilarBillboardModel && <SimilarBillboardsModel
+        similarBillboards={similarBillboards}
+        selectedBillboard={billboard} isOpen={isOpenSimilarBillboardModel}
+        setIsOpen={setIsOpenSimilarBillboardModel}
+        handleSidebarClick={handleSidebarClick}
+        handleInfoWindowClick={handleInfoWindowClick}
+      />}
     </>
   );
 }

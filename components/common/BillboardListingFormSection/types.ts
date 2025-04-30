@@ -22,9 +22,9 @@ export interface FormDataTypes {
         media_type: MediaTypeEnum[];
         visibility_direction?: string;
         view?: string;
-        size?: {
-            width?: number;
-            height?: number;
+        size: {
+            width: string;
+            height: string;
         };
         daily_circulation?: number;
         images?: {
@@ -80,5 +80,10 @@ export enum MediaTypeEnum {
     VINYL_BULLETIN = "Vinyl Bulletin",
     STATIC = "Static",
     STATIC_POSTER = "Static Poster",
-    STREET_POSTER = "Street Poster"
+    STREET_POSTER = "Street Poster",
+    PERMENANT_BULLETIN = "Permanent Bulletin",
+    JUNIOR_BULLETIN = "Junior Bulletin",
+    ROTARY_BULLETIN = "Rotary Bulletin",
+    POSTER = "Poster",
+    JUNIOR_POSTER = "Junior Poster"
 }

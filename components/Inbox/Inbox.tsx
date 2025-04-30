@@ -7,7 +7,7 @@ import { FaEllipsisVertical } from "react-icons/fa6";
 import { TiAttachment } from "react-icons/ti";
 import { AiFillPlusCircle } from "react-icons/ai";
 import { BiSolidSend } from "react-icons/bi";
-import { formatTime } from '@/lib/utils'
+import { formatDate, formatTime } from '@/lib/utils'
 import Image from 'next/image'
 import { useHooks } from '../context/HookContext'
 import { useAuth } from '../context/AuthContext'
@@ -267,8 +267,11 @@ const Inbox = () => {
                     <LuLoaderCircle className='size-[30px] text-blue-500 animate-spin' />
                 </div>}
                 {conversationData && <div className='w-full h-[calc(100%-60px)] flex relative'>
-                    <div className='relative bg-white shadow-md h-[60px] w-full'>
-                        <div className='relative w-full h-full text-[18px] leading-[26px] font-semibold text-blue-800 flex items-center justify-center'>{conversationData?.opponent?.name}</div>
+                    <div className='relative bg-white shadow-md h-[60px] w-full px-[30px]'>
+                        <div className={`relative w-full h-full text-[18px] leading-[26px] font-semibold ${conversationData?.opponent?.role == "admin" ? "text-blue-800" : "text-black"} flex items-center gap-[20px] `}>
+                            <span>{conversationData?.opponent?.role == "admin" ? "Boardzie" : conversationData?.opponent?.name}</span>
+                            {!conversationData?.opponent?.isOnline && <span className='text-[15px] leading-[20px] text-gray-600'> {conversationData?.opponent?.lastSeen ? `(Last Seen: ${formatDate(conversationData?.opponent?.lastSeen)} - ${formatTime(conversationData?.opponent?.lastSeen)})` : ""}</span>}
+                        </div>
                         <div className='absolute w-max h-full flex justify-end top-0 right-[10px]'>
                             <div className='flex items-center justify-center text-[25px] text-blue-700'>
                                 <FaEllipsisVertical />
@@ -277,8 +280,12 @@ const Inbox = () => {
                     </div>
                     <div className='absolute top-[60px] w-full h-full max-h-[calc(100%-120px)] overflow-y-auto flex flex-col gap-[10px] p-[10px]'>
                         {conversationData?.messages?.map((msg) => {
-                            let userAvatar = msg?.sender?.userAvatar || msg?.recipient?.userAvatar || "/img/avatars/5.jpg"
+                            const currentUser = user
+                            const opponent = conversationData.opponent;
                             let isOponent = (msg?.sender?._id || msg?.recipient?._id) == conversationData?.opponent?._id
+                            const avatarSrc = isOponent
+                                ? (opponent?.role == "admin" ? "/favicon.ico" : opponent.userAvatar || "/img/avatars/5.jpg")
+                                : (currentUser.role == "admin" ? "/favicon.ico" : currentUser?.userAvatar || "/img/avatars/5.jpg");
                             return (
                                 <div key={msg?._id} className={`w-full flex flex-col gap-[10px] ${isOponent ? "justify-start" : "justify-end"} `}>
                                     {msg.attachments?.length > 0 && (
@@ -375,7 +382,7 @@ const Inbox = () => {
 
                                     <div className={`flex items-start gap-[10px] ${isOponent ? "flex-row" : "flex-row-reverse"} `}>
                                         <div className='size-[35px] rounded-full overflow-hidden relative mt-[3px]'>
-                                            <Image src={userAvatar} alt='User Avatar' width={35} height={35} className='size-[35px] object-cover object-center rounded-full' />
+                                            <Image src={avatarSrc} alt='User Avatar' width={35} height={35} className='size-[35px] object-cover object-center rounded-full' />
                                         </div>
                                         <div className='px-[10px] pr-[15px] py-[5px] rounded-[8px] bg-white w-max max-w-[500px]'>
                                             <div>{msg?.content}</div>

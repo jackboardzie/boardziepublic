@@ -9,13 +9,15 @@ const InfoWindow = ({
     selectedLng,
     data,
     setSelectedBillboard,
-    handleSidebarClick
+    handleSidebarClick,
+    handleInfoWindowClick
 }: {
     seletedLat: number;
     selectedLng: number;
     data: BillboardExtendTypes;
     setSelectedBillboard: (val: any) => void;
     handleSidebarClick: (billboard: any) => void
+    handleInfoWindowClick: () => void;
 }) => {
     return (
         <InfoWindowComp
@@ -28,7 +30,11 @@ const InfoWindow = ({
             <div>
                 <SingleBox
                     billboard={data}
+                    handleInfoWindowClick={handleInfoWindowClick}
                     handleSidebarClick={handleSidebarClick}
+                    setIsCompare={undefined}
+                    setSelectedBillboardsForComparison={undefined}
+                    selectedBillboardsForComparison={undefined}
                 />
             </div>
         </InfoWindowComp>

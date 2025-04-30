@@ -22,13 +22,13 @@ const SearchMapSelector = ({
     }[];
     className?: string;
     selectedValue: string;
-    setSelectedValue: (val: string) => void
+    setSelectedValue: (val: string) => void;
 }) => {
     const [isOpen, setIsOpen] = useState(false)
     return (
         <div className='flex items-center gap-[8px] m-[6px]'>
             <Select open={isOpen} onOpenChange={setIsOpen} defaultValue={selectedValue} onValueChange={setSelectedValue}>
-                <SelectTrigger className={cn(`w-[140px] font-medium bg-white border-2 border-solid !border-[#9ca3af] !rounded-lg`, className, " !text-[16px] !leading-[22px] select-none")}>
+                <SelectTrigger className={cn(`w-[140px] font-medium bg-white !border !rounded-[4px]`, className, " !text-[16px] !leading-[22px] select-none")}>
                     <SelectValue>{selectedValue}</SelectValue>
                 </SelectTrigger>
                 <SelectContent className='flex flex-col bg-white w-[300px] rounded-[10px]'>

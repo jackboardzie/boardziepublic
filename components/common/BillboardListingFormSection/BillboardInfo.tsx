@@ -91,6 +91,31 @@ let options: {
             description: "Posters displayed in urban street environments, often targeting pedestrians."
         },
         {
+            label: "Permanent Bulletin",
+            value: MediaTypeEnum.PERMENANT_BULLETIN,
+            description: ""
+        },
+        {
+            label: "Junior Bulletin",
+            value: MediaTypeEnum.JUNIOR_BULLETIN,
+            description: ""
+        },
+        {
+            label: "Rotary Bulletin",
+            value: MediaTypeEnum.ROTARY_BULLETIN,
+            description: ""
+        },
+        {
+            label: "Poster",
+            value: MediaTypeEnum.POSTER,
+            description: ""
+        },
+        {
+            label: "Junior Poster",
+            value: MediaTypeEnum.JUNIOR_POSTER,
+            description: ""
+        },
+        {
             label: "Other",
             value: MediaTypeEnum.OTHER,
             description: "Other forms of outdoor advertising media"
@@ -116,10 +141,11 @@ const BillboardInfo = () => {
                         <Input
                             registerProps={register("details.view")}
                             error={errors?.details?.view?.message}
-                            keyName='view' label='View' tooltipNote='Describe from where viewers will be able to see your billboard, ie. Left-Hand.' />
+                            keyName='view' label='View' tooltipNote='Describe (Sign Face Direction) from where viewers will be able to see your billboard, ie. North' />
                         <SizeInput
                             keyName='size'
                             required
+                            tooltipNote={`Format n' or n'n"`}
                             label='Size of Ad Width x Length (ft):' />
                         <Input
                             registerProps={register("details.daily_circulation")}

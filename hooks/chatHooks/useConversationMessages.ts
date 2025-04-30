@@ -27,7 +27,7 @@ const useConversationMessages = () => {
         retry: 2
     })
 
-    useChatSocket(selectedConversationId)
+    useChatSocket(selectedConversationId, opponentId)
 
     return {
         data, isLoading, error, refetch, isFetching, setSelectedConversationId, selectedConversationId, setOpponentId
