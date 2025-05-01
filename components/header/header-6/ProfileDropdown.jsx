@@ -1,4 +1,5 @@
 import React from "react";
+import { CircleUserRound } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,18 +20,12 @@ import Button from "../../ui/Button";
 import { useAuth } from "../../context/AuthContext";
 import { useLogout } from "../../../hooks/useLogout";
 export default function ProfileDropdown() {
-  const { user,setAuthUser } = useAuth();
+  const { user, setAuthUser } = useAuth();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button>
-          <Image
-            width={50}
-            height={50}
-            src={user?.image||"/img/avatars/5.jpg"}
-            alt="image"
-            className="size-[50px] rounded-22 object-cover max-lg:size-[40px]"
-          />
+          <CircleUserRound size={35} className="text-blue-800"/>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="left" className="w-56">
@@ -80,7 +75,7 @@ export default function ProfileDropdown() {
         <DropdownMenuSeparator />
         <DropdownMenuItem className="text-red-500">
           <button
-          className="w-full text-left"
+            className="w-full text-left"
             onClick={() => {
               useLogout(setAuthUser);
             }}
