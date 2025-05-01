@@ -79,6 +79,7 @@ const EditBillboardInfo = ({ data }: { data: any }) => {
         resolver: yupResolver(validationSchema) as any,
         defaultValues: defaultFormValues,
         context: { listingType: saleType },
+        shouldFocusError: true
     });
     const onSubmit = methodsB.handleSubmit(async (data) => {
         try {

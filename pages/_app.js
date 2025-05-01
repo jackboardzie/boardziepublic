@@ -38,7 +38,7 @@ function App({ Component, pageProps, user }) {
   }, []);
 
   return (
-    <main>
+    <main className="">
       <QueryClientProvider client={queryClient}>
         <AuthProvider initialUser={user}>
           <HookContextProvider>

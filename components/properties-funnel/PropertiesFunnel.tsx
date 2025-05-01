@@ -54,6 +54,7 @@ const PropertiesFunnel = () => {
             listingType: saleType,
         },
         context: { listingType: saleType },
+        shouldFocusError: true
     });
     const onSubmit = methodsA.handleSubmit(async (data) => {
         try {

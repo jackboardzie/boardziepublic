@@ -15,11 +15,11 @@ export default function DialogHeader({ onClose, shareLoc, likeLoc, isLiked, hide
       <div className="">
         <img
           src="/img/general/new-logo.png"
-          className="h-9 mx-auto hidden md:block"
+          className="h-9 mx-auto max-md:h-6"
           alt="Boardzie Logo"
         />
       </div>
-      <div className="flex items-center gap-1 w-[250px]">
+      <div className="flex items-center gap-1 w-[250px] max-md:w-[100px]">
         <div className="flex gap-2">
           <SideButton
             onClick={likeLoc}

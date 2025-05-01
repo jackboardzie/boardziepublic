@@ -175,20 +175,20 @@ export default function SingleBox({
   return (
     <>
       <div key={billboard?._id}
-        className={`cursor-pointer bg-[#f5f5f5] rounded-[8px] !overflow-hidden w-[340px] h-max flex flex-col gap-[2px] shadow-md `}
+        className={`cursor-pointer bg-[#f5f5f5] rounded-[8px] !overflow-hidden w-[340px] h-max flex flex-col gap-[2px] shadow-md max-md:w-[45vw] max-md:h-auto max-sm:w-full`}
         onClick={() => handleMain()}
       >
         <div
-          className='w-[340px] h-[180px] relative rounded-[8px_8px_0px_0px] !overflow-hidden'
+          className='w-[340px] h-[180px] relative rounded-[8px_8px_0px_0px] !overflow-hidden max-md:w-[45vw] max-md:h-[30vw] max-md:max-h-[200px] max-sm:w-full max-sm:h-[50vw] max-sm:max-h-[300px]'
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
           <>
-            {billboard?.images?.length == 0 ? <Image src={`https://maps.googleapis.com/maps/api/streetview?size=340x180&location=${billboard?.location?.coordinates[1]},${billboard?.location?.coordinates[0]}&key=${GOOGLE_MAPS_KEY}`} alt={billboard?.title} width={340} height={180} className="w-[340px] h-[180px] object-cover object-center" />
+            {billboard?.images?.length == 0 ? <Image src={`https://maps.googleapis.com/maps/api/streetview?size=340x180&location=${billboard?.location?.coordinates[1]},${billboard?.location?.coordinates[0]}&key=${GOOGLE_MAPS_KEY}`} alt={billboard?.title} width={340} height={180} className="w-[340px] h-[180px] object-cover object-center max-md:w-[45vw] max-md:h-[30vw] max-md:max-h-[200px] max-sm:w-full max-sm:h-[50vw] max-sm:max-h-[300px]" />
               : <>
                 <Swiper
                   spaceBetween={30}
-                  className="w-[340px]"
+                  className="w-[340px] max-md:w-[45vw] max-sm:w-full"
                   modules={[Navigation, Pagination]}
                   loop={true}
                   pagination={{
@@ -203,7 +203,7 @@ export default function SingleBox({
                 >
                   {billboard?.images?.map((item, index) => (
                     <SwiperSlide key={item?._id || `image-${index + 1}`}>
-                      <Image src={item?.url} alt={item?.name || `image-${index + 1}`} width={340} height={180} className="w-[340px] h-[180px] object-cover object-center" />
+                      <Image src={item?.url} alt={item?.name || `image-${index + 1}`} width={340} height={180} className="w-[340px] h-[180px] object-cover object-center max-md:w-[45vw] max-md:h-[30vw] max-md:max-h-[200px] max-sm:w-full max-sm:h-[50vw] max-sm:max-h-[300px]" />
                     </SwiperSlide>
                   ))}
                 </Swiper>

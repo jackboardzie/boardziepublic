@@ -400,12 +400,12 @@ const BillboardMap = () => {
 
   return (
     <>
-      <div className="w-full flex bg-white px-3 items-center border-t border-b">
+      <div className="w-full flex bg-white px-3 items-center border-t border-b h-[55px] max-mobile:!px-[10px] max-mobile:flex-col  max-mobile:h-[110px] max-mobile:!items-start">
         <LocationSelector
           isSearchPage={true}
           setRemoveBoundaries={setRemoveBoundaries}
           className={
-            "border text-sm !w-full rounded-[4px] bg-white max-w-[900px]"
+            "border text-sm !w-full rounded-[4px] bg-white max-w-[900px] max-mobile:min-h-[40px] max-mobile:max-h-[40px]"
           }
         />
         <SearchMapSelector 
@@ -413,7 +413,7 @@ const BillboardMap = () => {
         options={mediaTypeOptions} selectedValue={selectedMediaType} setSelectedValue={setSelectedMediaType}
         />
       </div>
-      <div className="flex h-[85vh]">
+      <div className="flex h-[calc(100vh-130px)] max-md:h-[calc(100vh-170px)] max-mobile:h-[calc(100vh-225px)]">
         <SearchSideBar
           selectedMode={selectedMode}
           billboardData={billboardData}
@@ -480,7 +480,7 @@ const BillboardMap = () => {
         </div >
       </div >
       <div className="mt-28 mb:mt-[0rem]">
-        <div className=" md:hidden fixed w-full bottom-0 flex p-2 bg-blue-700 text-white">
+        <div className=" md:hidden fixed z-50 w-full bottom-0 flex p-2 bg-blue-700 text-white">
           <button
             onClick={() => {
               setSelectedMode("map");

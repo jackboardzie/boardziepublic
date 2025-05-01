@@ -8,14 +8,14 @@ const Index = ({ show_form }) => {
   return (
     // before:bg-[url('/img/backgrounds/background-search.jpg')]
     <section
-      className="relative "
+      className="relative h-[calc(100vh-72px)]"
       style={{
         backgroundSize: "cover",
         paddingTop: "0px",
         paddingBottom: "0px",
       }}
     >
-      <div className="">
+      <div className="h-[inherit]">
         <BillboardMap/>
         {/* <MainFilterSearchBox locale={locale} /> */}
       </div>

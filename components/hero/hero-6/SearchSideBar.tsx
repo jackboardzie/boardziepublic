@@ -51,8 +51,8 @@ const SearchSideBar = ({
 
     return (
         <div
-            className={`${selectedMode == "list" ? "block " : "hidden"
-                } md:flex flex-col gap-[20px] !w-full md:!w-[750px] px-[20px] py-[20px] shrink-0 bg-white overflow-y-auto`}
+            className={`${selectedMode == "list" ? "flex" : "hidden"
+                } md:flex flex-col gap-[20px] w-[750px] px-[20px] py-[20px] shrink-0 bg-white overflow-y-auto max-xl:w-[380px] max-md:w-full max-md:px-[10px] max-md:pr-[5px]`}
         >
             {!isCompare ? <div className="">
                 <h2 className="text-[20px] leading-[28px] font-semibold text-black">
@@ -72,7 +72,7 @@ const SearchSideBar = ({
                         className='bg-[#001751] size-[36px] flex-center text-white rounded-full cursor-pointer'><IoClose size={25} /></div>
                 </div>
             }
-            <div className={`grid grid-cols-2 gap-[10px] ${isCompare ? "mb-[120px]" : "mb-0"} `}>
+            <div className={`grid grid-cols-2 gap-[10px] ${isCompare ? "mb-[120px]" : "mb-0"} max-xl:grid-cols-1 max-md:grid-cols-2 max-sm:grid-cols-1 max-sm:gap-[20px]`}>
                 {billboardData && billboardData?.length > 0 && billboardData?.map((billboard: any, ind: number) => (
                     <SingleBox
                         key={billboard?._id}

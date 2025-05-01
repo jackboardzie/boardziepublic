@@ -185,7 +185,7 @@ export default function StreetViewDialogue({
   return (
     <>
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="w-[90vw] max-w-[1800px] !rounded-none h-screen overflow-y-auto">
+        <DialogContent className="w-[90vw] max-w-[1800px] !rounded-none h-screen overflow-y-auto max-lg:w-[100vw]">
           <DialogHeader
             onClose={() => {
               setIsDialogOpen(false);
@@ -197,15 +197,15 @@ export default function StreetViewDialogue({
             isHiddenByUser={isHiddenByUser}
           />
 
-          <div className="w-full">
-            <div className="">
+          <div className="w-full relative">
+            <div className="w-[inherit]">
               <DynamicImageGrid images={selectedBillboard?.images?.map((img) => img?.url)} status={selectedBillboard?.status} />
               <div className="text-black mt-[20px]">
                 <div className="">
                   <div className="flex flex-col gap-[30px]">
-                    <div className="flex items-start justify-between gap-[30px]">
-                      <div className="flex flex-col gap-[20px] w-[calc(100%-330px)]">
-                        <div className="flex items-center gap-[20px] justify-between w-full">
+                    <div className="flex items-start justify-between gap-[30px] max-lg:flex-col">
+                      <div className="flex flex-col gap-[20px] w-[calc(100%-330px)] max-lg:w-full">
+                        <div className="flex items-center gap-[20px] justify-between w-full max-xl:flex-col max-xl:!items-start max-xl:gap-[15px]">
                           <div className="flex flex-col gap-[4px]">
                             <div className="text-[14px] leading-[20px] py-[4px] border-b border-dashed border-gray-600 text-gray-600 w-max flex items-center gap-[3px]">{selectedBillboard?.mediaType?.map((media) => (
                               <div>{media}</div>
@@ -213,7 +213,7 @@ export default function StreetViewDialogue({
                             <div className="text-[32px] leading-[42px] font-semibold">{selectedBillboard?.price > 0 ? `$${selectedBillboard?.price}${selectedBillboard?.listingType == "Rent" ? "/month" : ""}` : "Call for Price"}</div>
                             <div className="text-[20px] leading-[28px] font-semibold text-gray-600">{selectedBillboard?.location?.address}</div>
                           </div>
-                          <div className="flex items-center gap-[20px]">
+                          <div className="flex items-center gap-[20px] max-xl:gap-[50px]">
                             {selectedBillboard?.location?.roadway && <div className="flex flex-col items-center justify-center gap-[2px]">
                               <div className="text-[20px] leading-[28px] font-semibold text-center">{selectedBillboard?.location?.roadway}</div>
                               <div className="text-[18px] leading-[24px] font-semibold text-gray-600">Roadway</div>
@@ -229,7 +229,7 @@ export default function StreetViewDialogue({
                         </div>
                         <div className="flex flex-col gap-[15px]">
                           <div className="w-max bg-blue-200 px-[15px] py-[5px] text-black text-[20px] leading-[28px] font-bold rounded-[8px]">About Boardzie estimates</div>
-                          <div className="grid grid-cols-3 gap-[5px]">
+                          <div className="grid grid-cols-3 gap-[5px] max-md:grid-cols-2 max-sm:grid-cols-1">
                             {boardZieEstimates?.map((point, index) => (
                               <div className="py-[20px] px-[20px] flex items-center justify-center bg-[#f2f2f2] rounded-[6px] font-bold text-center"
                                 key={`boardzie-estimated-point-${index + 1}`}>
@@ -289,7 +289,7 @@ export default function StreetViewDialogue({
                         <div></div>
                       </div>
                     </div>
-                    <div id="street-view" className="w-full h-[400px] bg-gray-200"></div>
+                    <div id="street-view" className="w-full h-[400px] bg-gray-200 max-md:h-[300px]"></div>
                     <div className="border w-full my-[15px]" />
                     <div className="flex flex-col gap-[20px]">
                       <div className="text-[30px] leading-[40px] font-black text-black">Getting around</div>

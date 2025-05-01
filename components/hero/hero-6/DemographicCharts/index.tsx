@@ -4,6 +4,7 @@ import React from "react";
 import {
     BarChart, Bar, XAxis, YAxis, Tooltip, PieChart, Pie, Cell, ResponsiveContainer, Legend
 } from "recharts";
+import { useMediaQuery } from "react-responsive"
 
 const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#8dd1e1', '#a4de6c', '#d0ed57', '#d0edcf'];
 
@@ -12,6 +13,8 @@ const formatPercent = (value: number) => `${value.toFixed(1)}%`;
 
 export default function DemographicChart({ areaStats }: { areaStats: AreaStats }) {
     if (!areaStats) return null;
+    const isMax1024 = useMediaQuery({ maxWidth: 1024 })
+    const isMax628 = useMediaQuery({ maxWidth: 628 })
 
     const {
         incomeHouseholdMedian,
@@ -48,14 +51,14 @@ export default function DemographicChart({ areaStats }: { areaStats: AreaStats }
         { name: "Unemployment Rate", value: unemploymentRate },
         { name: "Avg Education College", value: avgEducationLevelClgOrAbove },
     ].filter(d => d.value !== undefined);
-    
+
     const socioeconomicIndicatorsChart = [
         { name: "Avg Household Income", value: incomeHouseholdMedian },
         { name: "Avg Home Worth", value: homeValueMedian },
         { name: "Avg Home Rent", value: rentMedian },
         { name: "population", value: population },
         { name: "Density", value: density },
-        
+
     ].filter(d => d.value !== undefined);
 
     const raceData = [
@@ -93,7 +96,7 @@ export default function DemographicChart({ areaStats }: { areaStats: AreaStats }
                         <XAxis dataKey="name" />
                         <YAxis />
                         <Tooltip />
-                        <Bar dataKey="value" fill="#8884d8" />
+                        <Bar dataKey="value" fill="#8884d8" fontSize={isMax628 ? 12 : 14} barSize={isMax628 ? 30 : isMax1024 ? 50 : 80} />
                     </BarChart>
                 </ResponsiveContainer>
             </div>
@@ -104,20 +107,21 @@ export default function DemographicChart({ areaStats }: { areaStats: AreaStats }
                         <XAxis dataKey="name" />
                         <YAxis />
                         <Tooltip />
-                        <Bar dataKey="value" fill="#8884d8" />
+                        <Bar dataKey="value" fill="#8884d8" fontSize={isMax628 ? 12 : 14} barSize={isMax628 ? 30 : isMax1024 ? 50 : 80} />
                     </BarChart>
                 </ResponsiveContainer>
             </div>
             {/* Racial Composition */}
             {raceData.length > 0 && (
-                <div className="w-full h-[50vw] max-h-[500px]">
+                <div className="w-full h-[50vw] max-h-[500px] max-lg:h-72">
                     <ResponsiveContainer>
                         <PieChart>
                             <Pie
                                 data={raceData}
                                 dataKey="value"
                                 nameKey="name"
-                                outerRadius={160}
+                                outerRadius={isMax628 ? 30 : isMax1024 ? 100 : 160}
+                                fontSize={isMax628 ? 12 : 14}
                                 // paddingAngle={2}
                                 label
                             >
@@ -140,7 +144,7 @@ export default function DemographicChart({ areaStats }: { areaStats: AreaStats }
                             <XAxis dataKey="name" />
                             <YAxis />
                             <Tooltip formatter={(value) => formatPercent(value as number)} />
-                            <Bar dataKey="value" fill="#82ca9d" />
+                            <Bar dataKey="value" fill="#82ca9d" fontSize={isMax628 ? 12 : 14} barSize={isMax1024 ? 50 : 80} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>

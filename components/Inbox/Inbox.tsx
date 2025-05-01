@@ -259,8 +259,8 @@ const Inbox = () => {
 
     return (
         <section className='relative w-full h-full flex justify-between' >
-            <div className='w-full h-full bg-light-2'>
-                {selectedConversationId == null && <div className='w-full h-[calc(100%-60px)] flex items-center justify-center text-[34px] leading-[42px]'>
+            <div className={`w-full h-full bg-light-2 max-md:w-[calc(100vw-100px)] max-sm:w-[calc(100vw-70px)] `}>
+                {selectedConversationId == null && <div className='w-full h-[calc(100%-60px)] flex items-center justify-center text-[34px] leading-[42px] max-md:text-[22px] max-md:leading-[30px]'>
                     Select a conversation to view
                 </div>}
                 {conversationLoading && <div className='w-full h-[calc(100%-60px)] flex items-center justify-center text-[34px] leading-[42px]'>
@@ -268,9 +268,9 @@ const Inbox = () => {
                 </div>}
                 {conversationData && <div className='w-full h-[calc(100%-60px)] flex relative'>
                     <div className='relative bg-white shadow-md h-[60px] w-full px-[30px]'>
-                        <div className={`relative w-full h-full text-[18px] leading-[26px] font-semibold ${conversationData?.opponent?.role == "admin" ? "text-blue-800" : "text-black"} flex items-center gap-[20px] `}>
+                        <div className={`relative z-30 w-full h-full text-[18px] leading-[26px] font-semibold ${conversationData?.opponent?.role == "admin" ? "text-blue-800" : "text-black"} flex items-center gap-[20px]`}>
                             <span>{conversationData?.opponent?.role == "admin" ? "Boardzie" : conversationData?.opponent?.name}</span>
-                            {!conversationData?.opponent?.isOnline && <span className='text-[15px] leading-[20px] text-gray-600'> {conversationData?.opponent?.lastSeen ? `(Last Seen: ${formatDate(conversationData?.opponent?.lastSeen)} - ${formatTime(conversationData?.opponent?.lastSeen)})` : ""}</span>}
+                            {!conversationData?.opponent?.isOnline && <span className='text-[15px] leading-[20px] text-gray-600 max-sm:!hidden'> {conversationData?.opponent?.lastSeen ? `(Last Seen: ${formatDate(conversationData?.opponent?.lastSeen)} - ${formatTime(conversationData?.opponent?.lastSeen)})` : ""}</span>}
                         </div>
                         <div className='absolute w-max h-full flex justify-end top-0 right-[10px]'>
                             <div className='flex items-center justify-center text-[25px] text-blue-700'>
@@ -278,7 +278,7 @@ const Inbox = () => {
                             </div>
                         </div>
                     </div>
-                    <div className='absolute top-[60px] w-full h-full max-h-[calc(100%-120px)] overflow-y-auto flex flex-col gap-[10px] p-[10px]'>
+                    <div className='absolute z-0 top-[60px] w-full h-full max-h-[calc(100%-120px)] overflow-y-auto flex flex-col gap-[10px] p-[10px]'>
                         {conversationData?.messages?.map((msg) => {
                             const currentUser = user
                             const opponent = conversationData.opponent;
@@ -290,7 +290,7 @@ const Inbox = () => {
                                 <div key={msg?._id} className={`w-full flex flex-col gap-[10px] ${isOponent ? "justify-start" : "justify-end"} `}>
                                     {msg.attachments?.length > 0 && (
                                         <div className={`flex ${isOponent ? "justify-start" : "justify-end"}`}>
-                                            <div className="space-y-2 max-w-[500px] w-full">
+                                            <div className="space-y-2 max-w-[500px] w-full max-xl:max-w-[350px] max-sm:max-w-[250px]">
                                                 {["image", "video", "document"].map((type) => {
                                                     // 1) pick only this type
                                                     const items = msg.attachments.filter((f) => f.type === type);
@@ -325,7 +325,7 @@ const Inbox = () => {
                                                                                 return (
                                                                                     <div
                                                                                         key={i}
-                                                                                        className={`${cellClass == "col-span-2" ? "col-span-2 h-[400px]" : "h-[240px]"} relative w-full bg-slate-100 rounded overflow-hidden`}
+                                                                                        className={`${cellClass == "col-span-2" ? "col-span-2 h-[400px] max-xl:h-[300px] max-sm:h-[250px]" : "h-[240px] max-xl:h-[160px] max-sm:h-[120px]"} relative w-full bg-slate-100 rounded overflow-hidden`}
                                                                                     >
                                                                                         <Image
                                                                                             src={file.url}
@@ -341,7 +341,7 @@ const Inbox = () => {
                                                                                 return (
                                                                                     <div
                                                                                         key={i}
-                                                                                        className={`${cellClass == "col-span-2" ? "col-span-2 h-[400px]" : "h-[240px]"} relative w-full rounded overflow-hidden`}
+                                                                                        className={`${cellClass == "col-span-2" ? "col-span-2 h-[400px] max-xl:h-[300px] max-sm:h-[250px]" : "h-[240px] max-xl:h-[160px] max-sm:h-[120px]"} relative w-full rounded overflow-hidden`}
                                                                                     >
                                                                                         <video
                                                                                             src={file.url}
@@ -381,10 +381,10 @@ const Inbox = () => {
 
 
                                     <div className={`flex items-start gap-[10px] ${isOponent ? "flex-row" : "flex-row-reverse"} `}>
-                                        <div className='size-[35px] rounded-full overflow-hidden relative mt-[3px]'>
+                                        <div className='size-[35px] rounded-full overflow-hidden relative mt-[3px] max-mobile:!hidden'>
                                             <Image src={avatarSrc} alt='User Avatar' width={35} height={35} className='size-[35px] object-cover object-center rounded-full' />
                                         </div>
-                                        <div className='px-[10px] pr-[15px] py-[5px] rounded-[8px] bg-white w-max max-w-[500px]'>
+                                        <div className='px-[10px] pr-[15px] py-[5px] rounded-[8px] bg-white w-max max-w-[500px] break-words max-xl:max-w-[350px] max-sm:max-w-[250px]'>
                                             <div>{msg?.content}</div>
                                             <div className='text-[11px] leading-[16px] text-blue-700'>{formatTime(msg?.updatedAt)}</div>
                                         </div>

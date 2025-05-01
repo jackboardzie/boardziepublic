@@ -5,7 +5,7 @@ import Head from "next/head";
 const MainRoot = ({ data }) => {
 
   return (
-    <>
+    <main className="h-screen">
     <Head>
         <link rel="alternate" hrefLang='en' href="https://www.boardzie.com"/>
         <link rel="alternate" hrefLang='es' href="https://www.boardzie.com/es" />
@@ -21,7 +21,7 @@ const MainRoot = ({ data }) => {
     <Wrapper>
       <Home6 result={data} />
     </Wrapper>
-    </>
+    </main>
   );
 };
 // export async function getServerSideProps(context) {
