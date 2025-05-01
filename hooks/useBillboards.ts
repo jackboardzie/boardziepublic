@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
-import { Billboard } from "../types/Billboard";
+// import { Billboard } from "../types/Billboard";
 import ApiService from "@/lib/Service";
 
 const fetchBillboards = async (
