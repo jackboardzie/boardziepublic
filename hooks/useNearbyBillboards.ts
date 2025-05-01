@@ -27,7 +27,8 @@ const useNearbyBillboards = (mediaType: string, placeId?: string, lat?: number, 
             'nearbyBillboards',
             mediaType,
             placeId, lat, lng,
-            removeBoundaries, neLat, neLng, swLat, swLng,
+            removeBoundaries,
+            ...(removeBoundaries ? [neLat, neLng, swLat, swLng] : []),
             limit, page
         ],
         queryFn: () => fetchNearbyBillboards({
@@ -38,12 +39,17 @@ const useNearbyBillboards = (mediaType: string, placeId?: string, lat?: number, 
             limit,
             page,
             removeBoundaries,
-            neLat: neLat,
-            neLng: neLng,
-            swLat: swLat,
-            swLng: swLng,
+            ...(removeBoundaries && {
+                neLat,
+                neLng,
+                swLat,
+                swLng
+            })
         }),
-        enabled: !!removeBoundaries || !!placeId || !mediaType || !!(lat && lng) || !!(neLat && neLng && swLat && swLng),
+        enabled: (
+            (!!placeId || (!!lat && !!lng)) &&
+            (!removeBoundaries || (!!neLat && !!neLng && !!swLat && !!swLng))
+        ),
         staleTime: 5 * 60 * 1000,
         retry: 2
     })

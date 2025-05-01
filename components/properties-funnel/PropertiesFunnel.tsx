@@ -59,7 +59,10 @@ const PropertiesFunnel = () => {
     const onSubmit = methodsA.handleSubmit(async (data) => {
         try {
             setIsLoading(true)
-            console.log("data: ", data)
+            if (!user) {
+                toast.error("Please login to continue!")
+                return null
+            }
             const formData = await convertIntoFormData(data)
             let url = '/api/billboards/listing-billboard'
             // console.log(formData)
@@ -69,20 +72,14 @@ const PropertiesFunnel = () => {
             );
             if (res.success == false) {
                 setIsLoading(false)
-                return toast.error("❌" + res?.message)
+                toast.error("❌" + res?.message)
+                return null
             }
             else {
-                // console.log("Data: ", res?.data)
-                let name = user?.name
-                let email = user?.email
-                let userId = user?._id
-                let customerId = user?.stripeCustomerId
-                const stripeSubscriptionId = user?.stripeSubscriptionId
-                let type = "quarterly"
+                // console.log("Data: ", res?.data)             
                 let assetId = res?.data?._id
-
                 let response = await axios.post(`/api/stripe/checkout`, {
-                    priceId, userId, planId, type, email, customerId, name, assetId, stripeSubscriptionId
+                    priceId, planId, assetId, user
                 });
                 // console.log("Response: ", response)
                 const { url } = await response?.data;

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
-import { Billboard } from "../types/Billboard";
 import ApiService from "@/lib/Service";
 
 const fetchBillboards = async (
@@ -55,6 +54,7 @@ const useBillboards = () => {
         limit
       ),
     placeholderData: (previousData) => previousData,
+    refetchOnWindowFocus: false,
     enabled:
       neLat !== null && neLng !== null && swLat !== null && swLng !== null, // Fetch only if bounds are available
   });

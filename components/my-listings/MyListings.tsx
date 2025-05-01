@@ -76,7 +76,7 @@ const MyListings = () => {
                         {data?.length > 0 && data?.map((item) => (
                             <Link href={`/dashboard/billboards/${item?._id}`} key={item?._id} className='bg-[#f5f5f5] rounded-[8px] overflow-hidden w-full h-full flex flex-col gap-[10px] shadow-md'>
                                 <div className='h-[20vw] w-full relative max-lg:h-[30vw] max-md:h-[40vw] max-mobile:min-h-[200px] max-mobile:h-[50vw]'>
-                                    {item?.images[0] ? <Image src={item?.images[0]?.url} alt={item?.title} width={300} height={300}
+                                    {item?.images?.length > 0 ? <Image src={item?.images[0]?.url} alt={item?.title} width={300} height={300}
                                         className='w-full h-full object-cover'
                                     /> : (
                                         <img src={`https://maps.googleapis.com/maps/api/streetview?size=300x300&location=${item?.location?.coordinates?.[1]},${item?.location?.coordinates?.[0]}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`} alt={item?.title} width={300} height={300}

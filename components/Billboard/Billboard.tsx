@@ -63,7 +63,7 @@ const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
             </div>
             <div className='w-[300px] shrink-0 max-1400:w-full'>
                 <div className='flex items-center justify-end gap-[15px] h-max'>
-                    <CustomButton icon={<FaFacebookF />} buttonType='link' tooltipNote='Share to Facebook' linkPath={`https://www.facebook.com/sharer/sharer.php?u=${process.env.NEXT_PUBLIC_FRONTED_URL}/dashboard/billboards/${data?._id}`} />
+                    <CustomButton icon={<FaFacebookF />} buttonType='link' tooltipNote='Share to Facebook' linkPath={`https://www.facebook.com/sharer/sharer.php?u=${process.env.NEXT_PUBLIC_FRONTEND_URL}/dashboard/billboards/${data?._id}`} />
                     <CustomButton icon={<FiEdit3 />}
                         buttonType='link'
                         tooltipNote='Edit Listing Data'

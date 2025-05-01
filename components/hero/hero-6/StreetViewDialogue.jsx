@@ -64,7 +64,7 @@ export default function StreetViewDialogue({
 
   const shareLoc = () => {
     navigator.clipboard.writeText(
-      `${process.env.NEXT_PUBLIC_FRONTED_URL}/search?billboardId=${selectedBillboard._id}`
+      `${process.env.NEXT_PUBLIC_FRONTEND_URL}/search?billboardId=${selectedBillboard._id}`
     );
     toast.success("Location Copied Successfully");
   };
@@ -175,11 +175,8 @@ export default function StreetViewDialogue({
   }
   let boardZieEstimates = [
     `${(width && height) ? (width * height)?.toFixed(0) : 0} sqft`,
-    'Affluent Neighborhood',
-    'High Traffic Area',
-    'User spec',
-    'User spec',
-    'User spec'
+    `${selectedBillboard?.mediaType}`,
+    'High Traffic Area'
   ]
 
   return (
@@ -254,7 +251,7 @@ export default function StreetViewDialogue({
                     </div>
                     <div className="flex flex-col gap-[5px]">
                       <div className="text-[35px] leading-[45px] font-black text-black">About this sign</div>
-                      <div className="w-max py-[5px] px-[14px] flex items-center justify-center bg-[#f2f2f2] rounded-[6px] font-bold text-center uppercase text-gray-700">Panoramic Ocean Views</div>
+                      {/* <div className="w-max py-[5px] px-[14px] flex items-center justify-center bg-[#f2f2f2] rounded-[6px] font-bold text-center uppercase text-gray-700">Panoramic Ocean Views</div> */}
                       <div className="">
                         {/* {selectedBillboard?.description} */}
                         <DescriptionExpand
@@ -330,7 +327,7 @@ const DescriptionExpand = ({ text, maxLength = 500, selectedBillboard, roadWay }
   } else {
     return (
       <div className="px-[20px] py-[15px] text-[16px] leading-[24px] font-semibold">
-        This is a {selectedBillboard?.size?.width * selectedBillboard?.size?.height}sqft {selectedBillboard?.mediaType} billboard located on {roadWay} in {selectedBillboard?.location?.city}, {selectedBillboard?.location?.state}. Because this location comes from a public data source, that's all we know about this sign for now. Contact us today and our team will be able to assist you further.
+        This is a {selectedBillboard?.size?.width}x{selectedBillboard?.size?.height}sqft {selectedBillboard?.mediaType} billboard located on {roadWay} in {selectedBillboard?.location?.city}, {selectedBillboard?.location?.state}. Because this location comes from a public data source, that's all we know about this sign for now. Contact us today and our team will be able to assist you further.
       </div>
     )
   }

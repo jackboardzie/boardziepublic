@@ -36,19 +36,13 @@ const PlansPopup = ({
 
     const handleSubscription = async (plan: PlanTypes) => {
         // console.log("Data: ", res?.data)
-        let name = user?.name
-        let email = user?.email
-        let userId = user?._id
-        let customerId = user?.stripeCustomerId
-        let type = "quarterly"
         let assetId = billboardId
         let planId = plan?._id
         let priceId = plan?.priceId
-        const stripeSubscriptionId = user?.stripeSubscriptionId
-        // alert(assetId)
         const response = await axios.post(`/api/stripe/checkout`, {
-            priceId, userId, planId, type, email, customerId, name, assetId,stripeSubscriptionId
+            priceId, planId, assetId, user
         });
+  
         // console.log("Response: ", response)
         const { url } = await response.data;
         if (url) {

@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
             ],
             mode: 'payment',
             success_url: `${process.env.NEXT_PUBLIC_SERVER_URL}/api/stripe/credits/checkout?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${process.env.NEXT_PUBLIC_FRONTED_URL}/success`,
+            cancel_url: `${process.env.NEXT_PUBLIC_FRONTEND_URL}/success`,
             metadata: {
                 userId,
                 planId,

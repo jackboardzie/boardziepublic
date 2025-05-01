@@ -21,7 +21,7 @@ export default function SingleBox({
   );
   const shareLoc = () => {
     navigator.clipboard.writeText(
-      `${process.env.NEXT_PUBLIC_FRONTED_URL}/search?billboardId=${billboard._id}`
+      `${process.env.NEXT_PUBLIC_FRONTEND_URL}/search?billboardId=${billboard._id}`
     );
     toast.success("Location Copied Successfully");
   };

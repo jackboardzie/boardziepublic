@@ -34,7 +34,7 @@ const defaultPlaceId = "ChIJy3mhUO0SK4cRrBtKNfjHaYw" //(Phoenix, Arizona)
 const BillboardMap = () => {
   const {
     getBillboardById,
-    updateBounds, // ✅ Updated hook function
+    // updateBounds, // ✅ Updated hook function
   } = useBillboardHook();
   const { isLoaded } = useGoogleMaps();
   const searchParams = useSearchParams();
@@ -178,12 +178,12 @@ const BillboardMap = () => {
 
         // — fit map to that boundary
         map.fitBounds(bounds);
-        updateBounds(
-          bounds.getNorthEast().lat(),
-          bounds.getNorthEast().lng(),
-          bounds.getSouthWest().lat(),
-          bounds.getSouthWest().lng()
-        );
+        // updateBounds(
+        //   bounds.getNorthEast().lat(),
+        //   bounds.getNorthEast().lng(),
+        //   bounds.getSouthWest().lat(),
+        //   bounds.getSouthWest().lng()
+        // );
       })
       .catch(clearBoundary);
   };
@@ -308,11 +308,11 @@ const BillboardMap = () => {
     setNeLng(ne.lng());
     setSwLat(sw.lat());
     setSwLng(sw.lng());
-    updateBounds(
-      ne.lat(), ne.lng(),
-      sw.lat(), sw.lng()
-    );
-  }, [removeBoundaries, updateBounds]);
+    // updateBounds(
+    //   ne.lat(), ne.lng(),
+    //   sw.lat(), sw.lng()
+    // );
+  }, [removeBoundaries]);
 
   const handleInfoWindowClick = () => {
     // toast.success("Clicked!")
