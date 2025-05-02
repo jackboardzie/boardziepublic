@@ -1,11 +1,11 @@
 import ApiService from '@/lib/Service';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import axios from 'axios';
 import { useState } from 'react';
 
 const fetchNearbyBillboards = async (params) => {
     const data = await ApiService.get(`/api/billboards/nearby`,
-        params 
+        params
     );
     return data
 };
@@ -15,7 +15,7 @@ const defaultNeLng = -111.836;
 const defaultSwLat = 33.148;
 const defaultSwLng = -112.574;
 
-const useNearbyBillboards = (mediaType: string, placeId?: string, lat?: number, lng?: number, limit?: number, page?: number) => {
+const useNearbyBillboards = (mediaType: string[], placeId?: string, lat?: number, lng?: number, limit?: number, page?: number) => {
     const [neLat, setNeLat] = useState<number | null>(null);
     const [neLng, setNeLng] = useState<number | null>(null);
     const [swLat, setSwLat] = useState<number | null>(null);
@@ -50,8 +50,12 @@ const useNearbyBillboards = (mediaType: string, placeId?: string, lat?: number, 
             (!!placeId || (!!lat && !!lng)) &&
             (!removeBoundaries || (!!neLat && !!neLng && !!swLat && !!swLng))
         ),
-        staleTime: 5 * 60 * 1000,
-        retry: 2
+        placeholderData: keepPreviousData,
+        retry: 2,
+        refetchOnWindowFocus: false,
+        refetchOnMount: false,
+        staleTime: 1000 * 60 * 5,
+        gcTime: 1000 * 60 * 5
     })
 
     return {

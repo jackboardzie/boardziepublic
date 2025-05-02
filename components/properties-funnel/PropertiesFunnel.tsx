@@ -20,9 +20,9 @@ const PropertiesFunnel = () => {
     const { user } = useAuth();
     const [step, setStep] = useState(1)
     const router = useRouter();
-    const { plans } = useHooks();
-    const { sale_type, plan_id } = router.query;
-    let planId = Array.isArray(plan_id) ? plan_id[0] : plan_id
+    // const { plans } = useHooks();
+    const { sale_type } = router.query;
+    // let planId = Array.isArray(plan_id) ? plan_id[0] : plan_id
     const [isLoading, setIsLoading] = useState(false)
     const [priceId, setPriceId] = useState("")
 
@@ -78,23 +78,29 @@ const PropertiesFunnel = () => {
             else {
                 // console.log("Data: ", res?.data)             
                 let assetId = res?.data?._id
-                let response = await axios.post(`/api/stripe/checkout`, {
-                    priceId, planId, assetId, user
-                });
-                // console.log("Response: ", response)
-                const { url } = await response?.data;
-                console.log("response: ", response)
-                if (url) {
+                if (assetId){
                     setIsLoading(false)
-                    window.location.href = url;
-
                     methodsA.reset({
                         listingType: saleType,
                     });
-                } else {
-                    setIsLoading(false)
-                    alert('Error creating checkout session');
+                    router.push(`/dashboard/billboards/${assetId}?success=true`)
                 }
+                // let response = await axios.post(`/api/stripe/checkout`, {
+                //     priceId, planId, assetId, user
+                // });
+                // // console.log("Response: ", response)
+                // const { url } = await response?.data;
+                // console.log("response: ", response)
+                // if (url) {
+                //     window.location.href = url;
+                //     setIsLoading(false)
+                //     methodsA.reset({
+                //         listingType: saleType,
+                //     });
+                // } else {
+                //     setIsLoading(false)
+                //     alert('Error creating checkout session');
+                // }
             }
 
         } catch (error) {
@@ -153,12 +159,12 @@ const PropertiesFunnel = () => {
         return formData
     }
 
-    useEffect(() => {
-        if (plans?.length > 0) {
-            let getPlanPrice = plans?.find((id) => id._id == planId)?.priceId
-            setPriceId(getPlanPrice)
-        }
-    }, [plans])
+    // useEffect(() => {
+    //     if (plans?.length > 0) {
+    //         let getPlanPrice = plans?.find((id) => id._id == planId)?.priceId
+    //         setPriceId(getPlanPrice)
+    //     }
+    // }, [plans])
 
     return (
         <>

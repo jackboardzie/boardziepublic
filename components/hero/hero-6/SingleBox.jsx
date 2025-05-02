@@ -245,7 +245,7 @@ export default function SingleBox({
         </div>
         <div className='p-[10px] flex flex-col gap-[5px] mb-2'>
           <div className="flex items-center justify-between gap-[10px]">
-            <div className="text-[20px] left-[30px] font-bold text-black">{billboard?.price > 0 ? `$${billboard?.price}${billboard?.listingType == "Rent" ? "/month" : ""}` : "Call for Price"}</div>
+            <div className="text-[20px] left-[30px] font-bold text-black">{billboard?.price > 0 ? `$${billboard?.price}${billboard?.listingType == "Rent" ? "/month" : ""}${billboard?.uploadedBy == "Admin" ? " est." : ""}` : "Call for Price"}</div>
             {!isSimilarBillboardBox && !isCompare && <EllipsisOptions
               options={ellipsisOptions}
               triggerComponent={<div className="text-blue-500" ><IoEllipsisHorizontalOutline size={30} /></div>} />}
@@ -259,7 +259,7 @@ export default function SingleBox({
             <span>{billboard?.listingType == "Rent" ? "Billboard For Rent" : "Billboard For Sale"}</span>
           </div>
           <div className="text-[14px] left-[20px]">{billboard?.location?.address ?? `${billboard?.location?.city}, ${billboard?.location?.state}, ${billboard?.location?.country}`}</div>
-          {isSimilarBillboardBox && <div className="text-[14px] left-[20px] font-medium">{billboard?.status}</div>}
+          {isSimilarBillboardBox && billboard?.uploadedBy !== "Admin" && <div className="text-[14px] left-[20px] font-medium">{billboard?.status}</div>}
         </div>
       </div>
       {isOpenSimilarBillboardModel && <SimilarBillboardsModel

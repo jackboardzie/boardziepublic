@@ -1,5 +1,5 @@
 "use client"
-import React, { useState, useRef, useCallback, useEffect } from "react";
+import React, { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import {
   GoogleMap,
   Marker,
@@ -17,6 +17,7 @@ import { LuLoaderCircle } from "react-icons/lu";
 import simplify from "simplify-js";
 import { useBillboardHook } from "@/components/context/BillboardContext";
 import SearchMapSelector from "@/components/common/Selectors/SearchMapSelector";
+import MultipleSelector from "@/components/common/Selectors/MultipleSelector";
 import InfoWindow from "./InfoWindow"
 import { IoClose } from "react-icons/io5";
 import toast from "react-hot-toast";
@@ -30,6 +31,45 @@ const defaultCenter = {
   lng: -112.074,
 };
 const defaultPlaceId = "ChIJy3mhUO0SK4cRrBtKNfjHaYw" //(Phoenix, Arizona)
+
+const listingTypeOptions = [
+  // {
+  //   name: "All"
+  // },
+  {
+    name: "For Rent"
+  },
+  {
+    name: "For Sale"
+  },
+  {
+    name: "Sold"
+  },
+]
+
+const mediaTypeOptions = [
+  { name: "Billboard" },
+  { name: "Street Furniture" },
+  { name: "Mobile Billboard" },
+  { name: "Wallscape" },
+  { name: "Transit Display" },
+  { name: "Mall Display" },
+  { name: "Digital Billboard" },
+  { name: "Other" },
+  { name: "Vinyl Billboard" },
+  { name: "Bus Shelter" },
+  { name: "Digital Poster" },
+  { name: "Digital Bulletin" },
+  { name: "Vinyl Bulletin" },
+  { name: "Static" },
+  { name: "Static Poster" },
+  { name: "Street Poster" },
+  { name: "Permanent Bulletin" },
+  { name: "Junior Bulletin" },
+  { name: "Rotary Bulletin" },
+  { name: "Poster" },
+  { name: "Junior Poster" },
+];
 
 const BillboardMap = () => {
   const {
@@ -50,21 +90,10 @@ const BillboardMap = () => {
   const [selectedBillboard, setSelectedBillboard] = useState(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedMode, setSelectedMode] = useState("map");
-  const mediaTypeOptions = [
-    // {
-    //   name: "All"
-    // },
-    {
-      name: "For Rent"
-    },
-    {
-      name: "For Sale"
-    },
-    {
-      name: "Sold"
-    },
-  ]
-  const [selectedMediaType, setSelectedMediaType] = useState(mediaTypeOptions[0]?.name)
+
+  // const [selectedListingType, setSelectedListingType] = useState(listingTypeOptions[0]?.name)
+  const allMediaTypes = mediaTypeOptions?.map((opt) => opt?.name);
+  const [selectedMediaTypes, setSelectedMediaTypes] = useState(allMediaTypes);
 
   // read params
   const locationParam = searchParams.get("location") ?? `${defaultCenter?.lat},${defaultCenter?.lng}`;
@@ -72,6 +101,11 @@ const BillboardMap = () => {
   const placeId = searchParams.get("placeId") ?? defaultPlaceId
 
   const [lat, lng] = locationParam.split(",").map(Number);
+
+  const mediaTypesForHook = useMemo(() => (
+    selectedMediaTypes.length === allMediaTypes.length ? ["All"] : selectedMediaTypes
+  ), [selectedMediaTypes, allMediaTypes.length]);
+
   const {
     billboards: billboardData,
     isLoading,
@@ -79,7 +113,7 @@ const BillboardMap = () => {
     removeBoundaries,
     setRemoveBoundaries,
     setNeLat, setNeLng, setSwLat, setSwLng,
-  } = useNearbyBillboards(selectedMediaType, placeId, lat, lng, 100, 1);
+  } = useNearbyBillboards(mediaTypesForHook, placeId, lat, lng, 100, 1);
 
   // helper: clear any existing boundary layer
   const clearBoundary = () => {
@@ -316,7 +350,7 @@ const BillboardMap = () => {
 
   const handleInfoWindowClick = () => {
     // toast.success("Clicked!")
-    console.log("selectedBillboard: ",selectedBillboard)
+    console.log("selectedBillboard: ", selectedBillboard)
     if (selectedBillboard) {
       setIsDialogOpen(true);
     };
@@ -365,17 +399,17 @@ const BillboardMap = () => {
 
   // new effect: whenever we switch into “all data” mode, fit the map to every marker
   useEffect(() => {
-    if (!removeBoundaries || !mapRef.current || !polygonRef.current || billboardData.length === 0) return;
+    if (!removeBoundaries || !mapRef?.current || !polygonRef?.current || billboardData?.length === 0) return;
 
     const bounds = new window.google.maps.LatLngBounds();
-    billboardData.forEach((bb) => {
+    billboardData?.forEach((bb) => {
       bounds.extend({
-        lat: bb.location.coordinates[1],
-        lng: bb.location.coordinates[0],
+        lat: bb?.location?.coordinates?.[1],
+        lng: bb?.location?.coordinates?.[0],
       });
     });
     mapRef.current.fitBounds(bounds);
-  }, [handleRemoveBoundary, removeBoundaries, billboardData]);
+  }, [handleRemoveBoundary, removeBoundaries, billboardData?.length]);
 
   // watch for billboardId or location on mount
   useEffect(() => {
@@ -408,13 +442,20 @@ const BillboardMap = () => {
             "border text-sm !w-full rounded-[4px] bg-white max-w-[900px] max-mobile:min-h-[40px] max-mobile:max-h-[40px]"
           }
         />
-        <SearchMapSelector 
-        className="h-[40px] max-miniMobile:w-[120px]" 
-        options={mediaTypeOptions} selectedValue={selectedMediaType} setSelectedValue={setSelectedMediaType}
+        <MultipleSelector
+          className="h-[40px]"
+          options={mediaTypeOptions}
+          selectedValues={selectedMediaTypes}
+          setSelectedValues={setSelectedMediaTypes}
         />
+        {/* <SearchMapSelector
+          className="h-[40px] max-miniMobile:w-[120px]"
+          options={listingTypeOptions} selectedValue={selectedListingType} setSelectedValue={setSelectedListingType}
+        /> */}
       </div>
       <div className="flex h-[calc(100vh-130px)] max-md:h-[calc(100vh-170px)] max-mobile:h-[calc(100vh-225px)]">
         <SearchSideBar
+          isLoading={isLoading}
           selectedMode={selectedMode}
           billboardData={billboardData}
           totalBillboardsData={totalBillboardsData}

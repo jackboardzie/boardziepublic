@@ -9,36 +9,16 @@ export const useBillboardHook = () => {
 }
 export const BillboardContextProvider = ({ children }) => {
     const {
-        billboards,
-        totalPages,
-        page,
-        isLoading,
-        searchLoading,
-        setSearchName,
-        setPage,
-        setLimit,
-        updateBounds,
         getBillboardById,
         getlikedBillboards,
         likeBillboard,
         deleteBillboard,
-        fetchBillboards
     } = useBillboards()
     let value = {
-        billboards,
-        totalPages,
-        page,
-        isLoading,
-        searchLoading,
-        setSearchName,
-        setPage,
-        setLimit,
-        updateBounds,
         getBillboardById,
         getlikedBillboards,
         likeBillboard,
         deleteBillboard,
-        fetchBillboards
     }
     return <BillboardContext.Provider value={value}>{children}</BillboardContext.Provider>;
 };

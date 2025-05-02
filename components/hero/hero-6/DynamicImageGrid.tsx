@@ -10,7 +10,7 @@ import { MdArrowBackIos, MdArrowForwardIos, MdHideSource } from "react-icons/md"
 interface DynamicImageGridProps {
     images: string[];
     onShowMore?: () => void;
-    status: "Available" | "Booked" | "Sold"
+    status: "Available" | "Booked" | "Sold" | "Unknown"
 }
 
 export default function DynamicImageGrid({ images, onShowMore, status }: DynamicImageGridProps) {
@@ -24,7 +24,7 @@ export default function DynamicImageGrid({ images, onShowMore, status }: Dynamic
     return (
         <div className="w-full flex flex-row flex-nowrap gap-2 relative h-[400px] max-h-[400px] rounded-[14px] overflow-hidden max-lg:h-[40vw] max-md:w-[80vw] max-md:mx-auto max-sm:h-[60vw] max-md:overflow-hidden ">
             <div className='absolute z-40 top-3 left-3 bg-white shadow-sm text-black text-sm font-semibold px-[15px] py-[4px] rounded-[3px] flex items-center gap-[6px]'>
-                <div className={`w-[9px] h-[9px] shrink-0 ${status === "Available" ? "bg-green-500" : status === "Booked" ? "bg-yellow-500" : "bg-red-500"} rounded-full`} />
+                <div className={`w-[9px] h-[9px] shrink-0 ${status === "Available" ? "bg-green-500" : status === "Booked" ? "bg-yellow-500" : status === "Sold" ? "bg-red-500": status === "Unknown" && "bg-gray-500"} rounded-full`} />
                 <div>{status}</div>
             </div>
 

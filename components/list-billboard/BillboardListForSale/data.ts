@@ -18,7 +18,8 @@ export const data = {
                 name: "925-398-8369",
                 value: "9253988369"
             }
-        }
+        },
+        sale_type: 'sale'
     },
     plansData: [
         {

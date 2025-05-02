@@ -55,9 +55,6 @@ const Sidebar = () => {
         if (user?.userType === "advertiser" && item.name === "My Listings") {
           return null;
         }
-        if (!isMax992 && item?.name == "Inbox") {
-          return null;
-        }
         return (
           <div className="sidebar__item" key={item.id} >
             <div

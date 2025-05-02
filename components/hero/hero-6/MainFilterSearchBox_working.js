@@ -4,13 +4,13 @@ import { useEffect } from "react";
 import LocationSelector from "../../common/LocationSelector";
 import toast from "react-hot-toast";
 import { useRouter } from "next/router";
-import { useHooks } from "@/components/context/HookContext";
 import PrimaryButton from "@/components/Buttons/PrimaryButton";
+import useNearestBillboards from "@/hooks/useNearestBillboards";
 export default function App({ locale }) {
   const [show_form, setShowForm] = useState(false);
   const [rph, removePlaceholder] = useState(true);
   const [selectedPlace, setSelectedPlace] = useState(null);
-  const { billboards } = useHooks()
+  const { billboards } = useNearestBillboards()
   const router = useRouter()
 
   useEffect(() => {

@@ -76,7 +76,7 @@ const Billboard = ({ data }: { data: BillboardExtendTypes }) => {
                         onClick={handleDelete}
                     />
                 </div>
-                <Subscription data={data} />
+                {/* <Subscription data={data} /> */}
 
             </div>
         </div>

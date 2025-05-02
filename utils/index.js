@@ -75,3 +75,29 @@ export function parseDimensionPart(part) {
   const inches = match[2] ? parseInt(match[2], 10) : 0;
   return feet + inches / 12;
 }
+
+
+export function getPlaceIdByAutocomplete(
+  address
+) {
+  return new Promise((resolve, reject) => {
+    const service = new window.google.maps.places.AutocompleteService();
+
+    service.getPlacePredictions(
+      { input: address, types: ["geocode"] },
+      (predictions, status) => {
+        if (
+          status === window.google.maps.places.PlacesServiceStatus.OK &&
+          predictions &&
+          predictions.length > 0
+        ) {
+          resolve(predictions[0].place_id);
+        } else if (status === window.google.maps.places.PlacesServiceStatus.ZERO_RESULTS) {
+          resolve(null);
+        } else {
+          reject(new Error("AutocompleteService failed: " + status));
+        }
+      }
+    );
+  });
+}

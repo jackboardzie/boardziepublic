@@ -44,7 +44,7 @@ const SimilarBillboardsModel = ({
                                     />}
                             </div>
                             <div>
-                                <div className="text-[20px] left-[30px] font-bold text-black">{selectedBillboard?.price > 0 ? `$${selectedBillboard?.price}${selectedBillboard?.listingType == "Rent" ? "/month" : ""}` : "Call for Price"}</div>
+                                <div className="text-[20px] left-[30px] font-bold text-black">{selectedBillboard?.price > 0 ? `$${selectedBillboard?.price}${selectedBillboard?.listingType == "Rent" ? "/month" : ""}${selectedBillboard?.uploadedBy == "Admin" ? " est.":""}` : "Call for Price"}</div>
                                 <div className="text-[14px] left-[20px] flex items-center gap-[4px] max-miniMobile:flex-col max-miniMobile:!items-start">
                                     {(selectedBillboard?.size) ? <span>{(() => {
                                         const width = parseDimensionPart(selectedBillboard?.size?.width);

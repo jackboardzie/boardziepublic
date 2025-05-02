@@ -23,54 +23,7 @@ const fetchBillboards = async (
 };
 
 const useBillboards = () => {
-  const queryClient = useQueryClient();
-  const [searchName, setSearchName] = useState<string>("");
-  const [neLat, setNeLat] = useState<number | null>(33.748);
-  const [neLng, setNeLng] = useState<number | null>(-111.836);
-  const [swLat, setSwLat] = useState<number | null>(33.148);
-  const [swLng, setSwLng] = useState<number | null>(-112.574);
-  const [page, setPage] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(20);
 
-  const { data, isLoading, isFetching } = useQuery({
-    queryKey: [
-      "billboards",
-      neLat,
-      neLng,
-      swLat,
-      swLng,
-      searchName,
-      page,
-      limit,
-    ],
-    queryFn: () =>
-      fetchBillboards(
-        neLat || undefined,
-        neLng || undefined,
-        swLat || undefined,
-        swLng || undefined,
-        searchName,
-        page,
-        limit
-      ),
-    placeholderData: (previousData) => previousData,
-    refetchOnWindowFocus: false,
-    enabled:
-      neLat !== null && neLng !== null && swLat !== null && swLng !== null, // Fetch only if bounds are available
-  });
-
-  // Function to update bounds dynamically from the map
-  const updateBounds = (
-    newNeLat: number,
-    newNeLng: number,
-    newSwLat: number,
-    newSwLng: number
-  ) => {
-    setNeLat(newNeLat);
-    setNeLng(newNeLng);
-    setSwLat(newSwLat);
-    setSwLng(newSwLng);
-  };
 
   const getBillboardById = async (id: string) => {
     try {
@@ -79,7 +32,7 @@ const useBillboards = () => {
       );
       return response.data;
     } catch (error) {
-    //   console.error("Error fetching billboard by ID:", error);
+      //   console.error("Error fetching billboard by ID:", error);
     }
   };
 
@@ -88,7 +41,7 @@ const useBillboards = () => {
       const response = await ApiService.post(`/api/billboards/${id}/like`);
       return response.data;
     } catch (error) {
-    //   console.error("Error fetching billboard by ID:", error);
+      //   console.error("Error fetching billboard by ID:", error);
     }
   };
   const deleteBillboard = async (id: string) => {
@@ -96,7 +49,7 @@ const useBillboards = () => {
       const response = await ApiService.delete(`/api/billboards/${id}`);
       return response.message;
     } catch (error) {
-    //   console.error("Error fetching billboard by ID:", error);
+      //   console.error("Error fetching billboard by ID:", error);
     }
   };
 
@@ -105,20 +58,11 @@ const useBillboards = () => {
       const response = await ApiService.get(`/api/billboards/liked`);
       return response.data;
     } catch (error) {
-    //   console.error("Error fetching billboard by ID:", error);
+      //   console.error("Error fetching billboard by ID:", error);
     }
   };
 
   return {
-    billboards: data?.data || [],
-    totalPages: data?.totalPages || 0,
-    page,
-    isLoading,
-    searchLoading: isFetching,
-    setSearchName,
-    setPage,
-    setLimit,
-    updateBounds, // Use this in frontend when map moves
     getBillboardById,
     getlikedBillboards,
     likeBillboard,

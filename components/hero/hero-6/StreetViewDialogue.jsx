@@ -13,7 +13,9 @@ import Image from "next/image";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { formatDate, formatTime } from "@/lib/utils";
 import { getDaysSince, parseDimensionPart } from "@/utils";
-import DemographicCharts from "./DemographicCharts"
+import DemographicSection from "./DemographicSection"
+import CustomTooltip from "@/components/ui/Tooltip/CustomTooltip";
+import { IoIosHelpCircleOutline } from "react-icons/io";
 
 export default function StreetViewDialogue({
   isDialogOpen,
@@ -182,7 +184,7 @@ export default function StreetViewDialogue({
   return (
     <>
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="w-[90vw] max-w-[1800px] !rounded-none h-screen overflow-y-auto max-lg:w-[100vw]">
+        <DialogContent hideCloseButton={true} className="!p-0 w-[90vw] max-w-[1800px] !rounded-none h-screen overflow-y-auto max-lg:w-[100vw]">
           <DialogHeader
             onClose={() => {
               setIsDialogOpen(false);
@@ -194,9 +196,10 @@ export default function StreetViewDialogue({
             isHiddenByUser={isHiddenByUser}
           />
 
-          <div className="w-full relative">
+          <div className="w-full relative p-6 pt-2.5 max-miniMobile:p-3">
             <div className="w-[inherit]">
-              <DynamicImageGrid images={selectedBillboard?.images?.map((img) => img?.url)} status={selectedBillboard?.status} />
+              <div id="street-view" className="w-full h-[400px] bg-gray-200 max-md:h-[300px] mb-[30px]"></div>
+              <DynamicImageGrid images={selectedBillboard?.images?.map((img) => img?.url)} status={selectedBillboard?.uploadedBy == "Admin" ? "Unknown" : selectedBillboard?.status} />
               <div className="text-black mt-[20px]">
                 <div className="">
                   <div className="flex flex-col gap-[30px]">
@@ -207,14 +210,16 @@ export default function StreetViewDialogue({
                             <div className="text-[14px] leading-[20px] py-[4px] border-b border-dashed border-gray-600 text-gray-600 w-max flex items-center gap-[3px]">{selectedBillboard?.mediaType?.map((media) => (
                               <div>{media}</div>
                             ))}</div>
-                            <div className="text-[32px] leading-[42px] font-semibold">{selectedBillboard?.price > 0 ? `$${selectedBillboard?.price}${selectedBillboard?.listingType == "Rent" ? "/month" : ""}` : "Call for Price"}</div>
+                            <div className="text-[32px] leading-[42px] font-semibold flex items-center gap-[15px] max-mobile:text-[26px] max-mobile:leading-[34px]">
+                              <span>{selectedBillboard?.price > 0 ? `$${selectedBillboard?.price}${selectedBillboard?.listingType == "Rent" ? "/month" : ""}${selectedBillboard?.uploadedBy == "Admin" ? " est." : ""}` : "Call for Price"}</span>
+                              {(selectedBillboard?.price == 0 || selectedBillboard?.uploadedBy == "Admin") && <span>
+                                <CustomTooltip triggerComponent={<IoIosHelpCircleOutline className='!text-[18px] text-blue-500' />}
+                                  tooltipNote={selectedBillboard?.price == 0 ? "Price varies — contact the owner for details" : selectedBillboard?.uploadedBy == "Admin" && "It is our estimated price not a fix price!"} className='max-w-[200px] py-[6px]' />
+                              </span>}
+                            </div>
                             <div className="text-[20px] leading-[28px] font-semibold text-gray-600">{selectedBillboard?.location?.address}</div>
                           </div>
                           <div className="flex items-center gap-[20px] max-xl:gap-[50px]">
-                            {selectedBillboard?.location?.roadway && <div className="flex flex-col items-center justify-center gap-[2px]">
-                              <div className="text-[20px] leading-[28px] font-semibold text-center">{selectedBillboard?.location?.roadway}</div>
-                              <div className="text-[18px] leading-[24px] font-semibold text-gray-600">Roadway</div>
-                            </div>}
                             {(selectedBillboard?.size?.width && selectedBillboard?.size?.height) ? <div className="flex flex-col items-center justify-center gap-[2px]">
                               <div className="text-[20px] leading-[28px] font-semibold">
                                 {selectedBillboard?.size?.width} x {selectedBillboard?.size?.height}
@@ -261,7 +266,7 @@ export default function StreetViewDialogue({
                         />
                       </div>
                     </div>
-                    <div className="text-[18px] leading-[26px] text-black flex items-center gap-[14px]">
+                    <div className="text-[18px] leading-[26px] text-black flex items-center gap-[14px] max-miniMobile:flex-col max-miniMobile:!items-start">
                       <div className="flex items-center gap-[5px]">
                         <span className="font-medium">{getDaysSince(selectedBillboard?.createdAt)}</span>
                         <span className="text-gray-600">on</span>
@@ -271,7 +276,7 @@ export default function StreetViewDialogue({
                         <span className="">{selectedBillboard?.viewsCount ?? 0}</span>
                         <span className="font-medium border-b border-dashed text-gray-600 border-gray-600">views</span>
                       </div>
-                      <div className="text-gray-600">|</div>
+                      <div className="text-gray-600 max-miniMobile:!hidden">|</div>
                       <div className="flex items-center gap-[5px]">
                         <span className="">{selectedBillboard?.likeCount}</span>
                         <span className="font-medium border-b border-dashed text-gray-600 border-gray-600">saves</span>
@@ -286,14 +291,13 @@ export default function StreetViewDialogue({
                         <div></div>
                       </div>
                     </div>
-                    <div id="street-view" className="w-full h-[400px] bg-gray-200 max-md:h-[300px]"></div>
                     <div className="border w-full my-[15px]" />
-                    <div className="flex flex-col gap-[20px]">
+                    {selectedBillboard?.areaStats && <div className="flex flex-col gap-[20px]">
                       <div className="text-[30px] leading-[40px] font-black text-black">Getting around</div>
                       <div>
-                        <DemographicCharts areaStats={selectedBillboard?.areaStats} />
+                        <DemographicSection areaStats={selectedBillboard?.areaStats} />
                       </div>
-                    </div>
+                    </div>}
                   </div>
                 </div>
               </div>

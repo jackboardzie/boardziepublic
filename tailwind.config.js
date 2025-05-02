@@ -73,6 +73,7 @@ module.exports = {
       },
     },
     screens: {
+      '350': '350px',
       miniMobile: '400px',
       mobile: '500px',
       sm: '640px',  

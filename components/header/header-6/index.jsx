@@ -108,14 +108,6 @@ const Header1 = () => {
                     Creative
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href="/drone-service"
-                    className="block py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700"
-                  >
-                    Real Estate
-                  </Link>
-                </li>
                 <li className="">
                   <AddListing renderTrigger={({ onClick }) => (<div
                     onClick={onClick}

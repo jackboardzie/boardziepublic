@@ -1,5 +1,4 @@
 // hooks/useUserLocationBounds.ts
-"use client";
 import { useEffect, useState } from "react";
 import { useGoogleMaps } from "./useGoogleMaps";
 
@@ -15,7 +14,7 @@ type Bounds = {
   swLng: number;
 };
 
-export function useUserLocationBounds(radiusInMeters = 5000) {
+export function useUserLocationBounds(radiusInMeters = 500) {
   const [location, setLocation] = useState<Location | null>(null);
   const [bounds, setBounds] = useState<Bounds | null>(null);
   const [error, setError] = useState<string | null>(null);

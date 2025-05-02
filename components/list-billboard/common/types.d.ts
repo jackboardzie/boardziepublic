@@ -11,4 +11,5 @@ export interface WhyListTypes {
             value: string;
         };
     };
+    sale_type: string
 }
