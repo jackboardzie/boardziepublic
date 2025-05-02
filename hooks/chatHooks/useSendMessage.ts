@@ -61,7 +61,7 @@ const useSendMessage = () => {
                 },
                 (old: any) => ({
                     ...old,
-                    messages: [...(old?.messages || [])],
+                    messages: [...(old?.messages || []),newMessage],
                 })
             );
 
