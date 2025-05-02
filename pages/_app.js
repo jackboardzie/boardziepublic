@@ -41,9 +41,9 @@ function App({ Component, pageProps, user }) {
     <main className="">
       <QueryClientProvider client={queryClient}>
         <AuthProvider initialUser={user}>
-          <HookContextProvider>
-            <BillboardContextProvider>
-              <SocketProvider>
+          <SocketProvider>
+            <HookContextProvider>
+              <BillboardContextProvider>
                 <NoteState>
                   <MainContextProvider>
                     <TypingProvider>
@@ -55,9 +55,9 @@ function App({ Component, pageProps, user }) {
                     </TypingProvider>
                   </MainContextProvider>
                 </NoteState>
-              </SocketProvider>
-            </BillboardContextProvider>
-          </HookContextProvider>
+              </BillboardContextProvider>
+            </HookContextProvider>
+          </SocketProvider>
         </AuthProvider>
       </QueryClientProvider>
     </main>
