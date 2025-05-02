@@ -53,7 +53,7 @@ export default function Categories() {
                 }
             }
             setfindVAl(e.target.value)
-            let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/startsWith?searchTerm=${e.target.value}&page=${pageNow || 1}&branch=${branchName}`
+            let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/startsWith?searchTerm=${e.target.value}&page=${pageNow || 1}&branch=${branchName}`
             let result = await axios.get(url)
             setPagesNum(Math.ceil(result.data.totalCount / 20))
             for (let n in result?.data?.result) {
@@ -72,7 +72,7 @@ export default function Categories() {
     }
     async function checkStats() {
         try {
-            let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getStats`
+            let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/getStats`
             let res = await axios(url)
             let data = res.data
             let subject = null
@@ -89,7 +89,7 @@ export default function Categories() {
 
     async function fetchDefaultPara() {
         try {
-            let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/para/getDefaultPara?type=default&for=${labelFor}`
+            let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/para/getDefaultPara?type=default&for=${labelFor}`
             let res = await axios.get(url)
             res = res.data
 
@@ -103,7 +103,7 @@ export default function Categories() {
     async function CreateDoc(e, name, countryId, newbranch) {
         e.preventDefault()
         try {
-            let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/create`
+            let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/create`
             let body = {
                 branch: newbranch,
                 name,

@@ -24,7 +24,7 @@ const App = () => {
     },[pageNow])
     async function fetchData(pageNum=1){
         try{
-        const url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/contact/fetch?limit=${limit}&page=${pageNum}`
+        const url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/contact/fetch?limit=${limit}&page=${pageNum}`
         let authorization = localStorage.getItem('authorization')
         let res = await axios.get(url,{headers:{authorization}})
         res = res.data
@@ -38,7 +38,7 @@ const App = () => {
     async function showData(el){
         setModalData(el)
         setIsOpen(true)
-        const url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/contact/read/${el?._id}`
+        const url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/contact/read/${el?._id}`
         let authorization = localStorage.getItem('authorization')
         let res = await axios.get(url,{headers:{authorization}})
         let prevElem = {...el}

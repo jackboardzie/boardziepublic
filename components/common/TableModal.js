@@ -27,7 +27,7 @@
 //   const onChange = async (checked) => {
 //     // setChecked(checked)
 //     if (checked) {
-//       let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/updatePara/${elem._id}`
+//       let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/updatePara/${elem._id}`
 //       let body = {
 //         branch: branch,
 //         mode: 'update'

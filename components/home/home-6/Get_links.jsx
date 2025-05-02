@@ -9,7 +9,7 @@ export default async function GetData(mode='city',count){
         page = splitedElem[1] || 1
     }
 
-    let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/allLinks?mode=${mode}&count=${count}&page=${page}`
+    let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/allLinks?mode=${mode}&count=${count}&page=${page}`
     
     console.log(url)
     let result = await axios.get(url)

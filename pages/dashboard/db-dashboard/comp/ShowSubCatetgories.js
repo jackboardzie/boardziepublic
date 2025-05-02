@@ -37,7 +37,7 @@ export default function ShowSubCatetgories({elem,index,editC2,setEditC2,quizData
             const res = await i.Confirm(`Do you want to Update ${cos} to ${subCateg}`)
             if (res) {
                 try {
-                    let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/subcategory/update/${elem._id}`
+                    let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/subcategory/update/${elem._id}`
                     let data = {
                         name: subCateg
                     }

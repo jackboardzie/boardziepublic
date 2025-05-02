@@ -13,7 +13,7 @@
 //     }
 //     async function fetchVals(){
 //         try{
-//         let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getVals?branch=${branch}`
+//         let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/getVals?branch=${branch}`
 //         let res = await axios.get(url)
 //         setOptions(res.data.data)
 //         console.log(res.data)

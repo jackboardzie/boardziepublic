@@ -34,7 +34,7 @@
 //                     //   if(val?.length===0){
 //                     //     return i.showAlert('There Should be TextArea Value',true)
 //                     //   }
-//                     let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/head/updateHead?type=${elem._id}`
+//                     let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/head/updateHead?type=${elem._id}`
 //                     // let body ={
 //                     //   para:data
 //                     // }
@@ -49,7 +49,7 @@
 //             }
 //         } else {
 //             try {
-//                 let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/head/customizeHead?type=default&for=${labelFor}`
+//                 let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/head/customizeHead?type=default&for=${labelFor}`
 //                 let body = data
 //                 if (parentId) { body.parentId = parentId }
 //                 let res = await axios.post(url, body)
@@ -69,7 +69,7 @@
 //             try{
 //             // http://localhost:8000/api/v1/para/updatePara?type=64cdf6346b818009cf5c9718
 
-//             let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/head/updateHead?type=${elem?._id}&default=true`
+//             let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/head/updateHead?type=${elem?._id}&default=true`
 //             let body = {
 //                 branch: branch,
 //                 mode: 'update'

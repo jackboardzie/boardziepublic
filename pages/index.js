@@ -25,7 +25,7 @@ const MainRoot = ({ data }) => {
   );
 };
 // export async function getServerSideProps(context) {
-//   const host = process.env.NEXT_PUBLIC_HOST
+//   const host = process.env.NEXT_PUBLIC_SERVER_URL
 //   let result = null
 //   try{
 //   let url = `${host}/api/v1/links/getRandom?branch=both&limit=100&countryLimit=20`

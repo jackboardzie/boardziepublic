@@ -13,7 +13,7 @@ setMsg({...msg,[e?.target?.name]:e?.target?.value})
     
     let body = msg
     try{
-    let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/contact/send`
+    let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/contact/send`
     let result = await axios.post(url,body)
     result = result?.data
     

@@ -52,7 +52,7 @@ export default function Categories() {
                 }
             }
             setfindVAl(e.target.value)
-            let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/startsWith?mode=seo&searchTerm=${e.target.value}&page=${pageNow||1}&branch=${branchName}`
+            let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/startsWith?mode=seo&searchTerm=${e.target.value}&page=${pageNow||1}&branch=${branchName}`
             let result = await axios.get(url)
             setPagesNum(Math.ceil(result.data.totalCount/20))
             for (let n in result?.data?.result) {
@@ -70,7 +70,7 @@ export default function Categories() {
     }
     async function checkStats() {
         try{
-        let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getStats`
+        let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/getStats`
         let res = await axios(url)
         let data = res.data
         
@@ -90,7 +90,7 @@ export default function Categories() {
     },[])
 async function fetchDefaultPara(){
     try{
-        let url =  `${process.env.NEXT_PUBLIC_HOST}/api/v1/head/getDefaultHead?type=default&for=${labelFor}`
+        let url =  `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/head/getDefaultHead?type=default&for=${labelFor}`
         let res = await axios.get(url)
         res=res.data
         setDefaultPara((res?.data || ''))

@@ -51,7 +51,7 @@ const Surroundings = ({ result, mode, countryName }) => {
   useEffect(() => {}, []);
   async function getNextData() {
     try {
-      let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getRandom?limit=${
+      let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/getRandom?limit=${
         process.env.NEXT_PUBLIC_PERPAGE
       }&page=${pageNow}${countryName ? "&countryName=" + countryName : ""}${
         mode === "location" ? "&branch=country" : ""

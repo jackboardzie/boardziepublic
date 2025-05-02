@@ -8,7 +8,7 @@ function CheckAuth(props) {
             const cookieValue = localStorage.getItem('authorization');
             props.setLoading(true)
             if (cookieValue) {
-                let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/users/getUser?populate=country,state,profession`
+                let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/users/getUser?populate=country,state,profession`
                 const response = await fetch(url, {
                     method: 'POST',
                     headers: {
@@ -19,7 +19,7 @@ function CheckAuth(props) {
 
                 props.setLoggedFunc && props.setLoggedFunc(true)
                 if (cookieValue) {
-                    let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/users/getUser?populate=country,state,profession`
+                    let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/users/getUser?populate=country,state,profession`
                     const response = await fetch(url, {
                         method: 'POST',
                         headers: {

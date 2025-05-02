@@ -249,10 +249,10 @@ export async function getServerSideProps(context) {
 
   if (query.country && query.airport) {
     try {
-      // let getNearLocationsUrl = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getRandom?${process.env.NEXT_PUBLIC_PERPAGE}`
+      // let getNearLocationsUrl = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/getRandom?${process.env.NEXT_PUBLIC_PERPAGE}`
       // let res = await axios.get(getNearLocationsUrl)
       // res = res.data
-      let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getAirports?name=${query.airport}&parentCountryName=${query.country}&lang=${locale}`
+      let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/getAirports?name=${query.airport}&parentCountryName=${query.country}&lang=${locale}`
       let result = await axios.get(url)
       result = result.data
       data = result.data || null

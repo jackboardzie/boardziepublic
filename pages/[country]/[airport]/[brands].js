@@ -298,7 +298,7 @@ const Destinations = ({ isFind, data }) => {
 //     if (query.country && query.airport) {
 //         try {
 //             if (query.airport != 'company' && query.airport != 'brands') {
-//                 let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getBrands?name=${query.brands}&airport=${query.airport}&country=${query.country}&lang=${locale}`
+//                 let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/getBrands?name=${query.brands}&airport=${query.airport}&country=${query.country}&lang=${locale}`
 //                 let result = await axios.get(url)
 //                 result = result.data
 //                 data = result.data || null
@@ -308,7 +308,7 @@ const Destinations = ({ isFind, data }) => {
 //                 }
 //             }
 //             else {
-//                 let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/getCountryBrands?name=${query.brands}&country=${query.country}&lang=${locale}`
+//                 let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/getCountryBrands?name=${query.brands}&country=${query.country}&lang=${locale}`
 //                 let result = await axios.get(url)
 //                 result = result.data
                 

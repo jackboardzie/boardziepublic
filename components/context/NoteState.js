@@ -94,7 +94,7 @@ function NoteState(props) {
   const checkIsRead=async ()=>{
     
     try{
-    const url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/contact/isNew`
+    const url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/contact/isNew`
     let authorization = localStorage.getItem('authorization')
     let res = await axios.get(url,{headers:{authorization}})
     

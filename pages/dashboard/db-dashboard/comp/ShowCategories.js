@@ -52,7 +52,7 @@
 //     async function getLogs() {
 
 //         try {
-//             let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/logs/getLogs`
+//             let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/logs/getLogs`
 //             let authorization = localStorage.getiTEM('authorization')
 //             let data = {
 //                 ids: elem?._id
@@ -75,7 +75,7 @@
 
 //     async function getSC() {
 //         try {
-//             let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/subcategory/startswith?category=${elem?._id}`
+//             let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/subcategory/startswith?category=${elem?._id}`
 //             let res = await axios.get(url)
 //             setQuizData(res.data.data)
 //         } catch (err) {
@@ -87,7 +87,7 @@
 //         let val = await i.Confirm('Are You Sure You Want To Delete Category?')
 //         if (val) {
 //             try {
-//                 let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/category/${perma ? 'delete' : 'trash'}/${id}`
+//                 let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/category/${perma ? 'delete' : 'trash'}/${id}`
 
 //                 const authorization = localStorage.getItem('authorization')
 //                 const config = {
@@ -123,7 +123,7 @@
 //             if (res) {
 //                 try {
 //                     let vari;
-//                     let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/category/updateName/${e.target.getAttribute('name') === 'category' ? cos : elem.name}`
+//                     let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/category/updateName/${e.target.getAttribute('name') === 'category' ? cos : elem.name}`
 //                     let data = {
 //                         name: categ
 //                     }
@@ -156,7 +156,7 @@
 //     }
 //     async function createSubcategory() {
 //         try {
-//             let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/subcategory/create`
+//             let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/subcategory/create`
 //             let data = {
 //                 name: scText,
 //                 category: elem?._id
@@ -187,7 +187,7 @@
 //             let body = {}
 //             body.status = status
 //             let authorization = localStorage.getItem('authorization')
-//             let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/category/update/${elem?._id}`
+//             let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/category/update/${elem?._id}`
 //             let res = await axios.patch(url, body, { headers: { authorization } })
 //             i.showAlert(`Make Status ${status}`)
 //             getRC()
@@ -206,7 +206,7 @@
 //     async function AddBrands(e,brandId, branchName, parentId, Bname = branch) {
 //         e.preventDefault()
 //         try {
-//             let url = `${process.env.NEXT_PUBLIC_HOST}/api/v1/links/addToCity/${parentId}`
+//             let url = `${process.env.NEXT_PUBLIC_SERVER_URL}/api/v1/links/addToCity/${parentId}`
 //             let body = {
 //                 brandId: brandId,
 //                 brandbranch: branchName,

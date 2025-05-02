@@ -135,7 +135,7 @@ const index = ({ host }) => {
 };
 
 // export async function getServerSideProps() { 
-//   const host = process.env.NEXT_PUBLIC_HOST
+//   const host = process.env.NEXT_PUBLIC_SERVER_URL
 //   return {
 //     props: {
 //       host
