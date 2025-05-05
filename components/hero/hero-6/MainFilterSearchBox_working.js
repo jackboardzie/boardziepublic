@@ -82,7 +82,7 @@ export default function App({ locale }) {
           </div>
           <div className="flex items-center justify-center gap-[10px]">
             <PrimaryButton title="Go!" type="button" onClick={handleGoClick} className="w-[110px] h-max px-[14px] py-[5px]" />
-            <PrimaryButton title="Random" type="button" onClick={handleExploreClick} className="w-[110px] h-max px-[14px] py-[5px]" />
+            {/* <PrimaryButton title="Random" type="button" onClick={handleExploreClick} className="w-[110px] h-max px-[14px] py-[5px]" /> */}
           </div>
         </div>
       </div>
