@@ -7,7 +7,7 @@ export default function Seo({ pageTitle }){
     <Head>
       <title>
         {pageTitle &&
-          `${pageTitle} | Boardzie`}
+          `${pageTitle}`}
       </title>
       
       <meta name="viewport" content="width=device-width, initial-scale=1" />

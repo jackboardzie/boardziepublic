@@ -12,7 +12,7 @@ i18n.use(initReactI18next).init({
     en: {
       translation: {
         homepage_front_heading:
-          "Affordable Billboard Rentals – Search, Compare, and Advertise",
+          "Boardzie-  The billboard company",
         line_below_heading_home_hero:
           "Discover prime advertising locations at exclusive deals",
         best_price_gurrante: "Best Price Guarantee",

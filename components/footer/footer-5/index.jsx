@@ -8,7 +8,7 @@ import Social from "../../common/social/Social";
 
 const index = () => {
   return (
-    <footer className="footer -type-2 bg-dark-2 pb-[5rem] md:pb-0 text-white">
+    <footer className="footer -type-2 !bg-blue-900 pb-[5rem] md:pb-0 text-white">
       <div className="container">
         <div className="pt-60 pb-60">
           <div className="row y-gap-40 justify-between xl:justify-start">
