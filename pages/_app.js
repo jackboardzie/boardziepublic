@@ -31,6 +31,15 @@ if (typeof window !== "undefined") {
 function App({ Component, pageProps, user }) {
   const [queryClient] = useState(() => new QueryClient());
   useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker
+        .register('/service-worker.js')
+        .then((reg) => console.log('SW registered:', reg))
+        .catch((err) => console.error('SW registration failed:', err));
+    }
+  }, []);
+  
+  useEffect(() => {
     Aos.init({
       duration: 1200,
       once: true,
