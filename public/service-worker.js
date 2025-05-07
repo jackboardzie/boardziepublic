@@ -1,16 +1,8 @@
-self.addEventListener('install', (event) => {
-    self.skipWaiting(); // activate immediately
-  });
+self.addEventListener('fetch', (event) => {
+    if (event.request.method !== 'GET') return;
   
-  self.addEventListener('activate', (event) => {
-    clients.claim(); // become active right away
-  });
-  
-  // Cache tiles, Street View images
-  self.addEventListener('fetch', (event) => {
     const requestURL = new URL(event.request.url);
   
-    // Cache Google Maps tiles & images
     if (
       requestURL.hostname.includes('googleapis.com') ||
       requestURL.hostname.includes('gstatic.com') ||
@@ -29,9 +21,7 @@ self.addEventListener('install', (event) => {
                 }
                 return networkResponse;
               })
-              .catch(() => {
-                return cachedResponse || Response.error(); // fallback
-              });
+              .catch(() => cachedResponse || Response.error());
           });
         })
       );
