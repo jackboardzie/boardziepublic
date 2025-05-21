@@ -19,6 +19,8 @@ export interface UseNearestBillboardsOptions {
     searchName?: string;
     page?: number;
     limit?: number;
+    lat?: number;
+    lng?: number;
 }
 
 export interface UseNearestBillboardsResult {
@@ -28,24 +30,39 @@ export interface UseNearestBillboardsResult {
     refetch: () => void;
 }
 
+function getBoundsFromLatLng(lat: number, lng: number, radiusMeters = 12000) {
+    const earthRadius = 6378137;
+    const latDelta = (radiusMeters / earthRadius) * (180 / Math.PI);
+    const lngDelta = (radiusMeters / (earthRadius * Math.cos((Math.PI * lat) / 180))) * (180 / Math.PI);
+
+    return {
+        neLat: lat + latDelta,
+        neLng: lng + lngDelta,
+        swLat: lat - latDelta,
+        swLng: lng - lngDelta,
+    };
+}
+
 export default function useNearestBillboards({
     searchName,
     page,
     limit = 20,
+    lat,
+    lng
 }: UseNearestBillboardsOptions = {}): UseNearestBillboardsResult {
     const { bounds, error: boundsError } = useUserLocationBounds(5000);
     const { user } = useAuth();
-
+    const bounds_using = (lat&&lng)?useMemo(() => getBoundsFromLatLng(lat, lng), [lat, lng]):bounds;
     // build query params object
     const params = useMemo(() => ({
-        ...(bounds?.neLat && { neLat: bounds.neLat }),
-        ...(bounds?.neLng && { neLng: bounds.neLng }),
-        ...(bounds?.swLat && { swLat: bounds.swLat }),
-        ...(bounds?.swLng && { swLng: bounds.swLng }),
+        ...(bounds_using?.neLat && { neLat: bounds_using.neLat }),
+        ...(bounds_using?.neLng && { neLng: bounds_using.neLng }),
+        ...(bounds_using?.swLat && { swLat: bounds_using.swLat }),
+        ...(bounds_using?.swLng && { swLng: bounds_using.swLng }),
         ...(searchName && { searchName }),
         ...(page && { page }),
         ...(limit && { limit }),
-    }), [bounds, searchName?.length, page, limit]);
+    }), [bounds_using, searchName?.length, page, limit]);
 
     const {
         data: rawData = [],

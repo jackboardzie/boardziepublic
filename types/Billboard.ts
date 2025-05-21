@@ -116,6 +116,7 @@ export interface AreaStats {
   raceWhite?: number;
   raceBlack?: number;
   raceAsian?: number;
+  raceHisp?: number;
   homeOwnership?: number;
   familySize?: number;
   density?: number;

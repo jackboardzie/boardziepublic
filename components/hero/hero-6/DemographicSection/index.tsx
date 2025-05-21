@@ -30,6 +30,7 @@ export default function DemographicSection({ areaStats }: { areaStats: AreaStats
         raceWhite,
         raceBlack,
         raceAsian,
+        raceHisp,
         raceNative,
         racePacific,
         raceOther,
@@ -69,13 +70,14 @@ export default function DemographicSection({ areaStats }: { areaStats: AreaStats
         { name: "Asian", value: raceAsian, colorCode: '#ffc658' },
         { name: "Native", value: raceNative, colorCode: '#ff8042' },
         { name: "Pacific", value: racePacific, colorCode: '#8dd1e1' },
+        { name: "Hispanic", value: raceHisp.toFixed(1), colorCode: '#c4b4ff' },
         { name: "Other", value: raceOther, colorCode: '#a4de6c' },
         { name: "Multiple", value: raceMultiple, colorCode: '#d0ed57' }
     ].filter(d => d.value !== undefined);
 
     return (
-        <div className="rounded-xl shadow-md p-4 border space-y-6 flex flex-col gap-[30px] max-mobile:gap-[20px] max-mobile:!p-2">
-            <div className="flex flex-col">
+        <div className="rounded-xl p-4 space-y-6 flex flex-col gap-[30px] max-mobile:gap-[20px] max-mobile:!p-2">
+            {/* <div className="flex flex-col">
                 <div className="w-full h-[60px] flex-center text-[20px] leading-[30px] font-bold border !border-b-0 bg-gray-100 rounded-[10px_10px_0px_0px] overflow-hidden">Statistics</div>
                 <div className="grid grid-cols-2 w-full border rounded-[0px_0px_10px_10px] overflow-hidden max-md:!grid-cols-1">
                     {statsData?.length > 0 && statsData?.map((stats, i) => {
@@ -93,11 +95,11 @@ export default function DemographicSection({ areaStats }: { areaStats: AreaStats
                         )
                     })}
                 </div>
-            </div>
+            </div> */}
             {/* Racial Composition */}
             {
                 raceData.length > 0 && (
-                    <div className="flex flex-col gap-[20px] border rounded-[10px] p-[20px]">
+                    <div className="flex flex-col gap-[20px] rounded-[10px]">
                         <div className="text-[20px] leading-[30px] font-bold">Race Graph</div>
                         <div className="w-max flex items-center max-md:flex-col max-md:!items-start max-md:!w-full">
                             <ResponsiveContainer className={`!h-[200px] !min-w-[230px] max-w-[600px]`}>
@@ -122,7 +124,7 @@ export default function DemographicSection({ areaStats }: { areaStats: AreaStats
                                     {raceData?.map((d, idx) => (
                                         <div key={`${d?.name}-${idx}`} className="flex items-center gap-[10px]">
                                             <div style={{ backgroundColor: d?.colorCode}} className={`w-[10px] h-[10px] rounded-full shrink-0`} />
-                                            <div className={`text-[14px] left-[20px] text-black flex items-center gap-[5px]`}>
+                                            <div className={`text-[16px] left-[20px] text-black font-medium flex items-center gap-[5px]`}>
                                                 <span>{d?.name}:</span>
                                                 <span>{d?.value}%</span>
                                             </div>

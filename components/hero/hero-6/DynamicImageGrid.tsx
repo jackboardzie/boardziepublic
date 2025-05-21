@@ -14,7 +14,7 @@ interface DynamicImageGridProps {
 }
 
 export default function DynamicImageGrid({ images, onShowMore, status }: DynamicImageGridProps) {
-    const count = images.length;
+    const count = images?.length;
     const moreCount = count - 5;
     const isMax768 = useMediaQuery({ maxWidth: 768 })
     const [isHovered, setIsHovered] = useState(false);
