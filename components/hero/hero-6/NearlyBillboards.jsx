@@ -22,7 +22,7 @@ const NearlyBillboards = ({ lat, lng }) => {
         <div className="flex flex-col lg:flex-row flex-wrap gap-2">
           {billboards &&
             billboards !== null &&
-            billboards?.map((item) => (
+            billboards?.slice(0,3).map((item) => (
               <a
                 href={item?.link}
                 className="min-w-[350px] rounded-lg block relative"
@@ -48,7 +48,7 @@ const NearlyBillboards = ({ lat, lng }) => {
                     </h4>
                     <a
                       href={item.link}
-                      className="button z-30 col-12 h-60 bg-[white] hover:bg-blue-800 hover:text-white text-dark-1"
+                      className="button z-30 col-12 py-[1rem] bg-[white] hover:bg-blue-800 hover:text-white text-dark-1"
                     >
                       Discover
                     </a>
@@ -64,7 +64,7 @@ const NearlyBillboards = ({ lat, lng }) => {
       <button className="section-slider-nav -next flex-center button -blue-1 bg-white shadow-1 size-[40px] rounded-full sm:d-none js-destination-next">
         <i className="icon icon-chevron-right text-12" />
       </button>
-      <div className="slider-scrollbar bg-light-2 mt-40  js-popular-destination-scrollbar" />
+      <div className="slider-scrollbar bg-light-2 mt-2 lg:mt-[10rem]  js-popular-destination-scrollbar" />
     </>
   );
 };

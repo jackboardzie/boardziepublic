@@ -21,6 +21,7 @@ import { GoogleMap, Marker, useJsApiLoader } from "@react-google-maps/api";
 import NearlyBillboards from "./NearlyBillboards";
 import WikiPreview from "./WikiPreview";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
+import { formatWithCommas } from "@/utils/index";
 const mapContainerStyle = {
   width: "100%",
   height: "400px",
@@ -288,7 +289,9 @@ export default function StreetViewDialogue({
                             <div className="text-[32px] leading-[42px] font-bold flex items-center gap-[15px] max-mobile:text-[26px] max-mobile:leading-[34px]">
                               <span>
                                 {selectedBillboard?.price > 0
-                                  ? `$${selectedBillboard?.price}${
+                                  ? `$${formatWithCommas(
+                                      selectedBillboard?.price
+                                    )}${
                                       selectedBillboard?.listingType == "Rent"
                                         ? "/month"
                                         : ""
@@ -319,24 +322,37 @@ export default function StreetViewDialogue({
                               )}
                             </div>
                             <div className="text-[20px] leading-[28px] font-semibold text-gray-600">
-                              {selectedBillboard?.location?.address}
+                              {selectedBillboard?.location?.address
+                                .split(",")
+                                .slice(0, -1)
+                                .join(" ,")}
                             </div>
                           </div>
-                          <div className="flex items-center gap-[20px] max-xl:gap-[50px]">
+                          <div className="flex flex-col items-center">
                             {selectedBillboard?.size?.width &&
                             selectedBillboard?.size?.height ? (
-                              <div className="flex flex-col items-center justify-center gap-[2px]">
-                                <div className="text-[25px] leading-[28px] font-semibold">
+                              <div className="font-semibold text-lg">
+                                  Dimensions :{" "}
+                                <span className="text-[25px] text-gray-500 leading-[28px] font-semibold">
                                   {selectedBillboard?.size?.width} x{" "}
                                   {selectedBillboard?.size?.height}
-                                </div>
-                                <div className="text-[18px] leading-[24px] font-semibold text-gray-600">
-                                  Dimensions
-                                </div>
+                                </span>
                               </div>
                             ) : (
                               ""
                             )}
+                            <div className="mx-auto lg:mx-[0px]">
+                              {selectedBillboard?.traffic_est ? (
+                                <div className="font-semibold text-lg">
+                                  Traffic Range :{" "}
+                                  <span className="text-gray-500">{selectedBillboard?.traffic_est}</span>
+                                </div>
+                              ) : (
+                                <div className="text-xl font-medium text-gray-500">
+                                  Traffic Data Not Available at this Location
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </div>
                         {/* <div className="flex flex-col gap-[15px]">
@@ -614,7 +630,7 @@ export default function StreetViewDialogue({
                                     src="/img/icons/economic.png"
                                     alt=""
                                   />
-                                  <div>
+                                  <div className="w-full">
                                     {/* Large screen table (4 columns) */}
                                     <table className="hidden lg:table table-auto border border-gray-300 w-full text-sm">
                                       <tbody className="text-[16px]">
@@ -746,36 +762,22 @@ export default function StreetViewDialogue({
                                 </div>
                               </div>
                             </div>
-                            <div className="border w-full my-[15px]" />
+                            {/* <div className="border w-full my-[15px]" />
                             <div className="flex flex-col gap-[20px]">
                               <div className="text-[30px] leading-[40px] font-black text-black">
                                 Traffic
                               </div>
-                              <div className="flex justify-between">
-                                <div className="flex items-center">
+                              <div className="flex w-full lg:w-auto justify-between">
+                                <div className="flex w-full lg:w-auto items-center">
                                   <img
                                     className="w-[250px] hidden lg:block"
                                     src="/img/icons/traffic.png"
                                     alt=""
                                   />
-                                  <div>
-                                    {selectedBillboard?.traffic_est ? (
-                                      <div className="font-semibold text-lg">
-                                        Traffic Range :{" "}
-                                        <span>
-                                          {selectedBillboard?.traffic_est}
-                                        </span>
-                                      </div>
-                                    ) : (
-                                      <div className="text-xl font-medium">
-                                        Traffic Data Not Available at this
-                                        Location
-                                      </div>
-                                    )}
-                                  </div>
+                                  
                                 </div>
                               </div>
-                            </div>
+                            </div> */}
                             <div className="border w-full my-[15px]" />
                             <div className="flex flex-col gap-[20px]">
                               <div className="text-[30px] leading-[40px] font-black text-black">
@@ -814,7 +816,7 @@ export default function StreetViewDialogue({
                         )}
                       </div>
 
-                      <div className="w-full lg:w-[300px] sticky top-28 shrink-0 flex flex-col gap-[20px]">
+                      <div className="w-full lg:w-[300px] sticky bottom-0 lg:bottom-auto lg:top-28 shrink-0 flex flex-col gap-[20px]">
                         {user?.role !== "admin" &&
                           selectedBillboard?.uploadedBy == "Admin" && (
                             <div
@@ -824,9 +826,9 @@ export default function StreetViewDialogue({
                                   selectedBillboard?.owner?._id
                                 )
                               }
-                              className="border-2 rounded-[8px] p-[10px] cursor-pointer w-full"
+                              className="border-2 bg-white rounded-[8px] p-[10px] cursor-pointer w-full"
                             >
-                              <div className="rounded-[8px] w-full h-[100px] text-[30px] leading-[40px] font-bold text-white bg-blue-800 hover:bg-blue-900 duration-200 transition-colors flex items-center justify-center">
+                              <div className="rounded-[8px] w-full h-[50px] lg:h-[100px] text-[20px] lg:text-[30px] leading-[40px] font-bold text-white bg-blue-800 hover:bg-blue-900 duration-200 transition-colors flex items-center justify-center">
                                 Contact Boardzie
                               </div>
                             </div>

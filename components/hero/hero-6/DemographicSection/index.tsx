@@ -100,7 +100,7 @@ export default function DemographicSection({ areaStats }: { areaStats: AreaStats
             {
                 raceData.length > 0 && (
                     <div className="flex flex-col gap-[20px] rounded-[10px]">
-                        <div className="text-[20px] leading-[30px] font-bold">Race Graph</div>
+                        {/* <div className="text-[20px] leading-[30px] font-bold">Race Graph</div> */}
                         <div className="w-max flex items-center max-md:flex-col max-md:!items-start max-md:!w-full">
                             <ResponsiveContainer className={`!h-[200px] !min-w-[230px] max-w-[600px]`}>
                                 <PieChart>

@@ -12,6 +12,11 @@ export const modifiedPara = (data, cn, ap = '', bname) => {
   return modifiedHtmlCode
 }
 
+export function formatWithCommas(number) {
+  return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+
 export function customizeAirport(data) {
   let val = data?.split("-")
   val = val?.map(el => {

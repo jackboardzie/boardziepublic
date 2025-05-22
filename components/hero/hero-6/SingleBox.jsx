@@ -15,6 +15,7 @@ import { getDaysSince, parseDimensionPart } from "@/utils";
 import { IoEllipsisHorizontalOutline } from "react-icons/io5";
 import { BsUiRadiosGrid, BsCircle } from "react-icons/bs";
 import { GrCompare } from "react-icons/gr";
+import { formatWithCommas } from "@/utils";
 import { FaCheck } from "react-icons/fa6";
 import {
   DropdownMenu,
@@ -245,7 +246,7 @@ export default function SingleBox({
         </div>
         <div className='p-[10px] flex flex-col gap-[5px] mb-2'>
           <div className="flex items-center justify-between gap-[10px]">
-            <div className="text-[20px] left-[30px] font-bold text-black">{billboard?.price > 0 ? `$${billboard?.price}${billboard?.listingType == "Rent" ? "/month" : ""}${billboard?.uploadedBy == "Admin" ? " est." : ""}` : "Call for Price"}</div>
+            <div className="text-[20px] left-[30px] font-bold text-black">{billboard?.price > 0 ? `$${formatWithCommas(billboard?.price)}${billboard?.listingType == "Rent" ? "/month" : ""}${billboard?.uploadedBy == "Admin" ? " est." : ""}` : "Call for Price"}</div>
             {!isSimilarBillboardBox && !isCompare && <EllipsisOptions
               options={ellipsisOptions}
               triggerComponent={<div className="text-blue-500" ><IoEllipsisHorizontalOutline size={30} /></div>} />}
@@ -258,7 +259,7 @@ export default function SingleBox({
             })()}</span> : ''}
             <span>{billboard?.listingType == "Rent" ? "Billboard For Rent" : "Billboard For Sale"}</span>
           </div>
-          <div className="text-[14px] left-[20px]">{billboard?.location?.address ?? `${billboard?.location?.city}, ${billboard?.location?.state}, ${billboard?.location?.country}`}</div>
+          <div className="text-[14px] left-[20px]">{billboard?.location?.address ?billboard?.location?.address.split(',').slice(0,-1).join(' ,') :`${billboard?.location?.city}, ${billboard?.location?.state}`}</div>
           {isSimilarBillboardBox && billboard?.uploadedBy !== "Admin" && <div className="text-[14px] left-[20px] font-medium">{billboard?.status}</div>}
         </div>
       </div>

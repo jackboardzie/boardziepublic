@@ -1,16 +1,18 @@
-"use client"
-import React, { useState, useRef, useCallback, useEffect, useMemo } from "react";
-import {
-  GoogleMap,
-  Marker,
-  OverlayView
-} from "@react-google-maps/api";
+"use client";
+import React, {
+  useState,
+  useRef,
+  useCallback,
+  useEffect,
+  useMemo,
+} from "react";
+import { GoogleMap, Marker, OverlayView } from "@react-google-maps/api";
 import { useSearchParams } from "next/navigation";
 import useNearbyBillboards from "@/hooks/useNearbyBillboards";
 import SearchSideBar from "./SearchSideBar";
 import StreetViewDialogue from "./StreetViewDialogue";
 import LocationSelector from "../../common/LocationSelector";
-import { useMediaQuery } from 'react-responsive'
+import { useMediaQuery } from "react-responsive";
 import { useGoogleMaps } from "@/hooks/useGoogleMaps";
 import Image from "next/image";
 import { LuLoaderCircle } from "react-icons/lu";
@@ -18,7 +20,7 @@ import simplify from "simplify-js";
 import { useBillboardHook } from "@/components/context/BillboardContext";
 import SearchMapSelector from "@/components/common/Selectors/SearchMapSelector";
 import MultipleSelector from "@/components/common/Selectors/MultipleSelector";
-import InfoWindow from "./InfoWindow"
+import InfoWindow from "./InfoWindow";
 import { IoClose } from "react-icons/io5";
 import toast from "react-hot-toast";
 const mapContainerStyle = {
@@ -30,46 +32,61 @@ const defaultCenter = {
   lat: 33.4484, // Default center (Phoenix, Arizona)
   lng: -112.074,
 };
-const defaultPlaceId = "ChIJy3mhUO0SK4cRrBtKNfjHaYw" //(Phoenix, Arizona)
+const defaultPlaceId = "ChIJy3mhUO0SK4cRrBtKNfjHaYw"; //(Phoenix, Arizona)
 
 const listingTypeOptions = [
   // {
   //   name: "All"
   // },
   {
-    name: "For Rent"
+    name: "For Rent",
   },
   {
-    name: "For Sale"
+    name: "For Sale",
   },
   {
-    name: "Sold"
+    name: "Sold",
   },
-]
-
-const mediaTypeOptions = [
-  { name: "Billboard" },
-  { name: "Street Furniture" },
-  { name: "Mobile Billboard" },
-  { name: "Wallscape" },
-  { name: "Transit Display" },
-  { name: "Mall Display" },
-  { name: "Digital Billboard" },
-  { name: "Other" },
-  { name: "Vinyl Billboard" },
-  { name: "Bus Shelter" },
-  { name: "Digital Poster" },
-  { name: "Digital Bulletin" },
-  { name: "Vinyl Bulletin" },
-  { name: "Static" },
-  { name: "Static Poster" },
-  { name: "Street Poster" },
-  { name: "Permanent Bulletin" },
-  { name: "Junior Bulletin" },
-  { name: "Rotary Bulletin" },
-  { name: "Poster" },
-  { name: "Junior Poster" },
 ];
+[
+  { mediaType: "Poster" },
+  { mediaType: "Junior Bulletin" },
+  { mediaType: "Junior Poster" },
+  { mediaType: "Permanent Bulletin" },
+  { mediaType: "Rotary Bulletin" },
+  { mediaType: "Street Furniture" },
+];
+const mediaTypeOptions = [
+  { name: "Poster" },
+  { name: "Junior Bulletin" },
+  { name: "Junior Poster" },
+  { name: "Permanent Bulletin" },
+  { name: "Rotary Bulletin" },
+  { name: "Street Furniture" },
+];
+// const mediaTypeOptions = [
+//   { name: "Billboard" },
+//   { name: "Street Furniture" },
+//   { name: "Mobile Billboard" },
+//   { name: "Wallscape" },
+//   { name: "Transit Display" },
+//   { name: "Mall Display" },
+//   { name: "Digital Billboard" },
+//   { name: "Other" },
+//   { name: "Vinyl Billboard" },
+//   { name: "Bus Shelter" },
+//   { name: "Digital Poster" },
+//   { name: "Digital Bulletin" },
+//   { name: "Vinyl Bulletin" },
+//   { name: "Static" },
+//   { name: "Static Poster" },
+//   { name: "Street Poster" },
+//   { name: "Permanent Bulletin" },
+//   { name: "Junior Bulletin" },
+//   { name: "Rotary Bulletin" },
+//   { name: "Poster" },
+//   { name: "Junior Poster" },
+// ];
 
 const BillboardMap = () => {
   const {
@@ -78,10 +95,10 @@ const BillboardMap = () => {
   } = useBillboardHook();
   const { isLoaded } = useGoogleMaps();
   const searchParams = useSearchParams();
-  const isMax768 = useMediaQuery({ maxWidth: 768 })
+  const isMax768 = useMediaQuery({ maxWidth: 768 });
   const [neVertex, setNeVertex] = useState(null);
   const btnOverlayRef = useRef(null);
-  const mapRef = useRef(null);;
+  const mapRef = useRef(null);
   const dataLayerRef = useRef(null);
   // ← NEW: store the google.maps.Polygon for point‑in‑poly tests
   const polygonRef = useRef(null);
@@ -96,15 +113,21 @@ const BillboardMap = () => {
   const [selectedMediaTypes, setSelectedMediaTypes] = useState(allMediaTypes);
 
   // read params
-  const locationParam = searchParams.get("location") ?? `${defaultCenter?.lat},${defaultCenter?.lng}`;
-  const zoomParam = searchParams.get("zoom") ?? "5"
-  const placeId = searchParams.get("placeId") ?? defaultPlaceId
+  const locationParam =
+    searchParams.get("location") ??
+    `${defaultCenter?.lat},${defaultCenter?.lng}`;
+  const zoomParam = searchParams.get("zoom") ?? "5";
+  const placeId = searchParams.get("placeId") ?? defaultPlaceId;
 
   const [lat, lng] = locationParam.split(",").map(Number);
 
-  const mediaTypesForHook = useMemo(() => (
-    selectedMediaTypes.length === allMediaTypes.length ? ["All"] : selectedMediaTypes
-  ), [selectedMediaTypes, allMediaTypes.length]);
+  const mediaTypesForHook = useMemo(
+    () =>
+      selectedMediaTypes.length === allMediaTypes.length
+        ? ["All"]
+        : selectedMediaTypes,
+    [selectedMediaTypes, allMediaTypes.length]
+  );
 
   const {
     billboards: billboardData,
@@ -112,7 +135,10 @@ const BillboardMap = () => {
     totalCount: totalBillboardsData,
     removeBoundaries,
     setRemoveBoundaries,
-    setNeLat, setNeLng, setSwLat, setSwLng,
+    setNeLat,
+    setNeLng,
+    setSwLat,
+    setSwLng,
   } = useNearbyBillboards(mediaTypesForHook, placeId, lat, lng, 100, 1);
 
   // helper: clear any existing boundary layer
@@ -128,12 +154,14 @@ const BillboardMap = () => {
   };
 
   const handleSidebarClick = useCallback((billboard) => {
-    setSelectedBillboard(billboard);
-    if (mapRef.current) {
-      mapRef.current.panTo({
-        lat: billboard?.location?.coordinates[1],
-        lng: billboard?.location?.coordinates[0],
-      });
+    if (billboard) {
+      setSelectedBillboard(billboard);
+      if (mapRef.current) {
+        mapRef.current.panTo({
+          lat: billboard?.location?.coordinates[1],
+          lng: billboard?.location?.coordinates[0],
+        });
+      }
     }
   }, []);
 
@@ -170,7 +198,7 @@ const BillboardMap = () => {
           strokeColor: "Black",
           strokeWeight: 2,
           fillOpacity: 0.1,
-          fillColor: 'Black'
+          fillColor: "Black",
         });
         dataLayerRef.current = dataLayer;
 
@@ -179,7 +207,9 @@ const BillboardMap = () => {
         if (geojson.type === "Polygon") {
           paths = [geojson.coordinates[0].map(([lng, lat]) => ({ lat, lng }))];
         } else {
-          paths = geojson.coordinates.map(poly => poly[0].map(([lng, lat]) => ({ lat, lng })));
+          paths = geojson.coordinates.map((poly) =>
+            poly[0].map(([lng, lat]) => ({ lat, lng }))
+          );
         }
 
         // simplify the outer ring only
@@ -207,7 +237,7 @@ const BillboardMap = () => {
 
         // finally fit & update bounds
         const bounds = new google.maps.LatLngBounds();
-        paths.flat().forEach(pt => bounds.extend(pt));
+        paths.flat().forEach((pt) => bounds.extend(pt));
         setPolygonBounds(bounds);
 
         // — fit map to that boundary
@@ -223,56 +253,51 @@ const BillboardMap = () => {
   };
 
   // 1️⃣ onLoad: center & fit true geometry bounds
-  const handleMapLoad = useCallback((map) => {
-    mapRef.current = map;
+  const handleMapLoad = useCallback(
+    (map) => {
+      mapRef.current = map;
 
-    if (!locationParam || !zoomParam) {
-      map.setCenter(defaultCenter);
-      map.setZoom(5);
-      clearBoundary()
-      return
-    }
+      if (!locationParam || !zoomParam) {
+        map.setCenter(defaultCenter);
+        map.setZoom(5);
+        clearBoundary();
+        return;
+      }
 
-    const [lat, lng] = locationParam.split(",").map(Number);
-    const zoom = parseInt(zoomParam, 10);
-    const google = window.google;
+      const [lat, lng] = locationParam.split(",").map(Number);
+      const zoom = parseInt(zoomParam, 10);
+      const google = window.google;
 
-    const fallback = () => {
-      map.setCenter({ lat, lng });
-      map.setZoom(zoom);
-      clearBoundary()
-    };
+      const fallback = () => {
+        map.setCenter({ lat, lng });
+        map.setZoom(zoom);
+        clearBoundary();
+      };
 
-    // 1a) if we have a placeId, use PlacesService
-    if (placeId && google.maps.places) {
-      const svc = new google.maps.places.PlacesService(map);
-      svc.getDetails(
-        { placeId, fields: ["geometry", "name", "formatted_address"] },
-        (place, status) => {
-          if (
-            status === google.maps.places.PlacesServiceStatus.OK &&
-            place.geometry &&
-            place.name
-          ) {
-            // try polygon draw by name
-            fetchAndDrawPolygon(map, place.name);
+      // 1a) if we have a placeId, use PlacesService
+      if (placeId && google.maps.places) {
+        const svc = new google.maps.places.PlacesService(map);
+        svc.getDetails(
+          { placeId, fields: ["geometry", "name", "formatted_address"] },
+          (place, status) => {
+            if (
+              status === google.maps.places.PlacesServiceStatus.OK &&
+              place.geometry &&
+              place.name
+            ) {
+              // try polygon draw by name
+              fetchAndDrawPolygon(map, place.name);
+            } else {
+              fallback();
+            }
           }
-          else {
-            fallback();
-          }
-        }
-      );
-    }
-    // 1b) fallback: reverse-geocode for a viewport or bbox, then draw that polygon name
-    else {
-      const geocoder = new google.maps.Geocoder();
-      geocoder.geocode(
-        { location: { lat, lng } },
-        (results, status) => {
-          if (
-            status === "OK" &&
-            results?.[0]?.geometry
-          ) {
+        );
+      }
+      // 1b) fallback: reverse-geocode for a viewport or bbox, then draw that polygon name
+      else {
+        const geocoder = new google.maps.Geocoder();
+        geocoder.geocode({ location: { lat, lng } }, (results, status) => {
+          if (status === "OK" && results?.[0]?.geometry) {
             const res = results[0];
             // try admin area name
             const placeName =
@@ -290,14 +315,16 @@ const BillboardMap = () => {
           } else {
             fallback();
           }
-        }
-      );
-    }
-  }, [locationParam, zoomParam, placeId]);
+        });
+      }
+    },
+    [locationParam, zoomParam, placeId]
+  );
 
   // --- inside BillboardMap, alongside your other useEffects ---
   useEffect(() => {
     if (!mapRef.current) return;
+    console.log("The New PlaceId is ", placeId);
 
     // 1) parse the fresh params
     const [newLat, newLng] = locationParam.split(",").map(Number);
@@ -309,24 +336,25 @@ const BillboardMap = () => {
     // 3) recenter & zoom
     mapRef.current.setCenter({ lat: newLat, lng: newLng });
     mapRef.current.setZoom(newZoom);
-
-    // 4) if we have a placeId, fetch & draw that polygon again
-    if (placeId && window.google?.maps?.places) {
-      const svc = new window.google.maps.places.PlacesService(mapRef.current);
-      svc.getDetails(
-        { placeId, fields: ["name"] },
-        (place, status) => {
-          if (
-            status === window.google.maps.places.PlacesServiceStatus.OK &&
-            place.name
-          ) {
-            fetchAndDrawPolygon(mapRef.current, place.name);
-          }
-        }
-      );
+    if (placeId && placeId !== defaultPlaceId) {
+      handleSidebarClick(billboardData[0]);
     }
-  }, [locationParam, zoomParam, placeId]);
-
+    // 4) if we have a placeId, fetch & draw that polygon again
+    // if (placeId && window.google?.maps?.places) {
+    //   const svc = new window.google.maps.places.PlacesService(mapRef.current);
+    //   svc.getDetails(
+    //     { placeId, fields: ["name"] },
+    //     (place, status) => {
+    //       if (
+    //         status === window.google.maps.places.PlacesServiceStatus.OK &&
+    //         place.name
+    //       ) {
+    //         fetchAndDrawPolygon(mapRef.current, place.name);
+    //       }
+    //     }
+    //   );
+    // }
+  }, [locationParam, zoomParam, placeId, mapRef.current]);
 
   // 2️⃣ keep your existing handleMapIdle + markers + infoWindows …
   const handleMapIdle = useCallback(() => {
@@ -350,11 +378,11 @@ const BillboardMap = () => {
 
   const handleInfoWindowClick = () => {
     // toast.success("Clicked!")
-    console.log("selectedBillboard: ", selectedBillboard)
+    console.log("selectedBillboard: ", selectedBillboard);
     if (selectedBillboard) {
       setIsDialogOpen(true);
-    };
-    return
+    }
+    return;
   };
 
   const fetchBillboardById = async (id) => {
@@ -375,7 +403,6 @@ const BillboardMap = () => {
     }
   };
 
-
   const handleRemoveBoundary = async () => {
     // 1) if we have a polygon, snap the map to exactly that box
     if (polygonBounds && mapRef.current) {
@@ -395,11 +422,17 @@ const BillboardMap = () => {
 
     // 3) flip us into viewport mode
     setRemoveBoundaries(true);
-  }
+  };
 
   // new effect: whenever we switch into “all data” mode, fit the map to every marker
   useEffect(() => {
-    if (!removeBoundaries || !mapRef?.current || !polygonRef?.current || billboardData?.length === 0) return;
+    if (
+      !removeBoundaries ||
+      !mapRef?.current ||
+      !polygonRef?.current ||
+      billboardData?.length === 0
+    )
+      return;
 
     const bounds = new window.google.maps.LatLngBounds();
     billboardData?.forEach((bb) => {
@@ -415,22 +448,27 @@ const BillboardMap = () => {
   useEffect(() => {
     if (!mapRef.current) return;
     const bid = searchParams.get("billboardId");
-    if (bid) { fetchBillboardById(bid); return; }
+    if (bid) {
+      fetchBillboardById(bid);
+      return;
+    }
     // else location is handled in onLoad
   }, [searchParams]);
 
   useEffect(() => {
     if (removeBoundaries) {
-      clearBoundary()
+      clearBoundary();
       dataLayerRef.current?.setMap(null);
       polygonRef.current = null;
     }
-  }, [handleRemoveBoundary, removeBoundaries])
+  }, [handleRemoveBoundary, removeBoundaries]);
 
-
-  if (!isLoaded) return <div className="w-full h-[90vh] flex items-center justify-center">
-    <LuLoaderCircle className="animate-spin text-blue-500 size-[40px]" />
-  </div>;
+  if (!isLoaded)
+    return (
+      <div className="w-full h-[90vh] flex items-center justify-center">
+        <LuLoaderCircle className="animate-spin text-blue-500 size-[40px]" />
+      </div>
+    );
 
   return (
     <>
@@ -469,28 +507,29 @@ const BillboardMap = () => {
             defaultCenter={defaultCenter}
             zoom={5}
             options={{
-              gestureHandling: isMax768 ? 'greedy' : 'auto',
-              zoomControl: true
+              gestureHandling: isMax768 ? "greedy" : "auto",
+              zoomControl: true,
             }}
             onLoad={handleMapLoad}
             onIdle={handleMapIdle} // ✅ Fetch data when map stops moving
           >
-            {billboardData && billboardData?.map((billboard) => (
-              <Marker
-                key={billboard?._id}
-                position={{
-                  lat: billboard?.location?.coordinates?.[1],
-                  lng: billboard?.location?.coordinates?.[0],
-                }}
-                onClick={() => handleMarkerClick(billboard)}
-                icon={{
-                  url:
-                    selectedBillboard?._id === billboard?._id
-                      ? "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
-                      : "http://maps.google.com/mapfiles/ms/icons/red-dot.png",
-                }}
-              />
-            ))}
+            {billboardData &&
+              billboardData?.map((billboard) => (
+                <Marker
+                  key={billboard?._id}
+                  position={{
+                    lat: billboard?.location?.coordinates?.[1],
+                    lng: billboard?.location?.coordinates?.[0],
+                  }}
+                  onClick={() => handleMarkerClick(billboard)}
+                  icon={{
+                    url:
+                      selectedBillboard?._id === billboard?._id
+                        ? "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                        : "http://maps.google.com/mapfiles/ms/icons/red-dot.png",
+                  }}
+                />
+              ))}
 
             {selectedBillboard && (
               <InfoWindow
@@ -516,18 +555,18 @@ const BillboardMap = () => {
               </OverlayView>
             )}
             {/* {!removeBoundaries && <button onClick={() => handleRemoveBoundary()} className="!text-black/90 px-[20px] h-[40px] flex items-center justify-center bg-white absolute m-[10px] right-[60px] shadow-md cursor-pointer hover:!text-black max-mobile:bottom-[190px] max-mobile:left-[0px] max-mobile:right-auto">Remove Boundary</button>} */}
-          </GoogleMap >
-
-        </div >
-      </div >
+          </GoogleMap>
+        </div>
+      </div>
       <div className="mt-28 mb:mt-[0rem]">
         <div className=" md:hidden fixed z-50 w-full bottom-0 flex p-2 bg-blue-700 text-white">
           <button
             onClick={() => {
               setSelectedMode("map");
             }}
-            className={`${selectedMode == "map" ? "bg-blue-900" : "bg-blue-700"
-              } px-4 w-1/2 hover:bg-blue-900 rounded-lg !font-cooper `}
+            className={`${
+              selectedMode == "map" ? "bg-blue-900" : "bg-blue-700"
+            } px-4 w-1/2 hover:bg-blue-900 rounded-lg !font-cooper `}
           >
             Map
           </button>
@@ -535,8 +574,9 @@ const BillboardMap = () => {
             onClick={() => {
               setSelectedMode("list");
             }}
-            className={`${selectedMode == "list" ? "bg-blue-900 " : "bg-blue-700"
-              } px-4 w-1/2 hover:bg-blue-900 rounded-lg !font-cooper`}
+            className={`${
+              selectedMode == "list" ? "bg-blue-900 " : "bg-blue-700"
+            } px-4 w-1/2 hover:bg-blue-900 rounded-lg !font-cooper`}
           >
             List
           </button>
