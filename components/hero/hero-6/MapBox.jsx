@@ -336,24 +336,23 @@ const BillboardMap = () => {
     // 3) recenter & zoom
     mapRef.current.setCenter({ lat: newLat, lng: newLng });
     mapRef.current.setZoom(newZoom);
-    if (placeId && placeId !== defaultPlaceId) {
+
+    // 4) if we have a placeId, fetch & draw that polygon again
+    if (placeId && window.google?.maps?.places) {
+      const svc = new window.google.maps.places.PlacesService(mapRef.current);
+      svc.getDetails({ placeId, fields: ["name"] }, (place, status) => {
+        if (
+          status === window.google.maps.places.PlacesServiceStatus.OK &&
+          place.name
+        ) {
+          fetchAndDrawPolygon(mapRef.current, place.name);
+        }
+      });
+    }
+
+    if (placeId && placeId !== defaultPlaceId && billboardData?.length > 0) {
       handleSidebarClick(billboardData[0]);
     }
-    // 4) if we have a placeId, fetch & draw that polygon again
-    // if (placeId && window.google?.maps?.places) {
-    //   const svc = new window.google.maps.places.PlacesService(mapRef.current);
-    //   svc.getDetails(
-    //     { placeId, fields: ["name"] },
-    //     (place, status) => {
-    //       if (
-    //         status === window.google.maps.places.PlacesServiceStatus.OK &&
-    //         place.name
-    //       ) {
-    //         fetchAndDrawPolygon(mapRef.current, place.name);
-    //       }
-    //     }
-    //   );
-    // }
   }, [locationParam, zoomParam, placeId, mapRef.current]);
 
   // 2️⃣ keep your existing handleMapIdle + markers + infoWindows …
