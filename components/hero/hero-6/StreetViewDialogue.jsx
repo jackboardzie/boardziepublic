@@ -790,7 +790,7 @@ export default function StreetViewDialogue({
                               <div className="flex justify-between">
                                 <div className="flex flex-col lg:flex-row items-center">
                                   <img
-                                    className="w-[250px]"
+                                    className="!min-w-[250px]"
                                     src="/img/icons/city.png"
                                     alt=""
                                   />
