@@ -99,10 +99,10 @@ export default function DemographicSection({ areaStats }: { areaStats: AreaStats
             {/* Racial Composition */}
             {
                 raceData.length > 0 && (
-                    <div className="flex flex-col gap-[20px] rounded-[10px]">
+                    <div className="flex flex-col gap-[2px] rounded-[10px]">
                         {/* <div className="text-[20px] leading-[30px] font-bold">Race Graph</div> */}
-                        <div className="w-max flex items-center max-md:flex-col max-md:!items-start max-md:!w-full">
-                            <ResponsiveContainer className={`!h-[200px] !min-w-[230px] max-w-[600px]`}>
+                        <div className="w-max flex items-center gap-[40px] max-md:flex-col max-md:!items-start">
+                            <ResponsiveContainer className={`!h-[200px] w-full lg:!w-[190px] max-w-[600px]`}>
                                 <PieChart>
                                     <Pie
                                         data={raceData}

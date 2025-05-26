@@ -328,28 +328,32 @@ export default function StreetViewDialogue({
                                 .join(" ,")}
                             </div>
                           </div>
-                          <div className="flex flex-col items-center">
+                          <div className="flex flex-wrap justify-between lg:items-center gap-4">
+                            {selectedBillboard?.location?.roadway && (
+                              <div className="flex flex-col font-semibold text-gray-500 items-center text-lg">
+                                <div className="text-black lg:text-[24px] text-[20px] font-bold">
+                                  {selectedBillboard?.location?.roadway} 
+                                </div>
+                                  Roadway
+                              </div>
+                            ) }
                             {selectedBillboard?.size?.width &&
                             selectedBillboard?.size?.height ? (
-                              <div className="font-semibold text-lg">
-                                  Dimensions :{" "}
-                                <span className="text-[25px] text-gray-500 leading-[28px] font-semibold">
+                              <div className="flex flex-col font-semibold text-gray-500 items-center text-lg">
+                                <div className="text-black lg:text-[24px] text-[20px] font-bold">
                                   {selectedBillboard?.size?.width} x{" "}
                                   {selectedBillboard?.size?.height}
-                                </span>
+                                </div>
+                                  Size
                               </div>
                             ) : (
                               ""
                             )}
                             <div className="mx-auto lg:mx-[0px]">
-                              {selectedBillboard?.traffic_est ? (
-                                <div className="font-semibold text-lg">
-                                  Traffic Range :{" "}
-                                  <span className="text-gray-500">{selectedBillboard?.traffic_est}</span>
-                                </div>
-                              ) : (
-                                <div className="text-xl font-medium text-gray-500">
-                                  Traffic Data Not Available at this Location
+                              {selectedBillboard?.traffic_est && (
+                                <div className="flex flex-col font-semibold text-gray-500 items-center text-lg">
+                                  <div className="text-black lg:text-[24px] text-[20px] font-bold">~{selectedBillboard?.traffic_est.split("–")[0]}</div>
+                                  Traffic Range
                                 </div>
                               )}
                             </div>
@@ -486,8 +490,8 @@ export default function StreetViewDialogue({
                                     {/* Large screen table (4 columns) */}
                                     <table className="hidden lg:table table-auto border border-gray-300 text-sm w-full">
                                       <tbody className="text-[16px]">
-                                        <tr className="border-b border-gray-300">
-                                          <th className="text-left px-3 py-1 font-medium border-r border-gray-300">
+                                        <tr className="border-b border-gray-300 ">
+                                          <th className="text-left px-3 py-1 lg:min-w-60 font-medium border-r border-gray-300">
                                             Population
                                           </th>
                                           <td className="px-3 py-1">
@@ -635,7 +639,7 @@ export default function StreetViewDialogue({
                                     <table className="hidden lg:table table-auto border border-gray-300 w-full text-sm">
                                       <tbody className="text-[16px]">
                                         <tr className="border-b border-gray-300">
-                                          <th className="text-left px-3 py-1 font-medium border-r border-gray-300">
+                                          <th className="text-left px-3 lg:min-w-60 py-1 font-medium border-r border-gray-300">
                                             Market
                                           </th>
                                           <td className="px-3 py-1">
