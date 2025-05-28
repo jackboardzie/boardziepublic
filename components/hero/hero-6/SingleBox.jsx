@@ -253,8 +253,8 @@ export default function SingleBox({
           </div>
           <div className="text-[14px] left-[20px] flex items-center gap-[4px]">
             {(billboard?.size) ? <span>{(() => {
-              const width = parseDimensionPart(billboard?.size?.width);
-              const height = parseDimensionPart(billboard?.size?.height);
+              const width = billboard?.size?.width;
+              const height = billboard?.size?.height;
               return `${(width * height).toFixed(0)} sqft -`;
             })()}</span> : ''}
             <span>{billboard?.listingType == "Rent" ? "Billboard For Rent" : "Billboard For Sale"}</span>

@@ -210,8 +210,8 @@ export default function StreetViewDialogue({
   let width;
   let height;
   if (selectedBillboard?.size) {
-    width = parseDimensionPart(selectedBillboard?.size?.width);
-    height = parseDimensionPart(selectedBillboard?.size?.height);
+    width = selectedBillboard?.size?.width;
+    height = selectedBillboard?.size?.height;
   }
   let boardZieEstimates = [
     `${width && height ? (width * height)?.toFixed(0) : 0} sqft`,
@@ -322,38 +322,49 @@ export default function StreetViewDialogue({
                               )}
                             </div>
                             <div className="text-[20px] leading-[28px] font-semibold text-gray-600">
-                              {selectedBillboard?.location?.address
-                                .split(",")
-                                .slice(0, -1)
-                                .join(" ,")}
+                              {selectedBillboard?.location?.city},{" "}
+                              {selectedBillboard?.location?.state},{" "}
+                              {selectedBillboard?.location?.nearestZip}
                             </div>
                           </div>
                           <div className="flex flex-wrap justify-between lg:items-center gap-4">
-                            {selectedBillboard?.location?.roadway && (
+                            {selectedBillboard?.location?.display_hwy && (
                               <div className="flex flex-col font-semibold text-gray-500 items-center text-lg">
                                 <div className="text-black lg:text-[24px] text-[20px] font-bold">
-                                  {selectedBillboard?.location?.roadway} 
+                                  {selectedBillboard?.location?.display_hwy}
                                 </div>
-                                  Roadway
+                                <div className="flex gap-2 items-center">
+                                  <img src="/img/icons/noun-road.png" className="w-5" alt="" />
+                                Roadway
                               </div>
-                            ) }
-                            {selectedBillboard?.size?.width &&
-                            selectedBillboard?.size?.height ? (
+                              </div>
+                            )}
+                            {selectedBillboard?.sqft && (
                               <div className="flex flex-col font-semibold text-gray-500 items-center text-lg">
-                                <div className="text-black lg:text-[24px] text-[20px] font-bold">
-                                  {selectedBillboard?.size?.width} x{" "}
-                                  {selectedBillboard?.size?.height}
+                                <div className="text-black flex gap-2 items-center lg:text-[24px] text-[20px] font-bold">
+                                  {selectedBillboard?.sqft}
                                 </div>
-                                  Size
+                                <div className="flex gap-2 items-center">
+                                  <img src="/img/icons/noun-ruler.png" className="w-5" alt="" />
+                                Size
+                                </div>
                               </div>
-                            ) : (
-                              ""
                             )}
                             <div className="mx-auto lg:mx-[0px]">
                               {selectedBillboard?.traffic_est && (
                                 <div className="flex flex-col font-semibold text-gray-500 items-center text-lg">
-                                  <div className="text-black lg:text-[24px] text-[20px] font-bold">~{selectedBillboard?.traffic_est.split("–")[0]}</div>
+                                  <div className="text-black lg:text-[24px] text-[20px] font-bold">
+                                    ~
+                                    {
+                                      selectedBillboard?.traffic_est.split(
+                                        "–"
+                                      )[0]
+                                    }
+                                  </div>
+                                  <div className="flex gap-2 items-center">
+                                  <img src="/img/icons/noun-car.png" className="w-5" alt="" />
                                   Traffic Range
+                                </div>
                                 </div>
                               )}
                             </div>
@@ -384,7 +395,7 @@ export default function StreetViewDialogue({
                             {/* {selectedBillboard?.description} */}
                             <DescriptionExpand
                               selectedBillboard={selectedBillboard}
-                              roadWay={selectedBillboard?.location?.roadwa}
+                              roadWay={selectedBillboard?.location?.roadway}
                               text={selectedBillboard?.description}
                             />
                           </div>
@@ -481,12 +492,12 @@ export default function StreetViewDialogue({
                                 Demographics
                               </div>
                               <div className="flex flex-col 3xl:flex-row lg:justify-between">
-                                <div className="flex items-center">
+                                <div className="flex items-center w-full lg:w-auto">
                                   <img
                                     src="/img/icons/demographic.png"
                                     className="w-[250px] hidden lg:block"
                                   />
-                                  <div>
+                                  <div className="w-full lg:w-auto">
                                     {/* Large screen table (4 columns) */}
                                     <table className="hidden lg:table table-auto border border-gray-300 text-sm w-full">
                                       <tbody className="text-[16px]">
@@ -766,22 +777,7 @@ export default function StreetViewDialogue({
                                 </div>
                               </div>
                             </div>
-                            {/* <div className="border w-full my-[15px]" />
-                            <div className="flex flex-col gap-[20px]">
-                              <div className="text-[30px] leading-[40px] font-black text-black">
-                                Traffic
-                              </div>
-                              <div className="flex w-full lg:w-auto justify-between">
-                                <div className="flex w-full lg:w-auto items-center">
-                                  <img
-                                    className="w-[250px] hidden lg:block"
-                                    src="/img/icons/traffic.png"
-                                    alt=""
-                                  />
-                                  
-                                </div>
-                              </div>
-                            </div> */}
+
                             <div className="border w-full my-[15px]" />
                             <div className="flex flex-col gap-[20px]">
                               <div className="text-[30px] leading-[40px] font-black text-black">
@@ -790,7 +786,7 @@ export default function StreetViewDialogue({
                               <div className="flex justify-between">
                                 <div className="flex flex-col lg:flex-row items-center">
                                   <img
-                                    className="!min-w-[250px]"
+                                    className="!min-w-[250px] max-w-[250px]"
                                     src="/img/icons/city.png"
                                     alt=""
                                   />
@@ -892,11 +888,27 @@ const DescriptionExpand = ({
     return (
       <div className="flex flex-col gap-[10px]">
         <div className=" py-[15px] text-[16px] leading-[24px]">
-          {isExpanded
-            ? text
-            : text.length > maxLength
-            ? text.slice(0, maxLength) + "..."
-            : text}
+          {isExpanded ? (
+            <>
+              This is a {selectedBillboard?.sqft} sqft {selectedBillboard?.mediaType} billboard located on {roadWay} in{" "}
+              {selectedBillboard?.location?.city},{" "}
+              {selectedBillboard?.location?.state}. Because this location comes
+              from a public data source, that's all we know about this sign for
+              now. Contact us today and our team will be able to assist you
+              further.
+            </>
+          ) : text.length > maxLength ? (
+            text.slice(0, maxLength) + "..."
+          ) : (
+            <>
+              This is a {selectedBillboard?.sqft} sqft {selectedBillboard?.mediaType} billboard located on {roadWay} in{" "}
+              {selectedBillboard?.location?.city},{" "}
+              {selectedBillboard?.location?.state}. Because this location comes
+              from a public data source, that's all we know about this sign for
+              now. Contact us today and our team will be able to assist you
+              further.
+            </>
+          )}
         </div>
         {text.length > maxLength && (
           <button
@@ -921,8 +933,7 @@ const DescriptionExpand = ({
   } else {
     return (
       <div className=" py-[15px] text-[16px] leading-[24px]">
-        This is a {selectedBillboard?.size?.width}x
-        {selectedBillboard?.size?.height}sqft {selectedBillboard?.mediaType}{" "}
+        This is a {selectedBillboard?.sqft}sqft {selectedBillboard?.mediaType}{" "}
         billboard located on {roadWay} in {selectedBillboard?.location?.city},{" "}
         {selectedBillboard?.location?.state}. Because this location comes from a
         public data source, that's all we know about this sign for now. Contact

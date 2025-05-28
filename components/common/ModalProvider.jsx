@@ -385,7 +385,7 @@ export default function ModalProvider() {
                       >
                         <img
                           className="h-[5rem]"
-                          src="/img/general/owner.svg"
+                          src="/img/icons/sign_owners.png"
                           alt=""
                         />
                         <span className="font-normal mt-2 text-lg">
@@ -407,7 +407,7 @@ export default function ModalProvider() {
                       >
                         <img
                           className="h-[5rem]"
-                          src="/img/general/advertiser.svg"
+                          src="/img/icons/advertisers.png"
                           alt=""
                         />
                         <span className="font-normal mt-2 text-lg">
