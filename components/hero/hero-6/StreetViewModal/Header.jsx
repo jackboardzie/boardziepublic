@@ -16,7 +16,7 @@ export default function DialogHeader({ onClose, shareLoc, likeLoc, isLiked, hide
       <div className="absolute left-1/2 transform -translate-x-1/2 max-mobile:!left-[50px] max-mobile:!translate-x-0 max-350:!hidden">
         <img
           src="/img/general/new-logo.png"
-          className="h-9 mx-auto max-md:h-6"
+          className="h-9 hidden md:block mx-auto max-md:h-6"
           alt="Boardzie Logo"
         />
       </div>

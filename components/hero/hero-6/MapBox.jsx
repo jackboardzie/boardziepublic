@@ -6,6 +6,7 @@ import React, {
   useEffect,
   useMemo,
 } from "react";
+import { CiMap, CiBoxList } from "react-icons/ci";
 import { GoogleMap, Marker, OverlayView } from "@react-google-maps/api";
 import { useSearchParams } from "next/navigation";
 import useNearbyBillboards from "@/hooks/useNearbyBillboards";
@@ -508,6 +509,7 @@ const BillboardMap = () => {
             options={{
               gestureHandling: isMax768 ? "greedy" : "auto",
               zoomControl: true,
+              mapTypeControl: false,
             }}
             onLoad={handleMapLoad}
             onIdle={handleMapIdle} // ✅ Fetch data when map stops moving
@@ -558,27 +560,31 @@ const BillboardMap = () => {
         </div>
       </div>
       <div className="mt-28 mb:mt-[0rem]">
-        <div className=" md:hidden fixed z-50 w-full bottom-0 flex p-2 bg-blue-700 text-white">
-          <button
-            onClick={() => {
-              setSelectedMode("map");
-            }}
-            className={`${
-              selectedMode == "map" ? "bg-blue-900" : "bg-blue-700"
-            } px-4 w-1/2 hover:bg-blue-900 rounded-lg !font-cooper `}
-          >
-            Map
-          </button>
-          <button
-            onClick={() => {
-              setSelectedMode("list");
-            }}
-            className={`${
-              selectedMode == "list" ? "bg-blue-900 " : "bg-blue-700"
-            } px-4 w-1/2 hover:bg-blue-900 rounded-lg !font-cooper`}
-          >
-            List
-          </button>
+        <div className=" md:hidden fixed flex justify-center z-50 w-full bottom-0 p-2 text-white">
+          <div className="w-max text-blue-800 p-2 bg-white rounded-lg border-[1px] border-gray-[300px]">
+            <button
+              onClick={() => {
+                setSelectedMode("map");
+              }}
+              className={`${
+                selectedMode == "map" ? "hidden" : ""
+              } px-4 flex gap-2 text-lg  items-center rounded-lg !font-cooper `}
+            >
+              <CiMap size={20} />
+              Map
+            </button>
+            <button
+              onClick={() => {
+                setSelectedMode("list");
+              }}
+              className={`${
+                selectedMode == "list" ? " hidden" : ""
+             } px-4 flex gap-2 text-lg items-center rounded-lg !font-cooper `}
+            >
+              <CiBoxList className="text-blue-800" size={20} />
+              List
+            </button>
+          </div>
         </div>
       </div>
       <StreetViewDialogue

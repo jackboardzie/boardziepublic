@@ -59,7 +59,7 @@ const MultipleSelector = ({
         <div className='flex items-center gap-[8px] m-[6px]'>
             <Select open={isOpen} onOpenChange={setIsOpen} >
                 <SelectTrigger className={cn(`w-[200px] font-medium bg-white !border !rounded-[4px]`, className, "!text-[16px] !leading-[22px] select-none")}>
-                    <div className='text-[16px] leading-[24px] font-medium text-black'>Media Type ({selectedValues?.length})</div>
+                    <div className='text-[16px] leading-[24px] font-medium text-black'>Filter ({selectedValues?.length})</div>
                 </SelectTrigger>
                 <SelectContent className='flex flex-col bg-white w-[300px] rounded-[10px] relative'>
                     <div className="px-[10px] py-[8px] border-b border-gray-200 bg-white sticky top-0 z-10">
