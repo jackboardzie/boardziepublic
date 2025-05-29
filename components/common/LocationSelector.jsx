@@ -192,7 +192,7 @@ export default function LocationSelector({ className, onPlaceSelect, isSearchPag
         ref={searchInputRef}
         onInput={handleInput}
         type="text"
-        placeholder="Search billboards near me..."
+        placeholder="Search Boardzie"
         className={`absolute top-0 left-0 bg-transparent z-[2] text-sm !w-full h-full px-[6px]`}
       />
       <input
