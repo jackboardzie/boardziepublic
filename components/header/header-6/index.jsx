@@ -149,21 +149,27 @@ const Header1 = () => {
               />
             </Link>
           )}
-          <LocationSelector
-            isSearchPage={true}
-            setRemoveBoundaries={() => {}}
-            className={
-              "border text-sm md:hidden !w-full rounded-[4px] bg-white max-w-[900px] max-mobile:min-h-[40px] max-mobile:max-h-[40px]"
-            }
-          />
-          {!user&&<button
-            onClick={() => {
-              useModal("login", {});
-            }}
-            className="px-3 block md:hidden w-auto border- 2 border-blue-800 min-w-max text-blue-800 bg-white font-bold h-10 rounded-lg"
-          >
-            Sign In
-          </button>}
+          {router.pathname !== "/" && (
+            <>
+              <LocationSelector
+                isSearchPage={true}
+                setRemoveBoundaries={() => {}}
+                className={
+                  "border text-sm md:hidden !w-full rounded-[4px] bg-white max-w-[900px] max-mobile:min-h-[40px] max-mobile:max-h-[40px]"
+                }
+              />
+              {!user && (
+                <button
+                  onClick={() => {
+                    useModal("login", {});
+                  }}
+                  className="px-3 block md:hidden w-auto min-w-max text-blue-800 bg-white font-bold h-10 rounded-lg"
+                >
+                  Sign In
+                </button>
+              )}
+            </>
+          )}
           <div className="">
             <div className="flex gap-2 justify-end min-w-max">
               {user && (
