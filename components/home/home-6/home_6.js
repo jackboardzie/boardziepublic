@@ -16,7 +16,7 @@ import { useEffect } from "react";
 
 const Home_6 = ({ result }) => {
   const { t, i18n } = useTranslation()
-  const { locale } = useRouter()
+  const { locale } = useRouter();
 
   return (
     <>

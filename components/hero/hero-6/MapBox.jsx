@@ -494,16 +494,16 @@ const handleSidebarClick = useCallback((billboard) => {
 
   return (
     <>
-      <div className="w-full flex bg-white px-3 items-center border-t border-b h-[55px] max-mobile:!px-[10px] max-mobile:flex-col  max-mobile:h-[110px] max-mobile:!items-start">
+      <div className="w-full flex bg-white px-3 items-center border-t border-b h-auto max-mobile:!px-[10px] max-mobile:flex-col  max-mobile:h-[110px] max-mobile:!items-start">
         <LocationSelector
           isSearchPage={true}
           setRemoveBoundaries={setRemoveBoundaries}
           className={
-            "border text-sm !w-full rounded-[4px] bg-white max-w-[900px] max-mobile:min-h-[40px] max-mobile:max-h-[40px]"
+            "border text-sm !w-full hidden md:flex rounded-[4px] bg-white max-w-[900px] max-mobile:min-h-[40px] max-mobile:max-h-[40px]"
           }
         />
         <MultipleSelector
-          className="h-[40px]"
+          className="h-[40px] w-fit"
           options={mediaTypeOptions}
           selectedValues={selectedMediaTypes}
           setSelectedValues={setSelectedMediaTypes}

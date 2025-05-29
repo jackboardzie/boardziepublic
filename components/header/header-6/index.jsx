@@ -7,8 +7,9 @@ import { useRouter } from "next/router";
 import { useAuth } from "../../context/AuthContext";
 import MobileMenu from "../MobileMenu";
 import { LuMapPinPlus } from "react-icons/lu";
-import AddListing from "../../Buttons/AddListing"
-import CustomTooltip from "../../ui/Tooltip/CustomTooltip"
+import AddListing from "../../Buttons/AddListing";
+import CustomTooltip from "../../ui/Tooltip/CustomTooltip";
+import LocationSelector from "@/components/common/LocationSelector";
 
 const Header1 = () => {
   const router = useRouter();
@@ -33,7 +34,7 @@ const Header1 = () => {
   return (
     <>
       <nav className="bg-white border-gray-200 ">
-        <div className="relative flex flex-wrap items-center justify-between mx-auto p-3">
+        <div className="relative flex md:flex-wrap items-center justify-between mx-auto p-3">
           <button
             onClick={() => {
               setShowMenu(!showMenu);
@@ -62,8 +63,9 @@ const Header1 = () => {
             </svg>
           </button>
           <div
-            className={`${!showMenu ? "translate-x-[-100%]" : "translate-x-0"
-              } top-20 z-50 w-[400px] h-[calc(100vh-5rem)] left-0 absolute transition-transform duration-300 ease-out select-none bg-white shadow-[0px_5px_5px_0px_#00000054] max-mobile:w-screen max-mobile:shadow-none`}
+            className={`${
+              !showMenu ? "translate-x-[-100%]" : "translate-x-0"
+            } top-20 z-50 w-[400px] h-[calc(100vh-5rem)] left-0 absolute transition-transform duration-300 ease-out select-none bg-white shadow-[0px_5px_5px_0px_#00000054] max-mobile:w-screen max-mobile:shadow-none`}
           >
             <div className={`h-full`} id="navbar-default">
               <ul className="font-medium flex flex-col p-4 h-full rtl:space-x-reverse ">
@@ -109,36 +111,59 @@ const Header1 = () => {
                   </Link>
                 </li>
                 <li className="">
-                  <AddListing renderTrigger={({ onClick }) => (<div
-                    onClick={onClick}
-                    className="py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700 flex items-center gap-[4px] cursor-pointer"
-                  >
-                    <div>Add Listing</div>
-                  </div>)} />
+                  <AddListing
+                    renderTrigger={({ onClick }) => (
+                      <div
+                        onClick={onClick}
+                        className="py-[10px] px-[20px] text-gray-900 rounded-sm hover:bg-gray-100 hover:text-blue-700 flex items-center gap-[4px] cursor-pointer"
+                      >
+                        <div>Add Listing</div>
+                      </div>
+                    )}
+                  />
                 </li>
-                {!user && <li className="block ml-[16px] mt-[16px] sm:hidden">
-                  <button
-                    onClick={() => {
-                      useModal("login", {});
-                    }}
-                    className="px-3 block w-auto bg-blue-800 text-white font-bold h-10 rounded-lg"
-                  >
-                    Login/Register
-                  </button>
-                </li>}
+                {!user && (
+                  <li className="block ml-[16px] mt-[16px] sm:hidden">
+                    <button
+                      onClick={() => {
+                        useModal("login", {});
+                      }}
+                      className="px-3 block w-auto bg-blue-800 text-white font-bold h-10 rounded-lg"
+                    >
+                      Login/Register
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
-          {router.pathname !== '/' && <Link
-            href="/"
-            className="flex items-center justify-center space-x-3 lg:w-[20%] rtl:space-x-reverse"
+          {router.pathname !== "/" && (
+            <Link
+              href="/"
+              className=" items-center hidden md:flex justify-center space-x-3 lg:w-[20%] rtl:space-x-reverse"
+            >
+              <img
+                src="/img/general/new-logo.png"
+                className="h-8"
+                alt="Boardzie Logo"
+              />
+            </Link>
+          )}
+          <LocationSelector
+            isSearchPage={true}
+            setRemoveBoundaries={() => {}}
+            className={
+              "border text-sm md:hidden !w-full rounded-[4px] bg-white max-w-[900px] max-mobile:min-h-[40px] max-mobile:max-h-[40px]"
+            }
+          />
+          {!user&&<button
+            onClick={() => {
+              useModal("login", {});
+            }}
+            className="px-3 block md:hidden w-auto border- 2 border-blue-800 min-w-max text-blue-800 bg-white font-bold h-10 rounded-lg"
           >
-            <img
-              src="/img/general/new-logo.png"
-              className="h-8"
-              alt="Boardzie Logo"
-            />
-          </Link>}
+            Sign In
+          </button>}
           <div className="">
             <div className="flex gap-2 justify-end min-w-max">
               {user && (
@@ -157,15 +182,6 @@ const Header1 = () => {
               )}
               {!user && (
                 <>
-                  {/* <li className="max-sm:hidden">
-                    <AddListing renderTrigger={({ onClick }) => (<div
-                      onClick={onClick}
-                      className="px-2 flex gap-[4px] w-auto text-blue-800 font-bold h-10 rounded-lg items-center justify-center cursor-pointer max-lg:hover:bg-gray-100 max-lg:focus:!outline-none max-lg:focus:!ring-2 max-lg:focus:!ring-gray-200"
-                    >
-                      <div className=""><LuMapPinPlus className="text-[18px]" /></div>
-                      <div>Add Listing</div>
-                    </div>)} />
-                  </li> */}
                   <li className="max-sm:hidden">
                     <button
                       onClick={() => {
@@ -189,116 +205,3 @@ const Header1 = () => {
 };
 
 export default Header1;
-// import Link from "next/link";
-// import { useEffect, useState } from "react";
-// import MainMenu from "../MainMenu";
-// import MobileMenu from "../MobileMenu";
-// import CurrenctyMegaMenu from "../CurrenctyMegaMenu";
-// import LanguageMegaMenu from "../LanguageMegaMenu";
-// import { useTranslation } from "react-i18next";
-// const Header1 = () => {
-//   const [navbar, setNavbar] = useState(true);
-//   const {t} = useTranslation()
-//   const changeBackground = () => {
-//     if (window.scrollY >= 10) {
-//       setNavbar(true);
-//     } else {
-//       setNavbar(false);
-//     }
-//   };
-
-//   useEffect(() => {
-//     window.addEventListener("scroll", changeBackground);
-//   }, []);
-
-//   return (
-//     <>
-//       <header className={`header bg-white ${navbar ? " is-sticky" : ""}`}>
-//         <div className="header__container container">
-//           <div className="row justify-between items-center">
-//             <div className="col-auto">
-//               <div className="d-flex items-center">
-//                 <Link href="/" className="header-logo mr-20">
-//                 {/* <div className="text-dark-1 font-bold text-xl" style={{fontWeight:'800',fontSize:'30px'}}>Boardzie</div> */}
-//                   <img src="/img/general/logo.png" alt="logo icon" />
-//                   {/* <img src="/img/general/logo-dark.svg" alt="logo icon" /> */}
-//                 </Link>
-//                 {/* End logo */}
-//               </div>
-//               {/* End d-flex */}
-//             </div>
-//             {/* End col */}
-
-//             <div className="col-auto">
-//               <div className="d-flex items-center">
-
-//                 {/* End header-menu */}
-
-//                 {/* Start btn-group */} <LanguageMegaMenu textclassName="text-blue-700" />
-//                 <div className="d-flex items-center ml-20 is-menu-opened-hide lg:d-none">
-//                 <div className="row x-gap-20 items-center ">
-//                   <CurrenctyMegaMenu textclassName="text-blue-700" />
-//                   {/* End Megamenu for Currencty */}
-
-//                   {/* Start vertical devider*/}
-//                   <div className="col-auto">
-//                     <div className="w-1 h-20 bg-white-20" />
-//                   </div>
-//                   {/* End vertical devider*/}
-
-//                   {/* End Megamenu for Language */}
-//                 </div>
-//                   <Link
-//                   target="_blank"
-//                     href="https://customer.cartrawler.com/"
-//                     rel="nofollow"
-//                     className="button px-30 fw-400 text-14 border-2 text-white border-white bg-blue-800 py-3 ml-20"
-//                   >
-//                    {t('Register')}
-//                   </Link>
-//                 </div>
-//                 {/* End btn-group */}
-
-//                 {/* Start mobile menu icon */}
-//                 {/* <div className="hidden xl:flex x-gap-20 items-center pl-30 text-white">
-//                   <div>
-//                     <Link
-//                       href="/others-pages/login"
-//                       className="d-flex items-center icon-user text-inherit"
-//                     />
-//                   </div>
-//                   <div>
-//                     <button
-//                       className=" items-center icon-menu d-none text-inherit text-20"
-//                       data-bs-toggle="offcanvas"
-//                       aria-controls="mobile-sidebar_menu"
-//                       data-bs-target="#mobile-sidebar_menu"
-//                     />
-
-//                     <div
-//                       className="offcanvas offcanvas-start  mobile_menu-contnet"
-//                       tabIndex="-1"
-//                       id="mobile-sidebar_menu"
-//                       aria-labelledby="offcanvasMenuLabel"
-//                       data-bs-scroll="true"
-//                     >
-//                       <MobileMenu />
-//                     </div>
-//                   </div>
-//                 </div> */}
-//                       {/* End MobileMenu */}
-//                 {/* End mobile menu icon */}
-//               </div>
-//             </div>
-//             {/* End col-auto */}
-//           </div>
-//           {/* End .row */}
-//         </div>
-//         {/* End header_container */}
-//       </header>
-//       {/* End Header */}
-//     </>
-//   );
-// };
-
-// export default Header1;
