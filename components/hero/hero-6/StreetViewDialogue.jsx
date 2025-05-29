@@ -787,7 +787,7 @@ export default function StreetViewDialogue({
                                 <div className="flex flex-col lg:flex-row items-center">
                                   <img
                                     className="!min-w-[250px] max-w-[250px]"
-                                    src="/img/icons/city.png"
+                                    src="/img/icons/City.png"
                                     alt=""
                                   />
                                   <div>
