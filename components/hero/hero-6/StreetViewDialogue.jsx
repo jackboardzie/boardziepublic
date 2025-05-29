@@ -239,7 +239,7 @@ export default function StreetViewDialogue({
             isHiddenByUser={isHiddenByUser}
           />
 
-          <div className="w-full relative p-6 pt-2.5 max-miniMobile:p-3">
+          <div className="w-full relative z-20 p-6 pt-2.5 max-miniMobile:p-3">
             <div className="z-40 top-3 mb-2 left-3 bg-white shadow-sm text-black text-sm font-semibold border-2 w-fit px-[15px] py-[4px] rounded-[3px] flex items-center gap-[6px]">
               <div
                 className={`w-[9px] h-[9px] shrink-0 ${

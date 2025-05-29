@@ -189,7 +189,7 @@ export default function SingleBox({
     cursor-pointer bg-[#f5f5f5] rounded-[8px] !overflow-hidden flex flex-col gap-[2px] shadow-md 
     w-[340px] h-max 
     max-md:w-[45vw] 
-    max-sm:fixed max-sm:bottom-[10px] max-sm:left-[4px] max-sm:right-[4px] max-sm:mx-auto max-sm:z-[999] max-sm:rounded-xl max-sm:w-[calc(100%-8px)]
+    max-sm:fixed max-sm:bottom-[10px] max-sm:left-[4px] max-sm:right-[4px] -z-10 max-sm:mx-auto max-sm:rounded-xl max-sm:w-[calc(100%-8px)]
   `}
         onClick={() => handleMain()}
       >

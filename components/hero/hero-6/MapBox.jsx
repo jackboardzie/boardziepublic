@@ -106,6 +106,7 @@ const BillboardMap = () => {
   const [polygonBounds, setPolygonBounds] = useState(null);
 
   const [selectedBillboard, setSelectedBillboard] = useState(null);
+  const [showInfoWindow, setShowInfoWindow] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedMode, setSelectedMode] = useState("map");
 
@@ -152,19 +153,40 @@ const BillboardMap = () => {
 
   const handleMarkerClick = (billboard) => {
     setSelectedBillboard(billboard);
+    setShowInfoWindow(true);
   };
 
-  const handleSidebarClick = useCallback((billboard) => {
-    if (billboard) {
+const handleSidebarClick = useCallback((billboard) => {
+  setShowInfoWindow(false)
+  setSelectedBillboard(null); // 🛑 Hide InfoWindow first
+
+  if (billboard) {
+    // Wait a moment to allow InfoWindow to close before opening new one
+    setTimeout(() => {
       setSelectedBillboard(billboard);
+
       if (mapRef.current) {
         mapRef.current.panTo({
           lat: billboard?.location?.coordinates[1],
           lng: billboard?.location?.coordinates[0],
         });
       }
-    }
-  }, []);
+    }, 100); // optional short delay to prevent race condition
+  }
+}, []);
+
+
+  // const handleSidebarClick = useCallback((billboard) => {
+  //   if (billboard) {
+  //     setSelectedBillboard(billboard);
+  //     if (mapRef.current) {
+  //       mapRef.current.panTo({
+  //         lat: billboard?.location?.coordinates[1],
+  //         lng: billboard?.location?.coordinates[0],
+  //       });
+  //     }
+  //   }
+  // }, []);
 
   // helper: fetch GeoJSON polygon from OSM Nominatim and draw it
   const fetchAndDrawPolygon = (map, name) => {
@@ -532,7 +554,7 @@ const BillboardMap = () => {
                 />
               ))}
 
-            {selectedBillboard && (
+            {selectedBillboard && showInfoWindow && (
               <InfoWindow
                 seletedLat={selectedBillboard?.location?.coordinates?.[1]}
                 selectedLng={selectedBillboard?.location?.coordinates?.[0]}
