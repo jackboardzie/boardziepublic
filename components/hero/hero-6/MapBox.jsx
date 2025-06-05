@@ -532,6 +532,7 @@ const handleSidebarClick = useCallback((billboard) => {
               gestureHandling: isMax768 ? "greedy" : "auto",
               zoomControl: true,
               mapTypeControl: false,
+              minZoom: 10
             }}
             onLoad={handleMapLoad}
             onIdle={handleMapIdle} // ✅ Fetch data when map stops moving
