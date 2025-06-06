@@ -6,6 +6,7 @@ import React, {
   useEffect,
   useMemo,
 } from "react";
+import { formatWithCommas } from "@/utils/index";
 import { CiMap, CiBoxList } from "react-icons/ci";
 import { GoogleMap, Marker, OverlayView } from "@react-google-maps/api";
 import { useSearchParams } from "next/navigation";
@@ -119,6 +120,7 @@ const BillboardMap = () => {
     searchParams.get("location") ??
     `${defaultCenter?.lat},${defaultCenter?.lng}`;
   const zoomParam = searchParams.get("zoom") ?? "5";
+  const [zoomLevel, setZoomLevel] = useState(parseInt(zoomParam, 10));
   const placeId = searchParams.get("placeId") ?? defaultPlaceId;
 
   const [lat, lng] = locationParam.split(",").map(Number);
@@ -156,25 +158,24 @@ const BillboardMap = () => {
     setShowInfoWindow(true);
   };
 
-const handleSidebarClick = useCallback((billboard) => {
-  setShowInfoWindow(false)
-  setSelectedBillboard(null); // 🛑 Hide InfoWindow first
+  const handleSidebarClick = useCallback((billboard) => {
+    setShowInfoWindow(false);
+    setSelectedBillboard(null); // 🛑 Hide InfoWindow first
 
-  if (billboard) {
-    // Wait a moment to allow InfoWindow to close before opening new one
-    setTimeout(() => {
-      setSelectedBillboard(billboard);
+    if (billboard) {
+      // Wait a moment to allow InfoWindow to close before opening new one
+      setTimeout(() => {
+        setSelectedBillboard(billboard);
 
-      if (mapRef.current) {
-        mapRef.current.panTo({
-          lat: billboard?.location?.coordinates[1],
-          lng: billboard?.location?.coordinates[0],
-        });
-      }
-    }, 100); // optional short delay to prevent race condition
-  }
-}, []);
-
+        if (mapRef.current) {
+          mapRef.current.panTo({
+            lat: billboard?.location?.coordinates[1],
+            lng: billboard?.location?.coordinates[0],
+          });
+        }
+      }, 100); // optional short delay to prevent race condition
+    }
+  }, []);
 
   // const handleSidebarClick = useCallback((billboard) => {
   //   if (billboard) {
@@ -532,27 +533,31 @@ const handleSidebarClick = useCallback((billboard) => {
               gestureHandling: isMax768 ? "greedy" : "auto",
               zoomControl: true,
               mapTypeControl: false,
-              minZoom: 10
+              minZoom: 10,
             }}
             onLoad={handleMapLoad}
             onIdle={handleMapIdle} // ✅ Fetch data when map stops moving
           >
             {billboardData &&
               billboardData?.map((billboard) => (
-                <Marker
-                  key={billboard?._id}
+                <OverlayView
+                  key={billboard._id}
                   position={{
-                    lat: billboard?.location?.coordinates?.[1],
-                    lng: billboard?.location?.coordinates?.[0],
+                    lat: billboard.location.coordinates[1],
+                    lng: billboard.location.coordinates[0],
                   }}
-                  onClick={() => handleMarkerClick(billboard)}
-                  icon={{
-                    url:
-                      selectedBillboard?._id === billboard?._id
-                        ? "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
-                        : "http://maps.google.com/mapfiles/ms/icons/red-dot.png",
-                  }}
-                />
+                  mapPaneName={OverlayView.OVERLAY_MOUSE_TARGET}
+                >
+                  <div
+                    onClick={() => handleMarkerClick(billboard)}
+                    className="relative flex items-center justify-center cursor-pointer"
+                  >
+                    <div className="w-max bg-red-700 px-2 py-1 text-white rounded-full flex items-center justify-center text-[12px] shadow-md">
+                      ${billboard.price}
+                    </div>
+                    <div className="absolute bottom-[-4px] left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-red-700" />
+                  </div>
+                </OverlayView>
               ))}
 
             {selectedBillboard && showInfoWindow && (
@@ -602,7 +607,7 @@ const handleSidebarClick = useCallback((billboard) => {
               }}
               className={`${
                 selectedMode == "list" ? " hidden" : ""
-             } px-4 flex gap-2 text-lg items-center rounded-lg !font-cooper `}
+              } px-4 flex gap-2 text-lg items-center rounded-lg !font-cooper `}
             >
               <CiBoxList className="text-blue-800" size={20} />
               List
