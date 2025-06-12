@@ -447,7 +447,7 @@ const BillboardMap = () => {
     setRemoveBoundaries(true);
   };
 
-  // new effect: whenever we switch into “all data” mode, fit the map to every marker
+  // new effect : whenever we switch into “all data” mode, fit the map to every marker
   useEffect(() => {
     if (
       !removeBoundaries ||
