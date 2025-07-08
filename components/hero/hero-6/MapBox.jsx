@@ -278,7 +278,7 @@ const BillboardMap = () => {
       })
       .catch(clearBoundary);
   };
-  //call backs 
+  //call backs
   const handleMapClick = useCallback(() => {
     // Only close on mobile or if user clicks outside info window
     if (isMax768 || !showInfoWindow) {
@@ -430,14 +430,22 @@ const BillboardMap = () => {
     try {
       let billboard = await getBillboardById(id);
       billboard = billboard?.data;
-      // console.log("The Billboard is ", billboard);
+
       if (billboard) {
-        setSelectedBillboard(billboard);
-        setIsDialogOpen(true);
-        mapRef.current.panTo({
-          lat: billboard?.location?.coordinates?.[1],
-          lng: billboard?.location?.coordinates?.[0],
-        });
+        // Wait a moment to allow InfoWindow to close before opening new one
+        setTimeout(() => {
+          setSelectedBillboard(billboard);
+
+          if (mapRef.current) {
+            mapRef.current.panTo({
+              lat: billboard?.location?.coordinates[1],
+              lng: billboard?.location?.coordinates[0],
+            });
+          }
+          setIsDialogOpen(true);
+          // handleSidebarClick();
+        }, 100);
+
       }
     } catch (err) {
       // console.error(err);
@@ -494,7 +502,7 @@ const BillboardMap = () => {
       return;
     }
     // else location is handled in onLoad
-  }, [searchParams]);
+  }, [searchParams, mapRef?.current]);
 
   useEffect(() => {
     if (removeBoundaries) {
@@ -590,7 +598,7 @@ const BillboardMap = () => {
                 handleInfoWindowClick={handleInfoWindowClick}
               />
             )}
-            
+
             {!removeBoundaries && neVertex && (
               <OverlayView
                 position={neVertex}

@@ -70,7 +70,7 @@ export default function DemographicSection({ areaStats }: { areaStats: AreaStats
         { name: "Asian", value: raceAsian, colorCode: '#ffc658' },
         { name: "Native", value: raceNative, colorCode: '#ff8042' },
         { name: "Pacific", value: racePacific, colorCode: '#8dd1e1' },
-        { name: "Hispanic", value: raceHisp.toFixed(1), colorCode: '#c4b4ff' },
+        { name: "Hispanic", value: raceHisp?.toFixed(1), colorCode: '#c4b4ff' },
         { name: "Other", value: raceOther, colorCode: '#a4de6c' },
         { name: "Multiple", value: raceMultiple, colorCode: '#d0ed57' }
     ].filter(d => d.value !== undefined);

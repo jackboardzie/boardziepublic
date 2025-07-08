@@ -37,9 +37,9 @@ export default function DialogHeader({ onClose, shareLoc, likeLoc, isLiked, hide
             icon={!isHiddenByUser ? <MdHideSource size={16} /> : <MdDisabledVisible size={16} />}
             title={!isHiddenByUser ? 'Hide' : 'Show'}
           />
-          <DialogClose className="rounded-sm opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+          <button onClick={onClose} className="rounded-sm opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
             <X className="h-6 w-6" />
-          </DialogClose>
+          </button>
         </div>
       </div>
     </div>

@@ -87,7 +87,8 @@ export default function useNearestBillboards({
                         .filter(Boolean)
                         .join(", ");
                     const placeId = await getPlaceIdByAutocomplete(d?.location?.address)
-                    const link = `/search?location=${lat},${lng}&placeId=${placeId}&zoom=12`;
+                    // const link = `/search?location=${lat},${lng}&placeId=${placeId}&zoom=12`;
+                    const link = `/search?billboardId=${d._id}`;
                     const img =
                         d.images?.[0]?.url ||
                         `https://maps.googleapis.com/maps/api/streetview?size=500x500&location=${lat},${lng}&key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY}`;

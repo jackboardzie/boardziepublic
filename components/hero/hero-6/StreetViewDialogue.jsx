@@ -9,7 +9,7 @@ import { useMediaQuery } from "react-responsive";
 import { useBillboardHook } from "@/components/context/BillboardContext";
 import DynamicImageGrid from "./DynamicImageGrid";
 import ApiService from "@/lib/Service";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import Image from "next/image";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { formatDate, formatTime } from "@/lib/utils";
@@ -36,6 +36,8 @@ export default function StreetViewDialogue({
   const { isLoaded } = useGoogleMaps();
   const { user } = useAuth();
   const router = useRouter();
+  const pathname = usePathname(); // '/search'
+  const searchParams = useSearchParams();
   const { useModal } = useMainContext();
   const mapRef = useRef(null);
   const isMax768 = useMediaQuery({ maxWidth: 768 });
@@ -218,6 +220,17 @@ export default function StreetViewDialogue({
     `${selectedBillboard?.mediaType}`,
     "High Traffic Area",
   ];
+  const onClose = () => {
+    console.log("Dialog closed");
+    setIsDialogOpen(false);
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("billboardId"); // remove the param
+
+    const newUrl = params.toString() ? `${pathname}?${params}` : pathname;
+
+    router.replace(newUrl, { scroll: false }); // updates the URL without refresh
+  };
 
   const position = selectedBillboard?.location?.coordinates;
 
@@ -226,12 +239,10 @@ export default function StreetViewDialogue({
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent
           hideCloseButton={true}
-          className="!p-0 w-[90vw] max-w-screen md:max-w-[1800px] !rounded-none h-screen overflow-y-auto max-lg:w-[100vw]"
+          className="!p-0 w-[95vw] max-w-screen lg:max-w-[1800px] !rounded-none h-screen overflow-x-hidden"
         >
           <DialogHeader
-            onClose={() => {
-              setIsDialogOpen(false);
-            }}
+            onClose={onClose}
             likeLoc={LikeBillboards}
             shareLoc={shareLoc}
             isLiked={isLiked}
@@ -239,7 +250,7 @@ export default function StreetViewDialogue({
             isHiddenByUser={isHiddenByUser}
           />
 
-          <div className="w-full relative z-20 p-6 pt-2.5 max-miniMobile:p-3">
+          <div className="w-full relative z-20 px-3 md:px-6 pt-2.5 max-miniMobile:p-3">
             <div className="z-40 top-3 mb-2 left-3 bg-white shadow-sm text-black text-sm font-semibold border-2 w-fit px-[15px] py-[4px] rounded-[3px] flex items-center gap-[6px]">
               <div
                 className={`w-[9px] h-[9px] shrink-0 ${
@@ -263,7 +274,7 @@ export default function StreetViewDialogue({
             <div className="w-[inherit]">
               <div
                 id="street-view"
-                className="w-full rounded-3xl h-[600px] bg-gray-200 max-md:h-[300px] mb-[30px]"
+                className="w-full max-w-[85vw] rounded-3xl h-[600px] bg-gray-200 max-md:h-[300px] mb-[30px]"
               ></div>
               {/* <DynamicImageGrid
                 images={selectedBillboard?.images?.map((img) => img?.url)}
@@ -276,9 +287,9 @@ export default function StreetViewDialogue({
 
               <div className="text-black mt-[20px]">
                 <div className="">
-                  <div className="flex flex-col gap-[30px] max-w-[1800px]">
-                    <div className="flex items-start justify-between max-w-[1500px] gap-[30px] max-lg:flex-col">
-                      <div className="flex flex-col gap-[20px] md:w-[calc(100%-330px)] md:max-w-[calc(100%-330px)] w-full ">
+                  <div className="flex flex-col gap-[30px] max-w-[88vw]">
+                    <div className="flex items-start justify-between max-w-[1500px] gap-[30px] flex-col lg:flex-row">
+                      <div className="flex flex-col gap-[20px] lg:w-[calc(100%-330px)] lg:max-w-[calc(100%-330px)] w-full ">
                         <div className="flex items-center gap-[20px] justify-between w-full max-xl:flex-col max-xl:!items-start max-xl:gap-[15px]">
                           <div className="flex flex-col gap-[4px]">
                             <div className="text-[14px] leading-[20px] py-[4px] border-b border-dashed border-gray-600 text-gray-600 w-max flex items-center gap-[3px]">
@@ -334,9 +345,13 @@ export default function StreetViewDialogue({
                                   {selectedBillboard?.location?.display_hwy}
                                 </div>
                                 <div className="flex gap-2 items-center">
-                                  <img src="/img/icons/noun-road.png" className="w-5" alt="" />
-                                Roadway
-                              </div>
+                                  <img
+                                    src="/img/icons/noun-road.png"
+                                    className="w-5"
+                                    alt=""
+                                  />
+                                  Roadway
+                                </div>
                               </div>
                             )}
                             {selectedBillboard?.sqft && (
@@ -345,8 +360,12 @@ export default function StreetViewDialogue({
                                   {selectedBillboard?.sqft}
                                 </div>
                                 <div className="flex gap-2 items-center">
-                                  <img src="/img/icons/noun-ruler.png" className="w-5" alt="" />
-                                Size
+                                  <img
+                                    src="/img/icons/noun-ruler.png"
+                                    className="w-5"
+                                    alt=""
+                                  />
+                                  Size
                                 </div>
                               </div>
                             )}
@@ -362,9 +381,13 @@ export default function StreetViewDialogue({
                                     }
                                   </div>
                                   <div className="flex gap-2 items-center">
-                                  <img src="/img/icons/noun-car.png" className="w-5" alt="" />
-                                  Traffic Range
-                                </div>
+                                    <img
+                                      src="/img/icons/noun-car.png"
+                                      className="w-5"
+                                      alt=""
+                                    />
+                                    Traffic Range
+                                  </div>
                                 </div>
                               )}
                             </div>
@@ -890,7 +913,8 @@ const DescriptionExpand = ({
         <div className=" py-[15px] text-[16px] leading-[24px]">
           {isExpanded ? (
             <>
-              This is a {selectedBillboard?.sqft} sqft {selectedBillboard?.mediaType} billboard located on {roadWay} in{" "}
+              This is a {selectedBillboard?.sqft} sqft{" "}
+              {selectedBillboard?.mediaType} billboard located on {roadWay} in{" "}
               {selectedBillboard?.location?.city},{" "}
               {selectedBillboard?.location?.state}. Because this location comes
               from a public data source, that's all we know about this sign for
@@ -901,7 +925,8 @@ const DescriptionExpand = ({
             text.slice(0, maxLength) + "..."
           ) : (
             <>
-              This is a {selectedBillboard?.sqft} sqft {selectedBillboard?.mediaType} billboard located on {roadWay} in{" "}
+              This is a {selectedBillboard?.sqft} sqft{" "}
+              {selectedBillboard?.mediaType} billboard located on {roadWay} in{" "}
               {selectedBillboard?.location?.city},{" "}
               {selectedBillboard?.location?.state}. Because this location comes
               from a public data source, that's all we know about this sign for
