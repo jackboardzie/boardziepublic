@@ -55,7 +55,7 @@ const SearchSideBar = ({
     return (
         <div
             className={`${selectedMode == "list" ? "flex" : "hidden"
-                } md:flex flex-col gap-[20px] w-[750px] px-[20px] py-[20px] shrink-0 bg-white overflow-y-auto max-xl:w-[380px] max-md:w-full max-md:px-[10px] max-md:pr-[5px]`}
+                } md:flex flex-col gap-[20px]  w-[750px] px-[20px] py-[20px] shrink-0 bg-white overflow-y-auto max-xl:w-[380px] max-md:w-full max-md:px-[10px] max-md:pr-[5px]`}
         >
             {!isCompare ? <div className="">
                 <h2 className="text-[20px] leading-[28px] font-semibold text-black">

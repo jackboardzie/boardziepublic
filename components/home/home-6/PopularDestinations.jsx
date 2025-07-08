@@ -7,7 +7,6 @@ import useNearestBillboards from "@/hooks/useNearestBillboards";
 import { LuLoaderCircle } from "react-icons/lu";
 const PopularDestinations = () => {
   const { billboards, isBillboardsDataLoading } = useNearestBillboards()
-
   return (
     <>
       {
