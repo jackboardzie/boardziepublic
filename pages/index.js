@@ -19,6 +19,7 @@ const MainRoot = ({ data }) => {
       </Head>
  
     <Wrapper>
+      
       <Home6 result={data} />
     </Wrapper>
     </>

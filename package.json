@@ -83,10 +83,12 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@types/node": "24.0.10",
     "@types/react": "^19.0.12",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.4.14",
     "postcss": "^8.4.27",
-    "tailwindcss": "^3.3.3"
+    "tailwindcss": "^3.3.3",
+    "typescript": "5.8.3"
   }
 }

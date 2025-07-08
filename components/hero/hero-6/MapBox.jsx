@@ -115,6 +115,9 @@ const BillboardMap = () => {
   const allMediaTypes = mediaTypeOptions?.map((opt) => opt?.name);
   const [selectedMediaTypes, setSelectedMediaTypes] = useState(allMediaTypes);
 
+  // awais code //
+  const [mapClickTrigger, setMapClickTrigger] = useState(0);
+
   // read params
   const locationParam =
     searchParams.get("location") ??
@@ -275,6 +278,21 @@ const BillboardMap = () => {
       })
       .catch(clearBoundary);
   };
+  //call backs 
+  const handleMapClick = useCallback(() => {
+    // Only close on mobile or if user clicks outside info window
+    if (isMax768 || !showInfoWindow) {
+      setShowInfoWindow(false);
+      setSelectedBillboard(null);
+    }
+  }, [isMax768, showInfoWindow]);
+
+  const handleMapDragEnd = useCallback(() => {
+    if (isMax768) {
+      setShowInfoWindow(false);
+      setSelectedBillboard(null);
+    }
+  }, [isMax768]);
 
   // 1️⃣ onLoad: center & fit true geometry bounds
   const handleMapLoad = useCallback(
@@ -537,6 +555,8 @@ const BillboardMap = () => {
             }}
             onLoad={handleMapLoad}
             onIdle={handleMapIdle} // ✅ Fetch data when map stops moving
+            onClick={handleMapClick} // Add this
+            onDragEnd={handleMapDragEnd} // Add this
           >
             {billboardData &&
               billboardData?.map((billboard) => (
@@ -570,6 +590,7 @@ const BillboardMap = () => {
                 handleInfoWindowClick={handleInfoWindowClick}
               />
             )}
+            
             {!removeBoundaries && neVertex && (
               <OverlayView
                 position={neVertex}

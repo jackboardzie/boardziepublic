@@ -27,11 +27,11 @@ const Home_6 = ({ result }) => {
 
       <section className="layout-pb-md layout-pt-md" data-aos="fade-up">
         <div className="container">
-          <div className="row y-gap-20 justify-between items-end">
+          <div className="row y-gap-20 justify-between  items-end">
             <div className="col-auto">
               <div className="sectionTitle -md">
                 {/* <h2 className="sectionTitle__title">{t('Popular_Destinations')}</h2> */}
-                <h2 className="sectionTitle__title font-semibold">Billboards in my City</h2>
+                <h2 className="sectionTitle__title font-semibold">Billboards in my City </h2>
               </div>
             </div>
           </div>
@@ -103,17 +103,17 @@ const Home_6 = ({ result }) => {
             </div>
           </div>
         </div>
-      </section> */}
-      <section className="layout-pt-md layout-pb-lg bg-light-2">
+  </section> */}
+      <section className="layout-pt-md layout-pb-lg bg-light-2 ">
         <div className="container">
-          <div className="row">
+          <div className="row ">
             <div className="col-auto">
               <div className="sectionTitle -md">
-                <h2 className="sectionTitle__title">{t('destination_we_love')}</h2>
+                <h2 className="sectionTitle__title"> {t('destination_we_love')}</h2>
               </div>
             </div>
           </div>
-          <div className="tabs -pills pt-40 js-tabs">
+          <div className="tabs -pills  pt-40 js-tabs">
             <Destinations data={result} />
           </div>
         </div>
@@ -123,4 +123,4 @@ const Home_6 = ({ result }) => {
   );
 };
 
-export default dynamic(() => Promise.resolve(Home_6), { ssr: false });
+export default dynamic(() => Promise.resolve(Home_6), { ssr: false });  
