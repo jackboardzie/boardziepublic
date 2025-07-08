@@ -29,40 +29,39 @@ import { FaTrash } from "react-icons/fa";
 import ApiService from "../../lib/Service";
 import Image from "next/image";
 
-import google_icon from "@/public/social-icons/google.png"
-import facebook_icon from "@/public/social-icons/facebook.png"
-import twitter_icon from "@/public/social-icons/twitter.png"
-import microsoft_icon from "@/public/social-icons/microsoft.png"
-import apple_icon from "@/public/social-icons/apple.png"
-
+import google_icon from "@/public/social-icons/google.png";
+import facebook_icon from "@/public/social-icons/facebook.png";
+import twitter_icon from "@/public/social-icons/twitter.png";
+import microsoft_icon from "@/public/social-icons/microsoft.png";
+import apple_icon from "@/public/social-icons/apple.png";
 
 const mediaAccounts = [
   {
     name: "Google",
     icon: google_icon,
-    authValue: "google"
+    authValue: "google",
   },
   {
     name: "Facebook",
     icon: facebook_icon,
-    authValue: "facebook"
+    authValue: "facebook",
   },
   {
     name: "X (Twitter)",
     icon: twitter_icon,
-    authValue: "twitter"
+    authValue: "twitter",
   },
   {
     name: "Microsoft",
     icon: microsoft_icon,
-    authValue: "microsoft"
+    authValue: "microsoft",
   },
   {
     name: "Apple",
     icon: apple_icon,
-    authValue: "apple"
+    authValue: "apple",
   },
-]
+];
 
 export default function ModalProvider() {
   const { openModalName, useModal, modalPayload } = useMainContext();
@@ -178,9 +177,11 @@ export default function ModalProvider() {
     setRegErr("");
     try {
       setOtpButtonLoader(true);
+      const userType = registrationData.userType || loginData.userType;
       const res = await ApiService.post("/api/auth/checkOTP", {
         email: registrationData.email,
         otp,
+        userType,
       });
       console.log(res);
       if (res.error) {
@@ -238,7 +239,8 @@ export default function ModalProvider() {
                           alt=""
                         />
                         <p className="text-black text-muted-foreground text-[14px] leading-[18px] max-w-[400px]">
-                          Login to Boardzie account with your email address, username, or social media account
+                          Login to Boardzie account with your email address,
+                          username, or social media account
                         </p>
                       </div>
                       <div className="grid gap-2">
@@ -298,7 +300,13 @@ export default function ModalProvider() {
                             type="button"
                             className="flex items-center gap-[8px] bg-white px-[15px] py-[5px] rounded-[8px] border w-[124px]"
                           >
-                            <Image src={m.icon} alt={`${m.name} - logo`} width={16} height={16} className="w-[16px] h-[16px] " />
+                            <Image
+                              src={m.icon}
+                              alt={`${m.name} - logo`}
+                              width={16}
+                              height={16}
+                              className="w-[16px] h-[16px] "
+                            />
                             <div>{m?.name}</div>
                           </button>
                         ))}
@@ -552,7 +560,13 @@ export default function ModalProvider() {
                             type="button"
                             className="flex items-center gap-[8px] bg-white px-[15px] py-[5px] rounded-[8px] border w-[124px]"
                           >
-                            <Image src={m.icon} alt={`${m.name} - logo`} width={16} height={16} className="w-[16px] h-[16px] " />
+                            <Image
+                              src={m.icon}
+                              alt={`${m.name} - logo`}
+                              width={16}
+                              height={16}
+                              className="w-[16px] h-[16px] "
+                            />
                             <div>{m?.name}</div>
                           </button>
                         ))}
